@@ -8,7 +8,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 /* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
 const IMG_DIR = 'img/';
 $$('[data-img]').forEach(el => {
-  const src = IMG_DIR + el.dataset.img + '.jpg', im = new Image();
+  const src = IMG_DIR + el.dataset.img + '.webp', im = new Image();
   im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
   im.src = src;
 });

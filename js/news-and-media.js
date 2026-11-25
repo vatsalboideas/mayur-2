@@ -8,7 +8,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 /* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
 const IMG_DIR = 'img/';
 $$('[data-img]').forEach(el => {
-  const src = IMG_DIR + el.dataset.img + '.jpg', im = new Image();
+  const src = IMG_DIR + el.dataset.img + '.webp', im = new Image();
   im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
   im.src = src;
 });
@@ -182,7 +182,6 @@ if (reduced) return;
 /* ---------- masthead intro ---------- */
 const intro = gsap.timeline({ delay: .35 });
 intro.from('#heroTitle .line-mask>span', { yPercent: 110, duration: 1.4, ease: 'expo.out' })
-  .from('.nm-hero .eyebrow', { opacity: 0, y: -12, duration: .9, ease: 'power3.out' }, '<.1')
   .from('#nmFilter .chip', { opacity: 0, y: 20, duration: .8, stagger: .07, ease: 'power3.out' }, '<.3');
 
 /* ---------- generic reveals ---------- */
@@ -194,7 +193,6 @@ $$('main .eyebrow').forEach(e => { if (e.closest('.nm-hero')) return; gsap.from(
 
 /* ---------- bento: tiles rise in, images drift ---------- */
 gsap.from('.story', { y: 120, opacity: 0, duration: 1.4, stagger: .1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.bento', start: 'top 85%' } });
-$$('.story .ph .inner').forEach(el => gsap.fromTo(el, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: el.closest('.story'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
 /* ---------- keep reading ---------- */
 gsap.from('.read-list li', { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.read-list', start: 'top 88%' } });

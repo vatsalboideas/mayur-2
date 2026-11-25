@@ -8,7 +8,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 /* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
 const IMG_DIR = '../img/';
 $$('[data-img]').forEach(el => {
-  const src = IMG_DIR + el.dataset.img + '.jpg', im = new Image();
+  const src = IMG_DIR + el.dataset.img + '.webp', im = new Image();
   im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
   im.src = src;
 });
@@ -33,7 +33,7 @@ $$('[data-words]').forEach(el => {
 /* industry names + image inside each slide for the stacked mobile layout */
 const indBtns = $$('.split6 .split-list button');
 $$('.split6 .slide').forEach((sl, i) => sl.insertAdjacentHTML('afterbegin', `<span class="h2 mob-t">${indBtns[i].textContent.replace('→', '').trim()}</span><div class="ph mob-img"><div class="inner" data-img="${sl.dataset.m}"></div></div>`));
-$$('.mob-img [data-img]').forEach(el => { const src = IMG_DIR + el.dataset.img + '.jpg', im = new Image(); im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.parentNode.classList.add('has-img'); }; im.src = src; });
+$$('.mob-img [data-img]').forEach(el => { const src = IMG_DIR + el.dataset.img + '.webp', im = new Image(); im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.parentNode.classList.add('has-img'); }; im.src = src; });
 
 /* segment tabs: only Furnishing is live — others nudge and show "Soon" */
 $$('.m-tabs .chip[aria-disabled="true"]').forEach(c => c.addEventListener('click', () => {
@@ -180,12 +180,11 @@ intro.from('#heroTitle .line-mask>span', { yPercent: 110, duration: 1.4, ease: '
   .from('.m-tabs .chip', { opacity: 0, y: 20, duration: .8, stagger: .07, ease: 'power3.out' }, '<.1')
   .from('.m-tabs-row .cap', { opacity: 0, duration: .8 }, '<.2')
   .to('#heroImg', { clipPath: 'inset(0 0 0% 0 round 16px)', duration: 1.6, ease: 'expo.inOut' }, '<-.3')
-  .fromTo('#heroImg .inner', { scale: 1.22 }, { scale: 1.04, duration: 2.2, ease: 'expo.out' }, '<.2');
-gsap.fromTo('#heroImg .inner', { yPercent: -4 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '#heroImg', start: 'top 80%', end: 'bottom top', scrub: true } });
+  .fromTo('#heroImg .inner', { scale: 1.06 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, '<.2');
 gsap.to('.m-hero-top', { yPercent: -18, opacity: .3, ease: 'none', scrollTrigger: { trigger: '.m-hero', start: 'top top', end: 'bottom 30%', scrub: true } });
 const heroIn = $('#heroImg .inner');
 const hx = gsap.quickTo(heroIn, 'x', { duration: 1.4, ease: 'power3.out' });
-$('#heroImg').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); hx(-((e.clientX - r.left) / r.width - .5) * 30); });
+$('#heroImg').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); hx(-((e.clientX - r.left) / r.width - .5) * 0); });
 $('#heroImg').addEventListener('pointerleave', () => hx(0));
 
 /* ---------- generic reveals ---------- */

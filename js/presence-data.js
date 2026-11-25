@@ -162,7 +162,7 @@ const PRESENCE_LOCATIONS = [
   {
     id: 'usa-west',
     countryId: 'usa',
-    name: 'United States — West',
+    name: 'United States, West',
     country: 'United States',
     type: 'client',
     x: 14.5,
@@ -171,7 +171,7 @@ const PRESENCE_LOCATIONS = [
   {
     id: 'usa-midwest',
     countryId: 'usa',
-    name: 'United States — Midwest',
+    name: 'United States, Midwest',
     country: 'United States',
     type: 'client',
     x: 19.9,
@@ -353,7 +353,7 @@ const PRESENCE_ADDRESSES = {
   india: [
     {
       label: 'Factory & Registered Office',
-      title: 'Unit 1 — Jaitpura',
+      title: 'Unit 1, Jaitpura',
       lines: [
         'Mayur Uniquoters Limited',
         'Village Jaitpura, Jaipur–Sikar Road',
@@ -378,7 +378,7 @@ const PRESENCE_ADDRESSES = {
     },
     {
       label: 'Manufacturing',
-      title: 'Unit 2 — Dhodsar',
+      title: 'Unit 2, Dhodsar',
       lines: [
         'Mayur Uniquoters Limited',
         'Village Dhodsar, Khasra No. 690/2, 691/2 & 693',
@@ -389,7 +389,7 @@ const PRESENCE_ADDRESSES = {
     },
     {
       label: 'Manufacturing',
-      title: 'Unit 3 — Banmore',
+      title: 'Unit 3, Banmore',
       lines: [
         'Mayur Uniquoters Limited',
         'Plot No. S-1 to S-30 and M-8 to M-13',

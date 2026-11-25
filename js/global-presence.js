@@ -8,7 +8,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 /* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
 const IMG_DIR = 'img/';
 $$('[data-img]').forEach(el => {
-  const src = IMG_DIR + el.dataset.img + '.jpg', im = new Image();
+  const src = IMG_DIR + el.dataset.img + '.webp', im = new Image();
   im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
   im.src = src;
 });
@@ -174,7 +174,7 @@ const detailsEl = $('#gpDetails'), cardsEl = $('#gpCards'), detailsTitle = $('#g
 let region = 'All regions', focusId = null;
 
 pinsEl.innerHTML = PRESENCE_LOCATIONS.map(l =>
-  `<button class="pin pin--${l.type}" type="button" data-id="${l.id}" style="left:${l.x}%;top:${l.y}%" aria-label="${esc(l.name)} — ${PRESENCE_TYPES[l.type].label}"><i class="dot"></i><span class="tip r">${esc(l.name)}</span></button>`).join('');
+  `<button class="pin pin--${l.type}" type="button" data-id="${l.id}" style="left:${l.x}%;top:${l.y}%" aria-label="${esc(l.name)}, ${PRESENCE_TYPES[l.type].label}"><i class="dot"></i><span class="tip r">${esc(l.name)}</span></button>`).join('');
 
 /* one entry per country in the choosers, in the order: hubs, offices, clients */
 const choices = PRESENCE_LOCATIONS.filter(l => l.primary);

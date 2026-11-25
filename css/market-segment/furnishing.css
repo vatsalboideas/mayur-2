@@ -7,6 +7,7 @@
 .m-hero{padding-top:clamp(120px,14vh,150px);padding-bottom:clamp(64px,6vw,100px)}
 .m-hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,616px);gap:32px 64px;align-items:end}
 .m-hero-top .left{display:flex;flex-direction:column;gap:28px}
+@media (min-width:901px) and (max-width:1250px){.m-hero-top{grid-template-columns:minmax(0,1fr) minmax(0,400px)}}
 .m-hero .display{max-width:none}
 .m-hero-sub{padding-bottom:.6em}
 .m-tabs-row{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(40px,4vw,64px)}
@@ -15,7 +16,7 @@
 .chip .soon{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:0;max-width:0;overflow:hidden;vertical-align:middle;transition:opacity .35s,max-width .45s}
 .chip.peek .soon{opacity:.6;max-width:120px}
 .m-hero-img{margin-top:clamp(28px,3vw,48px);aspect-ratio:1792/600;border-radius:16px;clip-path:inset(0 0 100% 0 round 16px)}
-.m-hero-img .inner{inset:-8% -2%;will-change:transform}
+.m-hero-img .inner{inset:0;will-change:transform}
 @media (max-width:900px){.m-hero-top{grid-template-columns:minmax(0,1fr)}.m-hero-img{aspect-ratio:4/3}.m-tabs-row .cap{display:none}}
 
 /* 02 overview */
@@ -43,7 +44,7 @@
 .split-foot{display:flex;flex-direction:column;gap:28px;max-width:420px}
 .split6 .split-img{position:relative;overflow:hidden;background:var(--card);height:min(76vh,880px)}
 .split6 .split-img .layer .inner{position:absolute;inset:-6% 0;background-size:cover;background-position:center;will-change:transform}
-.split6 .split-img .pn{position:absolute;left:28px;bottom:22px;z-index:2;font-size:var(--lab);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-shadow:0 1px 12px rgba(20,18,19,.4)}
+.split6 .split-img .pn{display:none;position:absolute;left:28px;bottom:22px;z-index:2;font-size:var(--lab);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-shadow:0 1px 12px rgba(20,18,19,.4)}
 .mob-t{display:none}
 .mob-img{display:none}
 @media (max-width:1100px){
@@ -85,6 +86,11 @@
 .explore .h1{font-size:clamp(40px,4.6vw,96px)}
 @media (max-width:900px){
   .explore .inv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+/* phones: stack the picture above the copy so the heading and buttons fit */
+@media (max-width:640px){
+  .explore .inv-grid{grid-template-columns:minmax(0,1fr)}
+  .explore .inv-img{aspect-ratio:4/3}
 }
 @media (prefers-reduced-motion:reduce){
   .ov-copy .stmt .w{opacity:1!important}

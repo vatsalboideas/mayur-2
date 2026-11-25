@@ -8,7 +8,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 /* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
 const IMG_DIR = '../img/';
 $$('[data-img]').forEach(el => {
-  const src = IMG_DIR + el.dataset.img + '.jpg', im = new Image();
+  const src = IMG_DIR + el.dataset.img + '.webp', im = new Image();
   im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
   im.src = src;
 });
@@ -168,7 +168,6 @@ if (reduced) { $('#histBar').style.transform = 'scaleX(1)'; return; }
 /* ---------- hero intro + parallax ---------- */
 const intro = gsap.timeline({ delay: .35 });
 intro.from('#heroTitle .line-mask>span', { yPercent: 110, duration: 1.4, ease: 'expo.out' })
-  .from('.c-hero .eyebrow', { opacity: 0, x: -16, duration: .9, ease: 'power3.out' }, '<.1')
   .from('.c-hero .hero-foot', { opacity: 0, duration: 1 }, '<.2');
 gsap.to('.s-hero-media .bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.s-hero', start: 'top top', end: 'bottom top', scrub: true } });
 
@@ -249,10 +248,6 @@ mm.add('(max-width: 900px)', () => {
   gsap.from('.rcard', { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '#histTrack', start: 'top 88%' } });
 });
 
-/* ---------- sustainable image ---------- */
-gsap.to('#sustImg', { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'none', scrollTrigger: { trigger: '#sustImg', start: 'top 92%', end: 'top 30%', scrub: true } });
-gsap.fromTo('#sustImg .inner', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#sustImg', start: 'top bottom', end: 'bottom top', scrub: true } });
-gsap.from('.sust-row', { y: 40, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.sust-list', start: 'top 85%' } });
 
 /* ---------- why mayur: rules draw, columns rise ---------- */
 $$('.why-item').forEach((it, i) => {

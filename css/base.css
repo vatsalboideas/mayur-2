@@ -485,6 +485,12 @@ section {
   gap: 28px
 }
 
+@media (min-width:901px) and (max-width:1250px) {
+  .sec-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px)
+  }
+}
+
 @media (max-width:900px) {
   .sec-head {
     grid-template-columns: minmax(0,1fr)
@@ -1509,24 +1515,24 @@ section {
 footer {
   color: var(--cream);
   background: var(--maroon);
-  padding-top: 40px;
-  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px))
+  padding-top: 28px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom, 0px))
 }
 
 .foot-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 330px));
-  gap: 40px
+  gap: 24px
 }
 
 .foot-col {
   display: flex;
   flex-direction: column;
-  gap: 14px
+  gap: 8px
 }
 
 .foot-col h4 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: var(--lab);
   font-weight: 500;
   letter-spacing: .08em;
@@ -1547,11 +1553,11 @@ footer {
 }
 
 .foot-line {
-  margin-top: clamp(36px, 4vw, 64px);
-  font-size: var(--h2);
-  line-height: 1.05;
-  letter-spacing: -.025em;
-  max-width: 22ch
+  margin-top: clamp(18px, 2vw, 28px);
+  font-size: clamp(22px, 2.3vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  max-width: 30ch
 }
 
 .foot-bottom {
@@ -1559,14 +1565,14 @@ footer {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  margin-top: 24px;
-  padding-top: 18px;
+  margin-top: 16px;
+  padding-top: 12px;
   border-top: 1px solid rgba(244, 238, 230, .2);
-  font-size: 16px
+  font-size: 14px
 }
 
 footer .logo b {
-  font-size: 40px
+  font-size: 32px
 }
 
 @media (max-width:900px) {
@@ -1752,11 +1758,22 @@ body :where([data-skel]:not(img)) {
   place-items: center;
   background: var(--maroon);
   color: var(--cream);
-  box-shadow: 0 10px 30px -10px rgba(20, 18, 19, .45);
+  box-shadow: 0 0 0 2px rgba(244, 238, 230, .9), 0 10px 30px -10px rgba(20, 18, 19, .55);
   opacity: 0;
   visibility: hidden;
   transform: translateY(16px);
-  transition: opacity .4s, transform .4s cubic-bezier(.2, .7, .2, 1), visibility .4s, background .3s
+  transition: opacity .4s, transform .4s cubic-bezier(.2, .7, .2, 1), visibility .4s, background .3s, color .3s, box-shadow .3s
+}
+
+/* over a dark / maroon background (e.g. the footer): light button with a dark arrow */
+.to-top.on-dark {
+  background: var(--cream);
+  color: var(--maroon);
+  box-shadow: 0 0 0 2px rgba(20, 18, 19, .35), 0 10px 30px -10px rgba(0, 0, 0, .6)
+}
+
+.to-top.on-dark:hover {
+  background: #fff
 }
 
 .to-top.is-on {
@@ -1911,17 +1928,17 @@ header.site.on-dark .logo img {
   }
 }
 
-/* ---- footer top row: four equal columns, logo and text columns all left-aligned (additive) ---- */
+/* ---- footer top row: logo on the left, Career and Contact Us grouped on the right ---- */
 @media (min-width: 901px) {
   .foot-top {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: clamp(24px, 3vw, 64px);
-    align-items: start;
-    justify-items: start
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    column-gap: clamp(32px, 4vw, 72px)
   }
 
   .foot-top .logo {
-    justify-self: start
+    margin-right: auto
   }
 }
 
@@ -2207,5 +2224,12 @@ header.site,
     left: 32cqw;
     top: 14cqh;
     width: min(32cqw, 40cqh)
+  }
+}
+
+/* phones: keep the footer's last line clear of the floating back-to-top button */
+@media (max-width: 700px) {
+  footer {
+    padding-bottom: max(72px, env(safe-area-inset-bottom, 0px))
   }
 }

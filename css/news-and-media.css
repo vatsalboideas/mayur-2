@@ -27,7 +27,8 @@
 .story--card .meta{padding:clamp(18px,1.5vw,28px);display:flex;flex-direction:column;gap:10px}
 .story--card .meta .cap{text-transform:uppercase;letter-spacing:.08em;font-weight:500}
 .story--card .meta .h4{margin:0}
-.story .ph .inner{transition:scale 1.4s cubic-bezier(.2,.7,.2,1)}
+.story .ph .inner{inset:0;transition:scale 1.4s cubic-bezier(.2,.7,.2,1)}
+.story--feature .ph .inner{background-position:center top}
 .story:hover .ph .inner{scale:1.06}
 a.story:hover{transform:translateY(-4px)}
 .story--media{grid-column:span 2;background:var(--maroon);color:var(--cream);padding:clamp(24px,2vw,40px);justify-content:space-between;min-height:clamp(320px,26vw,500px)}

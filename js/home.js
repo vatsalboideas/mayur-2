@@ -7,21 +7,21 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
 /* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
 const IMG_DIR = 'img/';
-const EXT = { 'hero-sofa':'png','hero-plant':'png','hero-table':'png' };
+const EXT = {};
 $$('[data-img]').forEach(el => {
-  const name = el.dataset.img, ext = EXT[name] || 'jpg';
+  const name = el.dataset.img, ext = EXT[name] || 'webp';
   const src = IMG_DIR + (/\.\w+$/.test(name) ? name : name + '.' + ext), im = new Image();
   im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
   im.src = src;
 });
-// customer logos: logo-01.png … logo-28.png when supplied
+// customer logos: logo-01.webp … logo-28.webp when supplied
 (() => {
   const grid = $('#logoGrid');
   for (let i = 1; i <= 28; i++) {
     const cell = document.createElement('div'); cell.className = 'logo-cell';
     const im = new Image(); im.alt = '';
     im.onerror = () => cell.remove();
-    im.src = IMG_DIR + 'logo-' + String(i).padStart(2, '0') + '.png';
+    im.src = IMG_DIR + 'logo-' + String(i).padStart(2, '0') + '.webp';
     cell.appendChild(im); grid.appendChild(cell);
   }
 })();

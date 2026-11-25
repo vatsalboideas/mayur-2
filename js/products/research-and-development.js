@@ -8,7 +8,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 /* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
 const IMG_DIR = '../img/';
 $$('[data-img]').forEach(el => {
-  const src = IMG_DIR + el.dataset.img + '.jpg', im = new Image();
+  const src = IMG_DIR + el.dataset.img + '.webp', im = new Image();
   im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
   im.src = src;
 });
@@ -174,7 +174,6 @@ if (reduced) {
 /* ---------- hero intro + parallax ---------- */
 const intro = gsap.timeline({ delay: .35 });
 intro.from('#heroTitle .line-mask>span', { yPercent: 110, duration: 1.4, ease: 'expo.out' })
-  .from('.c-hero .eyebrow', { opacity: 0, x: -16, duration: .9, ease: 'power3.out' }, '<.1')
   .from('.c-hero-sub', { opacity: 0, y: 24, duration: 1, ease: 'power3.out' }, '<.15')
   .from('.c-hero .hero-foot', { opacity: 0, duration: 1 }, '<.2');
 gsap.to('.s-hero-media .bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.s-hero', start: 'top top', end: 'bottom top', scrub: true } });

@@ -36,8 +36,9 @@
 .split-foot{display:flex;flex-direction:column;gap:28px;max-width:420px}
 .split5 .split-img{position:relative;overflow:hidden;background:var(--card);height:min(76vh,880px)}
 .pillar-stage .layer{display:grid;place-items:center;background:var(--card)}
-.pillar-stage .layer img{width:46%;max-width:320px;height:auto;will-change:transform}
-.pillar-stage .pn{position:absolute;left:32px;bottom:24px;font-size:var(--h2);letter-spacing:-.025em;line-height:1;color:var(--stone)}
+.pillar-stage .layer .inner{position:absolute;inset:-6% 0;background-size:cover;background-position:center;will-change:transform}
+.pillar-ic{display:block;width:clamp(56px,5vw,88px);height:auto;margin-top:clamp(20px,3svh,40px)}
+.pillar-stage .pn{position:absolute;left:32px;bottom:24px;z-index:2;font-size:var(--h2);letter-spacing:-.025em;line-height:1;color:var(--cream);text-shadow:0 1px 14px rgba(20,18,19,.45)}
 .mob-t{display:none}
 @media (max-width:1100px){
   .split5{height:auto}.split5 .split-pin{padding-top:96px}
@@ -82,6 +83,11 @@
 .investors .cta{display:flex;flex-wrap:wrap;gap:16px}
 @media (max-width:900px){
   #journey .inv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+/* phones: stack the picture above the copy so the heading and buttons fit */
+@media (max-width:640px){
+  #journey .inv-grid{grid-template-columns:minmax(0,1fr)}
+  #journey .inv-img{aspect-ratio:4/3}
 }
 
 /* impact is pinned to the viewport: the band is exactly one screen tall, the gaps between
