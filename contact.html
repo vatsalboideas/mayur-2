@@ -46,11 +46,11 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <p class="bl m-hero-sub">Whether you’re looking for material solutions, business partnerships or career opportunities, our team is here to help. Reach out to us, and we’ll connect you with the right team.</p>
     </div>
     <div class="m-tabs-row">
-      <div class="m-tabs" id="enqTabs" role="group" aria-label="Type of enquiry">
-        <button class="chip" type="button" aria-pressed="true" data-s="Material solutions">Material solutions</button>
-        <button class="chip" type="button" aria-pressed="false" data-s="Business partnerships">Business partnerships</button>
-        <button class="chip" type="button" aria-pressed="false" data-s="Career opportunities">Career opportunities</button>
-      </div>
+      <ul class="m-tabs m-points" id="enqTabs" aria-label="What we can help with">
+        <li class="chip" aria-pressed="true" data-s="Material solutions">Material solutions</li>
+        <li class="chip" aria-pressed="false" data-s="Business partnerships">Business partnerships</li>
+        <li class="chip" aria-pressed="false" data-s="Career opportunities">Career opportunities</li>
+      </ul>
     </div>
     <div class="m-hero-img ph" id="heroImg"><div class="inner" style="background-image:url('img/contact/hero.webp')" role="img" aria-label="Leather armchair with cushions"></div></div>
   </section>
@@ -59,7 +59,6 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <section class="touch container" id="form" data-fabric="#E4DED6" data-amp=".5">
     <div class="touch-grid">
       <div class="touch-copy">
-        <span class="eyebrow">Get in Touch</span>
         <h2 class="h1 rv-h">Contact<br>Form</h2>
         <p class="bl">Tell us a little about your enquiry and we’ll route it to the right team.</p>
         <dl class="touch-list">

@@ -91,8 +91,10 @@
 .lab .ap-title{gap:32px}
 .lab-copy{display:flex;flex-direction:column;gap:24px;max-width:520px}
 .lab-copy .stmt{margin:0}
-.chips{display:flex;gap:12px;flex-wrap:wrap}
-.chip[aria-hidden]{display:inline-flex;align-items:center;cursor:default}
+.lab .chips{display:flex;gap:28px;flex-wrap:wrap;margin:0}
+.lab .chip{display:inline-flex;align-items:center;height:auto;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font-size:16px;font-weight:500;letter-spacing:.01em;cursor:default;pointer-events:none;gap:10px}
+.lab .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--maroon);flex:none}
+.lab .chip:hover{border-color:transparent;background:transparent}
 .lab-grid{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .surf{margin:0;position:relative}
 .surf .ph{aspect-ratio:516/536;border-radius:16px}

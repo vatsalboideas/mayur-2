@@ -159,13 +159,8 @@ const pickFabric = () => {
 };
 gsap.ticker.add(pickFabric);
 
-/* ---------- enquiry type chips prefill the subject; form submit ---------- */
+/* ---------- enquiry labels are not selectable; form submit ---------- */
 const subj = $('#subject');
-$$('#enqTabs .chip').forEach(c => c.addEventListener('click', () => {
-  $$('#enqTabs .chip').forEach(x => x.setAttribute('aria-pressed', x === c));
-  subj.value = c.dataset.s;
-  const t = $('#form'); lenis ? lenis.scrollTo(t, { duration: 1.4 }) : t.scrollIntoView({ behavior: 'smooth' });
-}));
 $$('[data-contact-form]').forEach(form => {
   const status = $('[data-contact-status]', form);
   form.addEventListener('submit', e => {
