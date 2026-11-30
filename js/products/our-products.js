@@ -221,32 +221,28 @@ mm.add('(max-width: 1100px)', () => {
   $$('.split5 .slide').forEach(sl => gsap.from(sl, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: sl, start: 'top 88%' } }));
 });
 
-/* ---------- life at mayur: horizontal pinned scroll with drag ---------- */
-mm.add('(min-width: 901px)', () => {
-  const track = $('#histTrack');
-  const dist = () => Math.max(0, track.scrollWidth - (innerWidth - 2 * parseFloat(getComputedStyle(track.parentElement).paddingLeft)));
+/* ---------- the range: horizontal pinned scroll on every screen, drag on a mouse ---------- */
+(() => {
+  const track = $('#histTrack'); if (!track) return;
+  const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
-    scrollTrigger: { trigger: '.impact', start: 'top top', end: () => '+=' + (dist() + innerHeight * .6), pin: '.impact .hist-pin', scrub: 1, invalidateOnRefresh: true,
+    scrollTrigger: { trigger: '#range', start: 'top top', end: () => '+=' + (dist() + innerHeight * .6), pin: '#range .hist-pin', scrub: 1, invalidateOnRefresh: true,
       onUpdate: s => gsap.set('#histBar', { scaleX: .2 + s.progress * .8 }) } });
   $$('.rcard .inner').forEach(el => gsap.fromTo(el, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: el.closest('.rcard'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
-  const hst = tw.scrollTrigger, hp = $('.impact .hist-pin');
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const hst = tw.scrollTrigger, hp = $('#range .hist-pin');
   let dragging = false, sx = 0, sy = 0;
-  const down = e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); };
-  const move = e => { if (!dragging) return;
+  hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
+  hp.addEventListener('pointermove', e => { if (!dragging) return;
     const k = (hst.end - hst.start) / Math.max(1, dist());
     const y = Math.min(hst.end, Math.max(hst.start, sy + (sx - e.clientX) * k * 1.4));
-    lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); };
+    lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
   const stop = e => { if (!dragging) return; dragging = false; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
-  hp.addEventListener('pointerdown', down); hp.addEventListener('pointermove', move);
   hp.addEventListener('pointerup', stop); hp.addEventListener('pointercancel', stop);
   hp.addEventListener('dragstart', e => e.preventDefault());
-  const cur = $('#cursor'), en = () => cur.classList.add('big'), lv = () => cur.classList.remove('big');
-  hp.addEventListener('pointerenter', en); hp.addEventListener('pointerleave', lv);
-  return () => { ['pointerdown','pointermove','pointerup','pointercancel','pointerenter','pointerleave'].forEach((t, i) => hp.removeEventListener(t, [down, move, stop, stop, en, lv][i])); };
-});
-mm.add('(max-width: 900px)', () => {
-  gsap.from('.rcard', { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '#histTrack', start: 'top 88%' } });
-});
+  const cur = $('#cursor');
+  hp.addEventListener('pointerenter', () => cur.classList.add('big')); hp.addEventListener('pointerleave', () => cur.classList.remove('big'));
+})();
 
 
 /* ---------- why mayur: rules draw, columns rise ---------- */

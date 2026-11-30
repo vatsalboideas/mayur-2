@@ -109,7 +109,7 @@
 .rm-pins i{position:absolute;width:clamp(6px,.6vw,10px);aspect-ratio:1;margin:calc(clamp(6px,.6vw,10px) / -2) 0 0 calc(clamp(6px,.6vw,10px) / -2);border-radius:50%;background:#84000C}
 .rm-pins i.office{background:#141213}.rm-pins i.hub{background:#B8875A}
 .rm-pins i.plant{width:clamp(12px,1.1vw,18px);margin:calc(clamp(12px,1.1vw,18px) / -2) 0 0 calc(clamp(12px,1.1vw,18px) / -2);background:var(--maroon);box-shadow:0 0 0 5px rgba(132,0,12,.18)}
-.rm-tag{position:absolute;left:69.1%;top:55.2%;transform:translate(16px,-210%);text-transform:uppercase;letter-spacing:.08em;font-weight:500;white-space:nowrap;color:var(--maroon)}
+.rm-tag{position:absolute;left:69.1%;top:55.2%;z-index:2;transform:translate(-12%,18px);text-transform:uppercase;letter-spacing:.08em;font-weight:500;white-space:nowrap;color:var(--maroon);pointer-events:none}
 @media (max-width:1000px){.reach-top{grid-template-columns:minmax(0,1fr)}.reach-body{grid-template-columns:minmax(0,1fr)}}
 
 /* 06 cta */
@@ -122,6 +122,20 @@
 .cta-copy .cta{display:flex;flex-wrap:wrap;gap:16px}
 @media (max-width:1000px){.cta-grid{grid-template-columns:minmax(0,1fr)}.cta-img{aspect-ratio:4/3}}
 
+/* capabilities is pinned to the viewport on every screen: one screen tall, and the track is
+   translated by page scroll instead of a native sideways swipe */
+#capabilities .hist-pin{height:100vh;height:100svh;min-height:0;padding-block:clamp(88px,11svh,140px) clamp(16px,4svh,64px);gap:clamp(14px,3svh,96px)}
+#capabilities .ini-rail{min-width:0}
+@media (max-width:900px){
+  #capabilities .hist-pin{justify-content:flex-start}
+  #capabilities .sec-head,#capabilities .hist-meta{flex:none}
+  #capabilities .sec-head .h1{font-size:clamp(32px,8vw,56px)}
+  #capabilities .sec-head .bl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #capabilities .hist-track{width:max-content;overflow:visible;scroll-snap-type:none;padding-bottom:0;height:100%;align-items:stretch}
+  #capabilities .ini-rail{flex:1 1 auto;min-height:0;display:flex;overflow:hidden}
+  #capabilities .ini,#capabilities .ini--img{width:min(560px,82vw);height:100%;min-height:0}
+  #capabilities .ini--img{width:min(720px,86vw)}
+}
 /* capabilities is pinned to the viewport: the band is exactly one screen tall, the gaps between
    heading, cards and progress bar grow with the screen height, and the card row aims for
    half the screen but shrinks first on short windows so nothing is cropped */
@@ -152,4 +166,7 @@
 }
 
 /* keep the map tag inside the screen on narrow widths */
-@media (max-width:700px){.rm-tag{transform:translate(calc(-100% + 8px),-210%)}}
+@media (max-width:700px){
+  .reach-map{margin-bottom:28px}
+  .rm-tag{left:0;top:calc(100% + 10px);transform:none}
+}

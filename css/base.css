@@ -429,9 +429,26 @@ header.site .logo img {
 }
 
 .mobile-nav a {
+  position: relative;
+  width: max-content;
   font-size: clamp(32px, 9vw, 48px);
   letter-spacing: -.025em;
-  line-height: 1.15
+  line-height: 1.15;
+  opacity: .5
+}
+
+.mobile-nav a[aria-current="page"] {
+  opacity: 1
+}
+
+.mobile-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+  background: currentColor
 }
 
 @media (max-width:1100px) {
@@ -758,7 +775,8 @@ section {
     --t-font: clamp(30px, 8.2vw, 56px);
     --t-top: 104px;
     --t-gap: 3.6;
-    min-height: max(580px, 76svh)
+    height: 100svh;
+    min-height: 100svh
   }
 
   .hero-slide .lyr {
@@ -1130,6 +1148,75 @@ section {
 
   .mile-body {
     grid-template-columns: minmax(0,1fr)
+  }
+}
+
+/* home history: full-screen pinned scroller on phones and tablets, photos at their real shape */
+@media (max-width: 1100px) {
+  #history .hist-pin {
+    height: 100svh;
+    min-height: 100svh;
+    justify-content: flex-start;
+    padding-block: calc(env(safe-area-inset-top, 0px) + 88px) 20px;
+    gap: clamp(14px, 2.4svh, 28px)
+  }
+
+  #history .sec-head {
+    gap: 12px 28px
+  }
+
+  #history .sec-head .h1 {
+    font-size: clamp(36px, 8vw, 72px)
+  }
+
+  #history .sec-head .bl {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden
+  }
+
+  #history .hist-pin > .container:not(.sec-head):not(.hist-meta) {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex
+  }
+
+  #history .hist-track {
+    width: max-content;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+    height: 100%;
+    align-items: center
+  }
+
+  #history .hist-drag {
+    display: none
+  }
+
+  #history .mile {
+    width: min(720px, 90vw);
+    height: auto;
+    max-height: 100%;
+    min-height: 0;
+    scroll-snap-align: none;
+    gap: 14px;
+    padding: 12px
+  }
+
+  #history .mile .ph {
+    flex: none;
+    aspect-ratio: 297 / 273;
+    width: min(100%, calc(52svh * 1.088));
+    height: auto;
+    margin-inline: auto
+  }
+
+  #history .mile-body {
+    flex: none;
+    padding: 0 4px 8px;
+    gap: 8px
   }
 }
 
@@ -2135,58 +2222,105 @@ header.site,
   }
 }
 
-/* ---- home hero: phone layout — headline on top, furniture fits the width, footer row never touches the pictures (additive) ---- */
+/* ---- home hero: phone — one clean composition per slide, everything fully on screen ----
+   The picture group is centred in the free space between the headline and the dots.
+   Slide 1: whole sofa, table at its left end, plant at its right end.
+   Slide 2: whole car, two glass photo cards overlapping its roofline (right card sticks to the edge). */
 @media (max-width:700px) {
   .hero {
-    min-height: max(620px, 78svh);
-    /* room under the 3-line title; 0.353 maps that height to a sofa width past the cutout's empty top */
-    --hero-h: max(620px, 78svh);
+    height: 100svh;
+    min-height: 100svh;
     --title-end: calc(var(--t-top) + 3.4 * var(--t-font));
-    --stage: calc(var(--hero-h) - var(--title-end) - 160px)
+    --foot: 128px;
+    --stage: calc(100svh - var(--title-end) - var(--foot));
+    /* sofa artwork: visible height is .36 of its width once the empty top is cropped */
+    --sw: min(94vw, calc(var(--stage) / 0.62));
+    --sb: calc(var(--foot) + (var(--stage) - var(--sw) * .36) / 2)
   }
 
   .hero-dots {
-    bottom: 104px
+    bottom: 96px
   }
 
   .hero-slide .lyr {
-    bottom: 150px
+    bottom: var(--foot)
   }
 
   .cut.sofa {
-    width: min(92vw, calc(var(--stage) / 0.353));
-    left: 4vw;
-    bottom: 150px
+    width: var(--sw);
+    aspect-ratio: 1000 / 360;
+    background-size: 100% auto;
+    background-position: center bottom;
+    left: calc((100vw - var(--sw)) / 2);
+    bottom: var(--sb)
   }
 
   .cut.plant {
-    width: 24vw;
-    right: 2vw;
-    bottom: 150px
+    width: calc(var(--sw) * .27);
+    right: calc((100vw - var(--sw)) / 2 - 2vw);
+    bottom: calc(var(--sb) - 1vw);
+    background-position: center bottom
   }
 
   .cut.table {
-    width: min(22vw, calc(var(--stage) * 0.85));
-    left: 2vw;
-    bottom: clamp(150px, calc(var(--hero-h) - var(--title-end) - 16px - min(22vw, var(--stage) * 0.85)), calc(150px + 11vw))
+    width: calc(var(--sw) * .21);
+    left: calc((100vw - var(--sw)) / 2 - 2vw);
+    bottom: calc(var(--sb) + 3vw)
+  }
+
+  /* slide 2: sizes come from the free area (container units) so it fits every phone */
+  .hero-slide--2 .lyr {
+    --c: min(94cqw, 234cqh);
+    --ch: calc(var(--c) * .426);
+    --s1: min(29cqw, 26cqh);
+    --cb: calc((100cqh - var(--ch) - var(--s1) * .7) / 2)
   }
 
   .cut.car {
-    width: min(234.6cqh, 100cqw);
-    left: 0;
-    right: auto
+    width: var(--c);
+    left: calc((100cqw - var(--c)) / 2);
+    right: auto;
+    bottom: var(--cb)
+  }
+
+  .cut.box1,
+  .cut.box2 {
+    top: auto;
+    border: 4px solid rgba(255, 255, 255, .4);
+    background-clip: padding-box;
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: 0 14px 30px -12px rgba(20, 18, 19, .45), inset 0 0 0 1px rgba(255, 255, 255, .55)
+  }
+
+  .hero-slide--2 .lyr:nth-child(1),
+  .hero-slide--2 .lyr:nth-child(2) {
+    z-index: 2
+  }
+
+  .hero-slide--2 .lyr:nth-child(3) {
+    z-index: 1
   }
 
   .cut.box1 {
-    left: 4cqw;
-    top: 0;
-    width: min(30cqw, 34cqh)
+    left: calc((100cqw - var(--c)) / 2 + 2cqw);
+    width: var(--s1);
+    border-radius: 16px;
+    bottom: calc(var(--cb) + var(--ch) * .8)
   }
 
   .cut.box2 {
-    left: 38cqw;
-    top: 16cqh;
-    width: min(40cqw, 40cqh)
+    left: auto;
+    right: 0;
+    width: min(42cqw, 30cqh);
+    border-radius: 16px 0 0 16px;
+    border-right-width: 0;
+    bottom: calc(var(--cb) + var(--ch) * .98)
+  }
+
+  /* headline stays one flush column */
+  #heroTitle .line-mask {
+    margin-left: 0 !important
   }
 
   .hero-foot {
@@ -2198,55 +2332,110 @@ header.site,
   }
 }
 
-/* ---- home hero: tablet portrait (701-900px) — pictures sit inside the screen, clear of the footer row ---- */
-@media (min-width:701px) and (max-width:900px) {
+/* ---- home hero: tablet — same composition as the phone, scaled up ---- */
+@media (min-width:701px) and (max-width:1100px) {
   .hero {
-    --sw: min(84vw, calc((max(720px, 100svh) - 440px) * 1.283));
-    min-height: max(720px, 100svh)
+    height: 100svh;
+    min-height: 100svh;
+    --title-end: calc(var(--t-top) + 3.4 * var(--t-font));
+    --foot: 132px;
+    --stage: calc(100svh - var(--title-end) - var(--foot));
+    --sw: min(84vw, calc(var(--stage) / 0.62));
+    --sb: calc(var(--foot) + (var(--stage) - var(--sw) * .36) / 2)
   }
 
   .hero-dots {
-    bottom: 104px
+    bottom: 100px
   }
 
   .hero-slide .lyr {
-    bottom: 140px
+    bottom: var(--foot)
   }
 
   .cut.sofa {
     width: var(--sw);
+    aspect-ratio: 1000 / 360;
+    background-size: 100% auto;
+    background-position: center bottom;
     left: calc((100vw - var(--sw)) / 2);
-    bottom: 140px
+    bottom: var(--sb)
   }
 
   .cut.plant {
-    width: calc(var(--sw) * .26);
+    width: calc(var(--sw) * .25);
     right: calc((100vw - var(--sw)) / 2 - 2vw);
-    bottom: 140px
+    bottom: calc(var(--sb) - 1vw);
+    background-position: center bottom
   }
 
   .cut.table {
-    width: calc(var(--sw) * .24);
+    width: calc(var(--sw) * .19);
     left: calc((100vw - var(--sw)) / 2 - 2vw);
-    bottom: calc(140px + var(--sw) * .12)
+    bottom: calc(var(--sb) + 2vw)
+  }
+
+  .hero-slide--2 .lyr {
+    --c: min(90cqw, 234cqh);
+    --ch: calc(var(--c) * .426);
+    --s1: min(24cqw, 26cqh);
+    --cb: calc((100cqh - var(--ch) - var(--s1) * .7) / 2)
   }
 
   .cut.car {
-    width: min(234.6cqh, 100cqw);
-    left: 0;
-    right: auto
+    width: var(--c);
+    left: calc((100cqw - var(--c)) / 2);
+    right: auto;
+    bottom: var(--cb)
+  }
+
+  .cut.box1,
+  .cut.box2 {
+    top: auto;
+    border: 5px solid rgba(255, 255, 255, .4);
+    background-clip: padding-box;
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: 0 16px 34px -12px rgba(20, 18, 19, .45), inset 0 0 0 1px rgba(255, 255, 255, .55)
+  }
+
+  .hero-slide--2 .lyr:nth-child(1),
+  .hero-slide--2 .lyr:nth-child(2) {
+    z-index: 2
+  }
+
+  .hero-slide--2 .lyr:nth-child(3) {
+    z-index: 1
   }
 
   .cut.box1 {
-    left: 4cqw;
-    top: 2cqh;
-    width: min(24cqw, 34cqh)
+    left: calc((100cqw - var(--c)) / 2 + 2cqw);
+    width: var(--s1);
+    border-radius: 18px;
+    bottom: calc(var(--cb) + var(--ch) * .8)
   }
 
   .cut.box2 {
-    left: 32cqw;
-    top: 14cqh;
-    width: min(32cqw, 40cqh)
+    left: auto;
+    right: 0;
+    width: min(34cqw, 30cqh);
+    border-radius: 18px 0 0 18px;
+    border-right-width: 0;
+    bottom: calc(var(--cb) + var(--ch) * .98)
+  }
+
+  #heroTitle .line-mask {
+    margin-left: 0 !important
+  }
+}
+
+/* phones: pinned timelines keep clear of the header, and their "Scroll" label of the back-to-top button */
+@media (max-width: 700px) {
+  .history .hist-pin {
+    padding-top: max(108px, calc(11svh + 14px)) !important
+  }
+
+  .hist-meta {
+    padding-right: 64px
   }
 }
 

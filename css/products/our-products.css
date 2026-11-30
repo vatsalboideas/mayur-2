@@ -79,6 +79,19 @@
 .rcard .ph{overflow:hidden}
 .rcard .ph .inner{inset:-10% -10%}
 
+/* The range is pinned to the viewport on every screen: one screen tall, and the track
+   is translated by page scroll instead of a native sideways swipe. */
+#range .hist-stage{min-width:0}
+@media (max-width:900px){
+  #range .hist-pin{height:100svh;min-height:0;justify-content:flex-start;padding-block:calc(env(safe-area-inset-top,0px) + 88px) 16px;gap:clamp(14px,2.4svh,28px)}
+  #range .sec-head,#range .hist-meta{flex:none}
+  #range .sec-head .h1{font-size:clamp(32px,8vw,56px)}
+  #range .sec-head .bl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #range .hist-stage{flex:1 1 auto;min-height:0;display:flex;overflow:hidden}
+  #range .hist-track{width:max-content;overflow:visible;scroll-snap-type:none;padding-bottom:0;height:100%;align-items:stretch}
+  #range .rcard{width:min(560px,82vw);height:100%;min-height:0}
+  #range .rcard .ph{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto;width:100%;margin-bottom:8px}
+}
 /* The range is pinned to the viewport: header-safe gap on top, then the heading,
    the cards (which take all remaining height) and the progress bar at the bottom. */
 @media (min-width:901px){

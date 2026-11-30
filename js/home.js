@@ -49,11 +49,30 @@ $$('#chips .chip').forEach(c => c.addEventListener('click', () => {
   gsap.fromTo('.cert', { y: 24, opacity: .4 }, { y: 0, opacity: 1, duration: .7, stagger: .08, ease: 'power3.out' });
 }));
 
-/* ---------- board arrows ---------- */
+/* ---------- board arrows + phone auto-slide ---------- */
 const row = $('#boardRow');
 const step = () => (row.querySelector('.bm-card')?.offsetWidth || 300) + 24;
 $('#bPrev').addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
 $('#bNext').addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+(() => {
+  const phone = matchMedia('(max-width:700px)');
+  let timer;
+  const advance = () => {
+    if (!phone.matches) return;
+    const max = row.scrollWidth - row.clientWidth - 8;
+    if (row.scrollLeft >= max) row.scrollTo({ left: 0, behavior: 'smooth' });
+    else row.scrollBy({ left: step(), behavior: 'smooth' });
+  };
+  const start = () => {
+    clearInterval(timer);
+    if (phone.matches && !reduced) timer = setInterval(advance, 3200);
+  };
+  start();
+  phone.addEventListener('change', start);
+  row.addEventListener('pointerdown', () => clearInterval(timer));
+  row.addEventListener('pointerup', start);
+  row.addEventListener('pointercancel', start);
+})();
 
 /* ================= WebGL: one coated-fabric surface for the whole page ================= */
 const fabric = { color: new THREE.Color('#EAE5DD'), amp: { v: 1 }, scroll: 0, mx: 0, my: 0 };
@@ -285,29 +304,31 @@ mm.add('(min-width: 1101px)', () => {
 /* values stagger */
 gsap.from('.val > *:not(.rule)', { y: 40, opacity: 0, duration: 1, stagger: .04, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '.val-grid', start: 'top 85%' } });
 
-/* ---------- history: horizontal pinned scroll ---------- */
-mm.add('(min-width: 901px)', () => {
+/* ---------- history: horizontal pinned scroll (desktop, tablet and phone) ---------- */
+(() => {
   const track = $('#histTrack');
-  const dist = () => Math.max(0, track.scrollWidth - (innerWidth - 2 * parseFloat(getComputedStyle(track.parentElement).paddingLeft)));
+  const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
     scrollTrigger: { trigger: '.history', start: 'top top', end: () => '+=' + (dist() + innerHeight * .4), pin: '.hist-pin', scrub: 1, invalidateOnRefresh: true,
       onUpdate: s => gsap.set('#histBar', { scaleX: .33 + s.progress * .67 }) } });
   $$('.mile .inner').forEach(el => gsap.fromTo(el, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: el.closest('.mile'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
   $$('.mile .yr').forEach(el => gsap.from(el, { yPercent: 60, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: el.closest('.mile'), containerAnimation: tw, start: 'left 90%', end: 'left 50%', scrub: true } }));
-  // drag the timeline: horizontal drag maps onto page scroll
-  const hst = tw.scrollTrigger, hp = $('.hist-pin');
-  let dragging = false, sx = 0, sy = 0;
-  hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
-  hp.addEventListener('pointermove', e => { if (!dragging) return;
-    const k = (hst.end - hst.start) / Math.max(1, dist());
-    const y = Math.min(hst.end, Math.max(hst.start, sy + (sx - e.clientX) * k * 1.4));
-    lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
-  const stop = e => { if (!dragging) return; dragging = false; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
-  hp.addEventListener('pointerup', stop); hp.addEventListener('pointercancel', stop);
-  hp.addEventListener('dragstart', e => e.preventDefault());
-  const cur = $('#cursor');
-  hp.addEventListener('pointerenter', () => cur.classList.add('big')); hp.addEventListener('pointerleave', () => cur.classList.remove('big'));
-});
+  /* drag maps onto page scroll; touch keeps vertical scrolling so the pin can run */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const hst = tw.scrollTrigger, hp = $('.hist-pin');
+    let dragging = false, sx = 0, sy = 0;
+    hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
+    hp.addEventListener('pointermove', e => { if (!dragging) return;
+      const k = (hst.end - hst.start) / Math.max(1, dist());
+      const y = Math.min(hst.end, Math.max(hst.start, sy + (sx - e.clientX) * k * 1.4));
+      lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
+    const stop = e => { if (!dragging) return; dragging = false; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
+    hp.addEventListener('pointerup', stop); hp.addEventListener('pointercancel', stop);
+    hp.addEventListener('dragstart', e => e.preventDefault());
+    const cur = $('#cursor');
+    hp.addEventListener('pointerenter', () => cur.classList.add('big')); hp.addEventListener('pointerleave', () => cur.classList.remove('big'));
+  }
+})();
 
 /* ---------- board ---------- */
 gsap.from('.bm-card', { y: 90, opacity: 0, duration: 1.3, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: '#boardRow', start: 'top 88%' } });

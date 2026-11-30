@@ -84,7 +84,20 @@
 .callout.on .ln::after{background:var(--maroon)}
 .mat-foot{display:flex;align-items:center;gap:24px;margin-top:clamp(8px,1.6vh,24px)}
 .material .hist-bar{height:2px}
-@media (max-width:900px){.material{height:auto}.mat-pin{height:auto;padding-block:96px 48px}.mat-stage{min-height:0}.mat-canvas{height:auto;width:100%}.callout .ln{width:clamp(24px,8vw,60px)}.callout .cap{font-size:11px}.mat-foot .cap.muted{display:none}}
+@media (max-width:900px){
+  .material{height:360vh}
+  .mat-pin{height:100svh;min-height:0;padding-block:calc(env(safe-area-inset-top,0px) + 88px) 16px}
+  .mat-head{gap:10px}
+  .mat-head .h2{font-size:clamp(28px,7.2vw,40px)}
+  .mat-stage{display:flex;align-items:center;justify-content:center}
+  .mat-canvas{height:auto;width:100%;max-height:100%}
+  .callout .ln{width:clamp(20px,7vw,48px)}
+  .callout .cap{font-size:10px;letter-spacing:.04em}
+  .callout--r .cap{margin-left:8px}
+  .callout--l .cap{margin-right:8px}
+  .mat-foot{gap:12px}
+  .mat-foot .cap.muted{display:none}
+}
 
 /* 04 design lab */
 .lab{align-items:start}

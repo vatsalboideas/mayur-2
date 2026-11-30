@@ -239,30 +239,29 @@ mm.add('(max-width: 1100px)', () => {
   $$('.split6 .slide').forEach(sl => gsap.from(sl, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: sl, start: 'top 88%' } }));
 });
 
-/* ---------- application: dark horizontal pinned scroll with drag ---------- */
-mm.add('(min-width: 901px)', () => {
-  const track = $('#histTrack');
-  const dist = () => Math.max(0, track.scrollWidth - (innerWidth - 2 * parseFloat(getComputedStyle(track.parentElement).paddingLeft)));
+/* ---------- application: horizontal pinned scroll on every screen, drag on a mouse ---------- */
+(() => {
+  const track = $('#histTrack'); if (!track) return;
+  const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
     scrollTrigger: { trigger: '.application', start: 'top top', end: () => '+=' + (dist() + innerHeight * .4), pin: '.application .hist-pin', scrub: 1, invalidateOnRefresh: true,
       onUpdate: s => gsap.set('#histBar', { scaleX: .2 + s.progress * .8 }) } });
   $$('.app-card .inner').forEach(el => gsap.fromTo(el, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: el.closest('.app-card'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
   $$('.app-card').forEach(card => gsap.from(card.querySelectorAll('.cap, .h4, .bm'), { y: 30, opacity: 0, stagger: .06, ease: 'power2.out', scrollTrigger: { trigger: card, containerAnimation: tw, start: 'left 95%', end: 'left 60%', scrub: true } }));
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const hst = tw.scrollTrigger, hp = $('.application .hist-pin');
   let dragging = false, sx = 0, sy = 0;
-  const down = e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); };
-  const move = e => { if (!dragging) return;
+  hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
+  hp.addEventListener('pointermove', e => { if (!dragging) return;
     const k = (hst.end - hst.start) / Math.max(1, dist());
     const y = Math.min(hst.end, Math.max(hst.start, sy + (sx - e.clientX) * k * 1.4));
-    lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); };
+    lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
   const stop = e => { if (!dragging) return; dragging = false; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
-  hp.addEventListener('pointerdown', down); hp.addEventListener('pointermove', move);
   hp.addEventListener('pointerup', stop); hp.addEventListener('pointercancel', stop);
   hp.addEventListener('dragstart', e => e.preventDefault());
-  const cur = $('#cursor'), en = () => cur.classList.add('big'), lv = () => cur.classList.remove('big');
-  hp.addEventListener('pointerenter', en); hp.addEventListener('pointerleave', lv);
-  return () => { ['pointerdown','pointermove','pointerup','pointercancel','pointerenter','pointerleave'].forEach((t, i) => hp.removeEventListener(t, [down, move, stop, stop, en, lv][i])); };
-});
+  const cur = $('#cursor');
+  hp.addEventListener('pointerenter', () => cur.classList.add('big')); hp.addEventListener('pointerleave', () => cur.classList.remove('big'));
+})();
 
 /* ---------- performance attributes: cards rise, rules draw, textures drift ---------- */
 gsap.from('.attr', { y: 140, opacity: 0, duration: 1.5, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.attr-grid', start: 'top 85%' } });

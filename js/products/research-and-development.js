@@ -243,15 +243,9 @@ const setLayer = i => { if (i === matLayer) return; matLayer = i;
 const matUpdate = p => { drawFrame(frameAt(p)); gsap.set(matBar, { scaleX: .25 + p * .75 }); setLayer(Math.min(3, Math.floor(p * 4))); };
 const matProxy = { p: 0 };
 for (let i = 0; i < FRAMES; i++) { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (i === Math.round(frameAt(matProxy.p))) { matFrame = -1; drawFrame(i); } }; im.src = FRAME_SRC(i); frames[i] = im; }
-mm.add('(min-width: 901px)', () => {
-  gsap.to(matProxy, { p: 1, ease: 'none', onUpdate: () => matUpdate(matProxy.p),
-    scrollTrigger: { trigger: '.material', start: 'top top', end: 'bottom bottom', pin: '.mat-pin', pinSpacing: false, scrub: .4 } });
-  callouts.forEach(c => gsap.from($('.ln', c), { scaleX: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.material', start: 'top 60%' } }));
-});
-mm.add('(max-width: 900px)', () => {
-  gsap.to(matProxy, { p: 1, ease: 'none', onUpdate: () => matUpdate(matProxy.p),
-    scrollTrigger: { trigger: '.mat-stage', start: 'top 75%', end: 'bottom 25%', scrub: .4 } });
-});
+gsap.to(matProxy, { p: 1, ease: 'none', onUpdate: () => matUpdate(matProxy.p),
+  scrollTrigger: { trigger: '.material', start: 'top top', end: 'bottom bottom', pin: '.mat-pin', pinSpacing: false, scrub: .4, invalidateOnRefresh: true } });
+callouts.forEach(c => gsap.from($('.ln', c), { scaleX: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.material', start: 'top 60%' } }));
 
 /* ---------- design lab ---------- */
 gsap.from('.surf', { y: 120, opacity: 0, duration: 1.5, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.lab-grid', start: 'top 85%' } });

@@ -90,6 +90,22 @@
   #journey .inv-img{aspect-ratio:4/3}
 }
 
+/* community is pinned to the viewport on every screen: one screen tall, and the track is
+   translated by page scroll instead of a native sideways swipe */
+#impact .hist-pin{height:100vh;height:100svh;min-height:0;padding-block:clamp(88px,11svh,140px) clamp(16px,4svh,64px);gap:clamp(14px,3svh,96px)}
+#impact .ini-rail{min-width:0}
+@media (max-width:1100px){
+  #impact .hist-pin{justify-content:flex-start}
+  #impact .sec-head,#impact .hist-meta{flex:none}
+  #impact .sec-head .h1{font-size:clamp(32px,8vw,56px)}
+  #impact .sec-head .bl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #impact .hist-track{width:max-content;overflow:visible;scroll-snap-type:none;padding-bottom:0;height:100%;align-items:stretch}
+  #impact .ini-rail{flex:1 1 auto;min-height:0;display:flex;overflow:hidden}
+  #impact .ini,#impact .ini--img{width:min(560px,82vw);height:100%;min-height:0}
+  #impact .ini--img{width:min(720px,86vw)}
+  #impact .stats .h2{font-size:clamp(22px,5vw,36px)}
+  #impact .stats .h1{font-size:clamp(28px,7vw,48px)}
+}
 /* impact is pinned to the viewport: the band is exactly one screen tall, the gaps between
    heading, cards and progress bar grow with the screen height, and the card row aims for
    half the screen but shrinks first on short windows so nothing is cropped */
