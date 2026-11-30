@@ -224,7 +224,9 @@ mm.add('(max-width: 1100px)', () => {
 /* ---------- the range: horizontal pinned scroll on every screen, drag on a mouse ---------- */
 (() => {
   const track = $('#histTrack'); if (!track) return;
-  const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+  const isPhone = matchMedia('(max-width:700px)');
+  /* phones: stop with the last card fully inside the side padding (not cropped by it) */
+  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = isPhone.matches ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) : 0; return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
     scrollTrigger: { trigger: '#range', start: 'top top', end: () => '+=' + (dist() + innerHeight * .6), pin: '#range .hist-pin', scrub: 1, invalidateOnRefresh: true,
       onUpdate: s => gsap.set('#histBar', { scaleX: .2 + s.progress * .8 }) } });

@@ -224,7 +224,12 @@ gsap.ticker.add(pickFabric);
     gsap.set(layers(out), { x: 0 }); gsap.set(layers(inn), { x: d });
     out.classList.add('is-leaving'); inn.classList.add('is-entering'); out.style.zIndex = 2; inn.style.zIndex = 1;
     tl = gsap.timeline({ defaults: { ease: 'power2.inOut', force3D: true }, onComplete: () => { finish(n); start(); } });
-    layers(out).forEach((l, i) => tl.to(l, { x: -d, duration: EXIT }, i * STAGGER));
+    /* each piece leaves completely: travel at least to its own right edge, so a wide sofa never stops half way */
+    const rootLeft = root.getBoundingClientRect().left;
+    layers(out).forEach((l, i) => {
+      const c = l.firstElementChild, edge = c ? c.getBoundingClientRect().right - rootLeft + 24 : 0;
+      tl.to(l, { x: -Math.max(d, edge), duration: EXIT }, i * STAGGER);
+    });
     layers(inn).forEach((l, i) => tl.fromTo(l, { x: d }, { x: 0, duration: ENTER, immediateRender: true }, .22 + i * STAGGER));
     tl.to(lines[1], { marginLeft: INDENT()[n][0] + 'em', duration: ENTER }, .22).to(lines[2], { marginLeft: INDENT()[n][1] + 'em', duration: ENTER }, .22);
     setDots(n);
@@ -307,7 +312,9 @@ gsap.from('.val > *:not(.rule)', { y: 40, opacity: 0, duration: 1, stagger: .04,
 /* ---------- history: horizontal pinned scroll (desktop, tablet and phone) ---------- */
 (() => {
   const track = $('#histTrack');
-  const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+  const isPhone = matchMedia('(max-width:700px)');
+  /* phones: stop with the last card fully inside the side padding (not cropped by it) */
+  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = isPhone.matches ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) : 0; return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
     scrollTrigger: { trigger: '.history', start: 'top top', end: () => '+=' + (dist() + innerHeight * .4), pin: '.hist-pin', scrub: 1, invalidateOnRefresh: true,
       onUpdate: s => gsap.set('#histBar', { scaleX: .33 + s.progress * .67 }) } });
