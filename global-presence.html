@@ -71,7 +71,41 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <div class="gp-map" id="gpMap">
         <div class="gp-zoom" id="gpZoom">
           <img src="img/global-presence/map.svg" alt="World map showing Mayur Uniquoters client, office and warehouse locations" width="1823" height="997">
-          <div class="gp-pins" id="gpPins"></div>
+          <div class="gp-pins" id="gpPins">
+            <button class="pin pin--hub" type="button" data-id="mexico" style="left:17.3%;top:53.7%" aria-label="Mexico, Office / Warehouse & Clients"><i class="dot"></i><span class="tip r">Mexico</span></button>
+            <button class="pin pin--hub" type="button" data-id="south-africa" style="left:54.5%;top:83.5%" aria-label="South Africa, Office / Warehouse & Clients"><i class="dot"></i><span class="tip r">South Africa</span></button>
+            <button class="pin pin--hub" type="button" data-id="southeast-asia" style="left:81%;top:68.4%" aria-label="Southeast Asia, Office / Warehouse & Clients"><i class="dot"></i><span class="tip r">Southeast Asia</span></button>
+            <button class="pin pin--office" type="button" data-id="usa-east" style="left:19.4%;top:49.9%" aria-label="United States, Office / Warehouse"><i class="dot"></i><span class="tip r">United States</span></button>
+            <button class="pin pin--office" type="button" data-id="united-kingdom" style="left:44.3%;top:32.6%" aria-label="United Kingdom, Office / Warehouse"><i class="dot"></i><span class="tip r">United Kingdom</span></button>
+            <button class="pin pin--office" type="button" data-id="germany" style="left:50%;top:38.9%" aria-label="Germany, Office / Warehouse"><i class="dot"></i><span class="tip r">Germany</span></button>
+            <button class="pin pin--office" type="button" data-id="austria" style="left:52.4%;top:40.6%" aria-label="Austria, Office / Warehouse"><i class="dot"></i><span class="tip r">Austria</span></button>
+            <button class="pin pin--office" type="button" data-id="spain" style="left:44.2%;top:44.4%" aria-label="Spain, Office / Warehouse"><i class="dot"></i><span class="tip r">Spain</span></button>
+            <button class="pin pin--office" type="button" data-id="portugal" style="left:42%;top:43%" aria-label="Portugal, Office / Warehouse"><i class="dot"></i><span class="tip r">Portugal</span></button>
+            <button class="pin pin--office" type="button" data-id="uae" style="left:60.8%;top:54.3%" aria-label="United Arab Emirates, Office / Warehouse"><i class="dot"></i><span class="tip r">United Arab Emirates</span></button>
+            <button class="pin pin--office" type="button" data-id="india" style="left:69.1%;top:55.2%" aria-label="India, Office / Warehouse"><i class="dot"></i><span class="tip r">India</span></button>
+            <button class="pin pin--office" type="button" data-id="china" style="left:71.7%;top:46.2%" aria-label="China, Office / Warehouse"><i class="dot"></i><span class="tip r">China</span></button>
+            <button class="pin pin--office" type="button" data-id="brazil" style="left:26.4%;top:58.7%" aria-label="Brazil, Office / Warehouse"><i class="dot"></i><span class="tip r">Brazil</span></button>
+            <button class="pin pin--client" type="button" data-id="canada" style="left:22.4%;top:38.9%" aria-label="Canada, Our Clients"><i class="dot"></i><span class="tip r">Canada</span></button>
+            <button class="pin pin--client" type="button" data-id="usa-west" style="left:14.5%;top:43.5%" aria-label="United States, West, Our Clients"><i class="dot"></i><span class="tip r">United States, West</span></button>
+            <button class="pin pin--client" type="button" data-id="usa-midwest" style="left:19.9%;top:43.6%" aria-label="United States, Midwest, Our Clients"><i class="dot"></i><span class="tip r">United States, Midwest</span></button>
+            <button class="pin pin--client" type="button" data-id="argentina" style="left:21.3%;top:48.2%" aria-label="Argentina, Our Clients"><i class="dot"></i><span class="tip r">Argentina</span></button>
+            <button class="pin pin--client" type="button" data-id="chile" style="left:18.8%;top:51.9%" aria-label="Chile, Our Clients"><i class="dot"></i><span class="tip r">Chile</span></button>
+            <button class="pin pin--client" type="button" data-id="france" style="left:46.3%;top:33.6%" aria-label="France, Our Clients"><i class="dot"></i><span class="tip r">France</span></button>
+            <button class="pin pin--client" type="button" data-id="italy" style="left:49.5%;top:33.9%" aria-label="Italy, Our Clients"><i class="dot"></i><span class="tip r">Italy</span></button>
+            <button class="pin pin--client" type="button" data-id="poland" style="left:52.6%;top:32%" aria-label="Poland, Our Clients"><i class="dot"></i><span class="tip r">Poland</span></button>
+            <button class="pin pin--client" type="button" data-id="turkey" style="left:57.1%;top:38.5%" aria-label="Turkey, Our Clients"><i class="dot"></i><span class="tip r">Turkey</span></button>
+            <button class="pin pin--client" type="button" data-id="egypt" style="left:56.8%;top:49.9%" aria-label="Egypt, Our Clients"><i class="dot"></i><span class="tip r">Egypt</span></button>
+            <button class="pin pin--client" type="button" data-id="morocco" style="left:46.2%;top:46.2%" aria-label="Morocco, Our Clients"><i class="dot"></i><span class="tip r">Morocco</span></button>
+            <button class="pin pin--client" type="button" data-id="nigeria" style="left:54.5%;top:76.3%" aria-label="Nigeria, Our Clients"><i class="dot"></i><span class="tip r">Nigeria</span></button>
+            <button class="pin pin--client" type="button" data-id="kenya" style="left:55.7%;top:67.7%" aria-label="Kenya, Our Clients"><i class="dot"></i><span class="tip r">Kenya</span></button>
+            <button class="pin pin--client" type="button" data-id="saudi-arabia" style="left:61%;top:47.2%" aria-label="Saudi Arabia, Our Clients"><i class="dot"></i><span class="tip r">Saudi Arabia</span></button>
+            <button class="pin pin--client" type="button" data-id="bangladesh" style="left:72.2%;top:50.3%" aria-label="Bangladesh, Our Clients"><i class="dot"></i><span class="tip r">Bangladesh</span></button>
+            <button class="pin pin--client" type="button" data-id="japan" style="left:78.2%;top:46.2%" aria-label="Japan, Our Clients"><i class="dot"></i><span class="tip r">Japan</span></button>
+            <button class="pin pin--client" type="button" data-id="south-korea" style="left:74%;top:52.8%" aria-label="South Korea, Our Clients"><i class="dot"></i><span class="tip r">South Korea</span></button>
+            <button class="pin pin--client" type="button" data-id="australia" style="left:87%;top:80.6%" aria-label="Australia, Our Clients"><i class="dot"></i><span class="tip r">Australia</span></button>
+            <button class="pin pin--client" type="button" data-id="new-zealand" style="left:94.5%;top:88.2%" aria-label="New Zealand, Our Clients"><i class="dot"></i><span class="tip r">New Zealand</span></button>
+            <button class="pin pin--client" type="button" data-id="russia" style="left:74%;top:27%" aria-label="Russia, Our Clients"><i class="dot"></i><span class="tip r">Russia</span></button>
+          </div>
         </div>
       </div>
       <button class="gp-full" id="gpFull" type="button">Full view</button>
@@ -142,7 +176,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <!-- FOOTER -->
 <footer class="container dark" id="contact" data-dark>
   <div class="foot-top">
-    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><b>MAYUR</b><small>Uniquoters Ltd</small></a>
+    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="img/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
     <div class="foot-col"><h4><a href="careers.html">Career</a></h4><a href="careers.html#life">Life at Mayur</a><a href="careers.html#join">Student Programmes</a><a href="careers.html#join">Vacancies</a></div>
     <div class="foot-col"><h4><a href="contact.html">Contact Us</a></h4><a href="tel:+911423224001">+91-1423-224001</a><a href="mailto:info@mayur.biz">info@mayur.biz</a></div>
   </div>

@@ -5,34 +5,11 @@ if (reduced) root.classList.add('reduced');
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-/* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
-const IMG_DIR = '../img/';
-$$('[data-img]').forEach(el => {
-  const src = IMG_DIR + el.dataset.img + '.webp', im = new Image();
-  im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
-  im.src = src;
-});
-// 5P icons: hidden until the file exists (the big pillar number stays)
-$$('img[data-icon]').forEach(im => { im.onerror = () => im.remove(); im.src = IMG_DIR + im.dataset.icon + '.png'; });
-// standards logos: fall back to the framework name if the file is missing
-$$('img[data-logo]').forEach(im => {
-  im.onerror = () => { const s = document.createElement('span'); s.className = 'fb'; s.textContent = im.alt; im.replaceWith(s); };
-  im.src = IMG_DIR + im.dataset.logo;
-});
-/* brand logos from Figma */
-[['footer .logo','shared/logo-footer.svg']].forEach(([sel,file]) => {
-  const im = new Image(); im.alt = 'Mayur Uniquoters';
-  im.onload = () => { const a = $(sel); a.innerHTML = ''; im.style.height = '64px'; im.style.width = 'auto'; a.appendChild(im); };
-  im.src = IMG_DIR + file;
-});
-
 /* ---------- word splitting ---------- */
 $$('[data-words]').forEach(el => {
   el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
 });
-/* step names inside each slide for the stacked mobile layout */
 const stepBtns = $$('.split5 .split-list button');
-$$('.split5 .slide').forEach((sl, i) => sl.insertAdjacentHTML('afterbegin', `<span class="h2 mob-t">${stepBtns[i].textContent.replace('→', '').trim()}</span>`));
 
 /* ---------- mobile nav ---------- */
 const mBtn = $('#menuBtn'), mNav = $('#mnav');

@@ -5,34 +5,6 @@ if (reduced) root.classList.add('reduced');
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-/* ---------- images: load only if the file exists, otherwise keep the tinted placeholder ---------- */
-const IMG_DIR = 'img/';
-const EXT = {};
-$$('[data-img]').forEach(el => {
-  const name = el.dataset.img, ext = EXT[name] || 'webp';
-  const src = IMG_DIR + (/\.\w+$/.test(name) ? name : name + '.' + ext), im = new Image();
-  im.onload = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add('has-img'); el.closest('.ph')?.classList.add('has-img'); };
-  im.src = src;
-});
-// customer logos: logo-01.webp … logo-28.webp when supplied
-(() => {
-  const grid = $('#logoGrid');
-  for (let i = 1; i <= 28; i++) {
-    const cell = document.createElement('div'); cell.className = 'logo-cell';
-    const im = new Image(); im.alt = '';
-    im.onerror = () => cell.remove();
-    im.src = IMG_DIR + 'home/clients/logo-' + String(i).padStart(2, '0') + '.webp';
-    cell.appendChild(im); grid.appendChild(cell);
-  }
-})();
-
-/* brand logos from Figma, when exported */
-[['footer .logo','shared/logo-footer.svg']].forEach(([sel,file]) => {
-  const im = new Image(); im.alt = 'Mayur Uniquoters';
-  im.onload = () => { const a = $(sel); a.innerHTML = ''; im.style.height = '64px'; im.style.width = 'auto'; a.appendChild(im); };
-  im.src = IMG_DIR + file;
-});
-
 /* ---------- word splitting ---------- */
 $$('[data-words]').forEach(el => {
   el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');

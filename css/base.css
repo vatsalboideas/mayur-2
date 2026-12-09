@@ -534,25 +534,6 @@ section {
   overflow: hidden
 }
 
-.ph.has-img {
-  background-color: transparent
-}
-
-.ph .lab {
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  font-size: 12px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: .7
-}
-
-.ph.has-img .lab {
-  display: none
-}
-
 .dark .ph {
   background-color: #2a2526
 }
@@ -659,11 +640,14 @@ section {
 }
 
 .cut.sofa {
-  width: 75.5vw;
-  aspect-ratio: 1450/1130;
-  left: 15.6%;
-  bottom: 0;
-  background-position: center top
+  /* hero-sofa-1.webp is cropped to the sofa plus its floor shadow (1308x535, height .409 of width).
+     68vw wide, but never taller than the free space under the headline on short screens */
+  --sofa-w: min(68vw, calc((max(720px, 100svh) * .96 - var(--t-top) - 3.4 * var(--t-font) - 32px) / .409));
+  width: var(--sofa-w);
+  aspect-ratio: 1308/535;
+  left: calc(50% - var(--sofa-w) / 2);
+  bottom: 4%;
+  background-position: center bottom
 }
 
 .cut.plant {
@@ -737,11 +721,6 @@ section {
 }
 
 @media (max-width:900px) {
-  .cut.sofa {
-    width: 118vw;
-    left: -4%
-  }
-
   .cut.plant {
     width: 30vw;
     right: -2%
@@ -1354,10 +1333,10 @@ section {
   position: absolute;
   inset: 0;
   background-repeat: no-repeat;
-  background-size: 80% 100%;
+  background-size:100%;
   background-position: center top;
   transform-origin: center top;
-  scale: 1.28 1
+  /* scale: 1.28 1 */
 }
 
 .bm-card .meta {
@@ -1728,8 +1707,10 @@ footer {
   font-size: 14px
 }
 
-footer .logo b {
-  font-size: 32px
+footer .logo img {
+  display: block;
+  height: 64px;
+  width: auto
 }
 
 @media (max-width:900px) {
@@ -1863,12 +1844,12 @@ img[data-skel] {
 }
 
 img.skel-done {
-  animation: skelIn .5s ease both
+  animation: skelIn .3s ease both
 }
 
 [data-skel].skel-out:not(img)::after {
   opacity: 0;
-  transition: opacity .5s ease
+  transition: opacity .3s ease
 }
 
 /* background-image holders: shimmer layer on top until the picture is in */
@@ -1885,7 +1866,7 @@ body :where([data-skel]:not(img)) {
   background-color: #E4DED6;
   background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .6) 50%, transparent 70%);
   background-size: 200% 100%;
-  animation: skel 1.4s linear infinite;
+  animation: skel 1.4s linear infinite, skelIn .2s ease both;
   border-radius: inherit
 }
 
@@ -2280,7 +2261,7 @@ header.site,
     --title-end: calc(var(--t-top) + 3.4 * var(--t-font));
     --foot: 128px;
     --stage: calc(100svh - var(--title-end) - var(--foot));
-    /* sofa artwork: visible height is .36 of its width once the empty top is cropped */
+    /* picture-group width shared by both slides (slide 2's car is sized from it) */
     --sw: calc(var(--stage) * 1.389);
     --sb: calc(var(--foot) + var(--stage) * .09)
   }
@@ -2294,9 +2275,10 @@ header.site,
   }
 
   /* slide 1: big sofa (50% of the free height) bleeding off the right edge; table behind it, plant in front */
+  /* the sofa is drawn a little larger than the shared width (hero-sofa-1.webp, 1308x535) */
   .cut.sofa {
-    width: var(--sw);
-    aspect-ratio: 1000 / 360;
+    width: calc(var(--sw) * 1.09);
+    aspect-ratio: 1308 / 535;
     background-size: 100% auto;
     background-position: center bottom;
     left: 4vw;
@@ -2409,11 +2391,11 @@ header.site,
   }
 
   .cut.sofa {
-    width: var(--sw);
-    aspect-ratio: 1000 / 360;
+    width: calc(var(--sw) * 1.06);
+    aspect-ratio: 1308 / 535;
     background-size: 100% auto;
     background-position: center bottom;
-    left: calc((100vw - var(--sw)) / 2);
+    left: calc((100vw - var(--sw) * 1.06) / 2);
     bottom: var(--sb)
   }
 
@@ -2757,5 +2739,16 @@ header.site,
   .ap-title h2 {
     font-size: clamp(36px, 3.9vw, 76px);
     line-height: 1.08
+  }
+}
+
+/* ---- Sustainability 5P: the picture card keeps the 9:16 shape of its images on every desktop size.
+   It takes the column width unless that would make it taller than the usual card height, then it narrows instead ---- */
+@media (min-width:1101px) {
+  #framework .split-img {
+    width: min(100%, calc(min(80vh, 880px) * 9 / 16));
+    height: auto;
+    aspect-ratio: 9 / 16;
+    justify-self: end
   }
 }

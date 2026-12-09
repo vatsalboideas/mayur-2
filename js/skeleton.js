@@ -1,30 +1,36 @@
 /* Skeleton loader for every image on the site.
-   <img> tags and background-image elements (data-img, inline style) show a shimmering placeholder
-   until the file has loaded. Background pictures stay behind the skeleton for at least MIN ms so it
-   is perceptible even on fast connections, then fade out. Decorative SVGs, hero cut-outs and anything
-   marked data-no-skel are skipped. */
+   The shimmer appears ONLY when a picture is slow: if it arrives within DELAY ms (cached or a fast
+   connection) it simply shows, with no placeholder and no artificial wait. Once a slow picture
+   arrives the shimmer fades straight away.
+   Covers <img> tags and inline style="background-image:url(...)" holders. Decorative SVGs, header logos, hero cut-outs and
+   anything marked data-no-skel are skipped. */
 (() => {
   const SKIP = 'a.logo img, .cut, [data-no-skel]';
-  const MIN = 650, FADE = 500;
+  const DELAY = 150;      // ms a picture may take before the shimmer is shown
+  const FADE = 300;       // ms for the shimmer to fade once the picture is in
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* a holder is released once its picture has loaded AND it has been on screen for MIN ms,
-     so the skeleton is actually seen (not hidden behind an off-screen timer) */
-  const seen = el => new Promise(res => {
-    if (!('IntersectionObserver' in window)) return res();
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(res, reduced ? 0 : MIN); } }, { threshold: .05 });
-    io.observe(el);
-  });
-  const release = el => seen(el).then(() => {
+  /* start watching an element: the shimmer is only switched on if it is still loading after DELAY */
+  const pending = el => {
+    el._skelT = setTimeout(() => { el._skelT = 0; el.setAttribute('data-skel', ''); }, DELAY);
+  };
+
+  /* the picture has arrived (or failed): cancel the pending shimmer, or fade it out if it is showing */
+  const done = el => {
+    if (el._skelT) { clearTimeout(el._skelT); el._skelT = 0; return; }
+    if (!el.hasAttribute('data-skel')) return;
+    if (el.tagName === 'IMG') { el.removeAttribute('data-skel'); el.classList.add('skel-done'); return; }
+    if (reduced) { el.removeAttribute('data-skel'); return; }
     el.classList.add('skel-out');
-    setTimeout(() => { el.removeAttribute('data-skel'); el.classList.remove('skel-out'); el.classList.add('skel-done'); }, reduced ? 0 : FADE);
-  });
+    setTimeout(() => { el.removeAttribute('data-skel'); el.classList.remove('skel-out'); }, FADE);
+  };
 
   const watchImg = img => {
-    if (img.matches(SKIP) || /\.svg(\?|$)/i.test(img.currentSrc || img.src || '')) return;
+    if (img._skel || img.matches(SKIP) || /\.svg(\?|$)/i.test(img.currentSrc || img.src || '')) return;
+    img._skel = 1;
     if (img.complete && img.naturalWidth) return;
-    img.setAttribute('data-skel', '');
-    const fin = () => { img.removeAttribute('data-skel'); img.classList.add('skel-done'); };
+    pending(img);
+    const fin = () => done(img);
     img.addEventListener('load', fin, { once: true });
     img.addEventListener('error', fin, { once: true });
   };
@@ -34,39 +40,32 @@
     return m ? m[1] : null;
   };
 
+  /* inline style="background-image:url(...)": the browser is already fetching it; this Image() reuses that request */
   const watchBg = el => {
-    if (el.matches(SKIP) || el.hasAttribute('data-skel')) return;
+    if (el._skel || el.matches(SKIP)) return;
+    el._skel = 1;
     const src = urlOf(el);
-    if (src) {
-      el.setAttribute('data-skel', '');
-      const im = new Image();
-      im.onload = im.onerror = () => release(el);
-      im.src = src;
-      return;
-    }
-    /* [data-img]: the page script sets .has-img once the file exists; give up quietly if it never does */
-    if (el.hasAttribute('data-img')) {
-      el.setAttribute('data-skel', '');
-      if (el.classList.contains('has-img')) { release(el); return; }
-      const mo = new MutationObserver(() => { if (el.classList.contains('has-img')) { mo.disconnect(); release(el); } });
-      mo.observe(el, { attributes: true, attributeFilter: ['class'] });
-      setTimeout(() => { mo.disconnect(); release(el); }, 12000);
-    }
+    if (!src) return;
+    const im = new Image();
+    im.src = src;
+    if (im.complete && im.naturalWidth) return;
+    pending(el);
+    im.onload = im.onerror = () => done(el);
   };
 
   const scan = root => {
     root.querySelectorAll('img').forEach(watchImg);
-    root.querySelectorAll('[data-img], [style*="background-image"]').forEach(watchBg);
+    root.querySelectorAll('[style*="background-image"]').forEach(watchBg);
   };
 
-  /* run as early as possible: before first paint of the image holders */
+  /* run before the page scripts so every holder is watched before its picture can arrive */
   const init = () => {
     scan(document);
     new MutationObserver(list => list.forEach(r => r.addedNodes.forEach(n => {
       if (n.nodeType !== 1) return;
       if (n.tagName === 'IMG') watchImg(n);
-      if (n.matches && n.matches('[data-img], [style*="background-image"]')) watchBg(n);
-      n.querySelectorAll && scan(n);
+      else if (n.matches('[style*="background-image"]')) watchBg(n);
+      scan(n);
     }))).observe(document.body, { childList: true, subtree: true });
   };
   if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
