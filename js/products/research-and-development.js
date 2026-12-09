@@ -20,7 +20,7 @@ $$('img[data-logo]').forEach(im => {
   im.src = IMG_DIR + im.dataset.logo;
 });
 /* brand logos from Figma */
-[['footer .logo','logo-footer.svg']].forEach(([sel,file]) => {
+[['footer .logo','shared/logo-footer.svg']].forEach(([sel,file]) => {
   const im = new Image(); im.alt = 'Mayur Uniquoters';
   im.onload = () => { const a = $(sel); a.innerHTML = ''; im.style.height = '64px'; im.style.width = 'auto'; a.appendChild(im); };
   im.src = IMG_DIR + file;
@@ -166,7 +166,7 @@ gsap.ticker.add(pickFabric);
 if (reduced) {
   const c = $('#matCanvas'), im = new Image();
   im.onload = () => c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-  im.src = '../img/research-and-development/material/material-001.webp';
+  im.src = '../img/products/research-and-development/material/material-001.webp';
   $$('.callout').forEach(x => x.classList.add('on'));
   return;
 }
@@ -226,7 +226,7 @@ mm.add('(max-width: 1100px)', () => {
 
 
 /* ---------- our material: scroll-scrubbed image sequence (GSAP ScrollTrigger) ---------- */
-const FRAMES = 42, FRAME_SRC = i => `../img/research-and-development/material/material-${String(i + 1).padStart(3, '0')}.webp`;
+const FRAMES = 42, FRAME_SRC = i => `../img/products/research-and-development/material/material-${String(i + 1).padStart(3, '0')}.webp`;
 const callouts = $$('.callout'), matBar = $('#matBar'), matCount = $('#matCount'), matCanvas = $('#matCanvas'), mctx = matCanvas.getContext('2d');
 const frames = new Array(FRAMES);
 let matFrame = -1, matLayer = 0;

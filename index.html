@@ -7,6 +7,11 @@
 try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeItem('from-nav'); document.documentElement.classList.add('from-nav'); } } catch (e) {}
 </script>
 <title>Mayur Uniquoters</title>
+<link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg">
+<link rel="shortcut icon" href="img/favicon/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
+<link rel="manifest" href="img/favicon/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap">
@@ -17,7 +22,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <div class="cursor" id="cursor" aria-hidden="true"><span>Drag</span></div>
 
 <header class="site" id="hdr">
-  <a href="#top" class="logo" aria-label="Mayur Uniquoters home"><img src="img/logo.svg" alt=""></a>
+  <a href="#top" class="logo" aria-label="Mayur Uniquoters home"><img src="img/shared/logo.svg" alt=""></a>
   <nav class="nav" aria-label="Primary">
     <a href="#about" class="active">About</a>
     <a href="market-segment/furnishing.html">Market Segment</a>
@@ -43,14 +48,14 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
     </h1>
     <div class="hero-stage" aria-hidden="true">
       <div class="hero-slide is-active">
-        <div class="lyr" data-layer><div class="cut sofa" data-img="hero-sofa" data-depth="0.6"></div></div>
-        <div class="lyr" data-layer><div class="cut plant" data-img="hero-plant" data-depth="1.1"></div></div>
-        <div class="lyr" data-layer><div class="cut table" data-img="hero-table" data-depth="1.4"></div></div>
+        <div class="lyr" data-layer><div class="cut sofa" data-img="home/hero/hero-sofa" data-depth="0.6"></div></div>
+        <div class="lyr" data-layer><div class="cut plant" data-img="home/hero/hero-plant" data-depth="1.1"></div></div>
+        <div class="lyr" data-layer><div class="cut table" data-img="home/hero/hero-table" data-depth="1.4"></div></div>
       </div>
       <div class="hero-slide hero-slide--2">
-        <div class="lyr" data-layer><div class="cut box1" data-img="about/carousel/second/first-box.webp" data-depth="1.2"></div></div>
-        <div class="lyr" data-layer><div class="cut box2" data-img="about/carousel/second/second-box.webp" data-depth="1.5"></div></div>
-        <div class="lyr" data-layer><div class="cut car" data-img="about/carousel/second/car.webp" data-depth="0.6"></div></div>
+        <div class="lyr" data-layer><div class="cut box1" data-img="home/hero/first-box.webp" data-depth="1.2"></div></div>
+        <div class="lyr" data-layer><div class="cut box2" data-img="home/hero/second-box.webp" data-depth="1.5"></div></div>
+        <div class="lyr" data-layer><div class="cut car" data-img="home/hero/car.webp" data-depth="0.6"></div></div>
       </div>
     </div>
     <div class="hero-dots" role="tablist" aria-label="Hero slides">
@@ -73,10 +78,10 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <p class="h3 stmt" data-words>Driven by innovation, advanced manufacturing and responsible practices, we develop high-performance material solutions for the automotive, footwear, furnishing and lifestyle industries, delivering quality that is trusted across global markets.</p>
     </div>
     <div class="about-imgs">
-      <div class="ph" data-img="about-1" data-speed="-6"><span class="lab">About image 1</span></div>
-      <div class="ph" data-img="about-2" data-speed="8"><span class="lab">About image 2</span></div>
-      <div class="ph" data-img="about-3" data-speed="-4"><span class="lab">About image 3</span></div>
-      <div class="ph" data-img="about-4" data-speed="10"><span class="lab">About image 4</span></div>
+      <div class="ph" data-img="home/about/about-1" data-speed="-6"><span class="lab">About image 1</span></div>
+      <div class="ph" data-img="home/about/about-2" data-speed="8"><span class="lab">About image 2</span></div>
+      <div class="ph" data-img="home/about/about-3" data-speed="-4"><span class="lab">About image 3</span></div>
+      <div class="ph" data-img="home/about/about-4" data-speed="10"><span class="lab">About image 4</span></div>
     </div>
   </section>
 
@@ -86,45 +91,44 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <div class="split-list" role="tablist" aria-label="Purpose">
         <button class="on" data-i="0" role="tab"><span class="ar">→</span>Vision</button>
         <button data-i="1" role="tab"><span class="ar">→</span>Mission</button>
+        <button data-i="2" role="tab"><span class="ar">→</span>Values</button>
       </div>
       <div class="split-copy">
         <div class="slides">
           <div class="slide"><p class="h4">To be the global leader in our industry through a great customer experience.</p></div>
           <div class="slide"><p class="bl">Drive profitable growth by providing an excellent customer experience through consistency, high-quality products and services, with great stakeholder relationships, in a sustainable manner.</p></div>
+          <div class="slide"><p class="h4">The principles that guide every decision, every partnership and every innovation.</p></div>
         </div>
-        <span class="cap muted" id="splitCount">01 / 02</span>
+        <span class="cap muted" id="splitCount">01 / 03</span>
       </div>
       <div class="split-img ph" aria-hidden="true">
-        <div class="layer" data-img="split"></div>
-        <div class="layer" data-img="about-1"></div>
+        <div class="layer" data-img="home/about/split"></div>
+        <div class="layer" data-img="home/about/about-1"></div>
+        <div class="layer" data-img="home/about/about-2"></div>
       </div>
     </div>
   </section>
 
   <!-- 04 VALUES -->
   <section class="values container" id="values" data-fabric="#EFEBE5" data-amp=".5">
-    <div class="sec-head">
-      <div class="left"><h2 class="h1 rv-h">Values</h2></div>
-      <p class="h4">The principles that guide every decision, every partnership and every innovation.</p>
-    </div>
     <div class="val-grid">
       <div class="val"><div class="rule"></div><span class="cap muted">01</span>
-        <img class="vi" src="img/icon-1.svg" alt="" width="64" height="64">
+        <img class="vi" src="img/home/icons/icon-1.svg" alt="" width="64" height="64">
         <h3 class="h4">Customer First</h3></div>
       <div class="val"><div class="rule"></div><span class="cap muted">02</span>
-        <img class="vi" src="img/icon-2.svg" alt="" width="64" height="64">
+        <img class="vi" src="img/home/icons/icon-2.svg" alt="" width="64" height="64">
         <h3 class="h4">Innovation</h3></div>
       <div class="val"><div class="rule"></div><span class="cap muted">03</span>
-        <img class="vi" src="img/icon-3.svg" alt="" width="64" height="64">
+        <img class="vi" src="img/home/icons/icon-3.svg" alt="" width="64" height="64">
         <h3 class="h4">Quality</h3></div>
       <div class="val"><div class="rule"></div><span class="cap muted">04</span>
-        <img class="vi" src="img/icon-4.svg" alt="" width="64" height="64">
+        <img class="vi" src="img/home/icons/icon-4.svg" alt="" width="64" height="64">
         <h3 class="h4">People</h3></div>
       <div class="val"><div class="rule"></div><span class="cap muted">05</span>
-        <img class="vi" src="img/icon-5.svg" alt="" width="64" height="64">
+        <img class="vi" src="img/home/icons/icon-5.svg" alt="" width="64" height="64">
         <h3 class="h4">One Team</h3></div>
       <div class="val"><div class="rule"></div><span class="cap muted">06</span>
-        <img class="vi" src="img/icon-6.svg" alt="" width="64" height="64">
+        <img class="vi" src="img/home/icons/icon-6.svg" alt="" width="64" height="64">
         <h3 class="h4">Responsibility</h3></div>
     </div>
   </section>
@@ -138,19 +142,35 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       </div>
       <div class="container" style="overflow:visible">
         <div class="hist-track" id="histTrack">
-          <article class="mile"><div class="ph"><div class="inner" data-img="about/history/image1.webp"></div><span class="lab">1994</span></div>
-            <div class="mile-body"><span class="yr">1994</span><p class="bm">Mayur Uniquoters was founded with its first manufacturing facility in Jaitpura, Jaipur.</p></div></article>
-          <article class="mile"><div class="ph"><div class="inner" data-img="about/history/image2.webp"></div><span class="lab">1995</span></div>
-            <div class="mile-body"><span class="yr">1995</span><p class="bm">First export shipment, marking the beginning of our global journey.</p></div></article>
-          <article class="mile"><div class="ph"><div class="inner" data-img="about/history/image3.webp"></div><span class="lab">2012</span></div>
-            <div class="mile-body"><span class="yr">2012</span><p class="bm">Established our wholly owned subsidiary in Texas, USA.</p></div></article>
-          <article class="mile"><div class="ph"><div class="inner" data-img="about/history/image4.webp"></div><span class="lab">2015-2018</span></div>
-            <div class="mile-body"><span class="yr">2015-2018</span><p class="bm">Expanded manufacturing capabilities, strengthened quality systems and introduced new production technologies.</p></div></article>
-          <article class="mile"><div class="ph"><div class="inner" data-img="about/history/image1.webp"></div><span class="lab">2019</span></div>
-            <div class="mile-body"><span class="yr">2019</span><p class="bm">Became a member of the United Nations Global Compact, reinforcing our commitment to responsible growth.</p></div></article>
-          <article class="mile"><div class="ph"><div class="inner" data-img="about/history/image2.webp"></div><span class="lab">2020-2024</span></div>
-            <div class="mile-body"><span class="yr">2020-2024</span><p class="bm">Published our first Sustainability Report, expanded global operations and strengthened manufacturing infrastructure with new facilities and subsidiaries.</p></div></article>
-</div>
+          <article class="mile"><div class="ph"><div class="inner" data-img="home/history/1994-jaitpura-plant.webp"></div><span class="lab">1994</span></div>
+            <div class="mile-body"><span class="yr">1994</span><p class="bm">Establishment of the company at Jaitpura plant with one PVC coating line.</p></div></article>
+          <article class="mile"><div class="ph"><div class="inner" data-img="home/history/1995-96-first-export.webp"></div><span class="lab">1995-96</span></div>
+            <div class="mile-body"><span class="yr">1995-96</span><p class="bm">1st export shipment.</p></div></article>
+          <article class="mile mile--logo"><div class="ph"><div class="inner" data-img="home/history/2005-iso-9001.png"></div><span class="lab">2005</span></div>
+            <div class="mile-body"><span class="yr">2005</span><p class="bm">Quality Certification ISO 9001:2000.</p></div></article>
+          <article class="mile mile--logo"><div class="ph"><div class="inner" data-img="home/history/2012-forbes-asia.webp"></div><span class="lab">2012</span></div>
+            <div class="mile-body"><span class="yr">2012</span><p class="bm">Received Forbes Asia Top 200 Best Under a Billion Company.</p></div></article>
+          <article class="mile"><div class="ph"><div class="inner" data-img="home/history/2012-dhodsar-knitting-plant.webp"></div><span class="lab">2012</span></div>
+            <div class="mile-body"><span class="yr">2012</span><p class="bm">New Knitting Plant at Dhodsar.</p></div></article>
+          <article class="mile mile--logo"><div class="ph"><div class="inner" data-img="home/history/2016-iatf-16949.webp"></div><span class="lab">2016</span></div>
+            <div class="mile-body"><span class="yr">2016</span><p class="bm">IATF 16949 automotive export certification.</p></div></article>
+          <article class="mile"><div class="ph"><div class="inner" data-img="home/history/2018-perforation-facility.webp"></div><span class="lab">2018</span></div>
+            <div class="mile-body"><span class="yr">2018</span><p class="bm">Surface enhancement process (added Perforation facility).</p></div></article>
+          <article class="mile mile--logo"><div class="ph"><div class="inner" data-img="home/history/2019-futura-textiles.png"></div><span class="lab">2019</span></div>
+            <div class="mile-body"><span class="yr">2019</span><p class="bm">Acquisition of Futura Textiles Inc. (USA).</p></div></article>
+          <article class="mile"><div class="ph"><div class="inner" data-img="home/history/2019-dhodsar-paste-automation.webp"></div><span class="lab">2019</span></div>
+            <div class="mile-body"><span class="yr">2019</span><p class="bm">Automation in PVC/PU paste preparations at Dhodsar plant.</p></div></article>
+          <article class="mile"><div class="ph"><div class="inner" data-img="home/history/2019-gwalior-pu-plant.webp"></div><span class="lab">2019</span></div>
+            <div class="mile-body"><span class="yr">2019</span><p class="bm">New PU Plant at Gwalior (M.P.) with 1 set of Dry &amp; Wet coating lines.</p></div></article>
+          <article class="mile mile--logo"><div class="ph"><div class="inner" data-img="home/history/2020-un-global-compact.png"></div><span class="lab">2020</span></div>
+            <div class="mile-body"><span class="yr">2020</span><p class="bm">Our membership with United Nations Global Compact.</p></div></article>
+          <article class="mile"><div class="ph"><div class="inner" data-img="home/history/2021-foam-lamination.webp"></div><span class="lab">2021</span></div>
+            <div class="mile-body"><span class="yr">2021</span><p class="bm">Added Foam Lamination Facility.</p></div></article>
+          <article class="mile mile--logo"><div class="ph"><div class="inner" data-img="home/history/2023-texture-and-hues.png"></div><span class="lab">2023</span></div>
+            <div class="mile-body"><span class="yr">2023</span><p class="bm">New Retail brand “Texture and Hues” launched for home furnishing.</p></div></article>
+          <article class="mile mile--logo"><div class="ph"><div class="inner" data-img="home/history/2026-bis-licence.png"></div><span class="lab">2026</span></div>
+            <div class="mile-body"><span class="yr">2026</span><p class="bm">Acquired BIS license for cinema seating.</p></div></article>
+        </div>
       </div>
       <div class="container hist-meta">
         <div class="hist-bar" style="flex:1"><i id="histBar"></i></div>
@@ -161,7 +181,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 
   <!-- 06 FOUNDER -->
   <section class="founder" id="founder" data-fabric="#191516" data-amp=".5" data-dark>
-    <img class="bg" src="img/founder.webp" alt="Suresh Kumar Poddar, Chairman and Managing Director">
+    <img class="bg" src="img/home/leadership/founder.webp" alt="Suresh Kumar Poddar, Chairman and Managing Director">
     <div class="shade"></div>
     <div class="content container">
       <div></div>
@@ -183,11 +203,11 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       </div>
     </div>
     <div class="board-row" id="boardRow">
-      <article class="bm-card"><div class="ph"><div class="inner" data-img="board-1"></div></div><div class="meta"><span class="name">Suresh Kumar Poddar</span><span class="bm muted">Chairman &amp; Managing Director</span></div></article>
-      <article class="bm-card"><div class="ph"><div class="inner" data-img="board-2"></div></div><div class="meta"><span class="name">Arun Bagaria</span><span class="bm muted">Whole Time Executive Director</span></div></article>
-      <article class="bm-card"><div class="ph"><div class="inner" data-img="board-3"></div></div><div class="meta"><span class="name">Shyam Agrawal</span><span class="bm muted">Independent Director</span></div></article>
-      <article class="bm-card"><div class="ph"><div class="inner" data-img="board-4"></div></div><div class="meta"><span class="name">Nivedita Ravindra Sarda</span><span class="bm muted">Independent Director</span></div></article>
-      <article class="bm-card"><div class="ph"><div class="inner" data-img="board-5"></div></div><div class="meta"><span class="name">Arvind Kumar Sharma</span><span class="bm muted">Independent Director</span></div></article>
+      <article class="bm-card"><div class="ph"><div class="inner" data-img="home/board/board-1"></div></div><div class="meta"><span class="name">Suresh Kumar Poddar</span><span class="bm muted">Chairman &amp; Managing Director</span></div></article>
+      <article class="bm-card"><div class="ph"><div class="inner" data-img="home/board/board-2"></div></div><div class="meta"><span class="name">Arun Bagaria</span><span class="bm muted">Whole Time Executive Director</span></div></article>
+      <article class="bm-card"><div class="ph"><div class="inner" data-img="home/board/board-3"></div></div><div class="meta"><span class="name">Shyam Agrawal</span><span class="bm muted">Independent Director</span></div></article>
+      <article class="bm-card"><div class="ph"><div class="inner" data-img="home/board/board-4"></div></div><div class="meta"><span class="name">Nivedita Ravindra Sarda</span><span class="bm muted">Independent Director</span></div></article>
+      <article class="bm-card"><div class="ph"><div class="inner" data-img="home/board/board-5"></div></div><div class="meta"><span class="name">Arvind Kumar Sharma</span><span class="bm muted">Independent Director</span></div></article>
     </div>
   </section>
 
@@ -197,17 +217,18 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <div class="pol-left">
         <h2 class="h1 rv-h">Policies &amp; Certificates</h2>
         <p class="bl muted" style="max-width:720px">Our commitment to quality, responsible manufacturing and operational excellence is supported by globally recognised management systems, industry certifications and robust governance practices that reinforce trust across every aspect of our business.</p>
-        <div class="chips" id="chips">
-          <button class="chip" aria-pressed="true">Quality</button>
-          <button class="chip" aria-pressed="false">Environment</button>
-          <button class="chip" aria-pressed="false">Occupational Health &amp; Safety</button>
-          <button class="chip" aria-pressed="false">Information Security</button>
-          <button class="chip" aria-pressed="false">Responsible Business</button>
-        </div>
+        <ul class="pol-list">
+          <li>Quality</li>
+          <li>Environment</li>
+          <li>Occupational Health &amp; Safety</li>
+          <li>Information Security</li>
+          <li>Responsible Business</li>
+        </ul>
       </div>
       <div class="certs">
-        <article class="cert"><div class="ph" data-img="cert-iso"><span class="lab">Certificate</span></div><div class="meta"><span class="name">ISO 9001:2015</span><span class="bm muted">Quality Management System</span></div></article>
-        <article class="cert"><div class="ph" data-img="cert-iatf"><span class="lab">Certificate</span></div><div class="meta"><span class="name">IATF 16949:2016</span><span class="bm muted">Quality Management System for Automotive</span></div></article>
+        <article class="cert"><div class="ph" data-img="home/certifications/2005-Quality-Certification-ISO-90012000.png" role="img" aria-label="ISO 9001 certified"></div><div class="meta"><span class="name">ISO 9001:2015</span><span class="bm muted">Quality Management System</span></div></article>
+        <article class="cert"><div class="ph" data-img="home/certifications/2016-IATF-automotive-export-certification-16949.png" role="img" aria-label="IATF 16949 certified"></div><div class="meta"><span class="name">IATF 16949:2016</span><span class="bm muted">Quality Management System for Automotive</span></div></article>
+        <article class="cert"><div class="ph" data-img="home/certifications/2026-bis-licence.png" role="img" aria-label="Bureau of Indian Standards"></div><div class="meta"><span class="name">BIS Licence</span><span class="bm muted">Bureau of Indian Standards, Cinema Seating</span></div></article>
       </div>
     </div>
   </section>
@@ -215,7 +236,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <!-- 09 INVESTORS -->
   <section class="investors container" id="investors" data-fabric="#F1EEE9" data-amp=".4">
     <div class="inv-grid">
-      <div class="inv-img" id="invImg"><img src="img/investors.webp" alt="Suresh Kumar Poddar, Chairman and Managing Director"></div>
+      <div class="inv-img" id="invImg"><img src="img/home/leadership/investors.webp" alt="Suresh Kumar Poddar, Chairman and Managing Director"></div>
       <div class="inv-copy">
         <h2 class="h1 rv-h">Investors</h2>
         <p class="h4">Transparency, accountability and sustainable growth have been central to Mayur Uniquoters' journey since its inception. Our governance framework, long-term business strategy and commitment to responsible value creation continue to strengthen the confidence of our investors and stakeholders.</p>

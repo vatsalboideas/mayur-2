@@ -861,6 +861,14 @@ section {
   height: 200vh
 }
 
+#split {
+  height: 300vh
+}
+
+.mob-t {
+  display: none
+}
+
 .split-pin {
   height: 100vh;
   height: 100svh;
@@ -1096,6 +1104,18 @@ section {
   background: inherit;
   background-size: cover;
   background-position: center
+}
+
+/* logo / certificate milestones: show the whole mark on a white tile instead of cropping it */
+.mile--logo .ph {
+  background-color: #fff
+}
+
+.mile--logo .ph .inner {
+  inset: 14% 18%;
+  background-color: transparent;
+  background-size: contain;
+  background-repeat: no-repeat
 }
 
 .mile-body {
@@ -1414,6 +1434,32 @@ section {
   margin-top: 24px
 }
 
+.pol-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+  font-size: var(--bl);
+  font-weight: 500
+}
+
+.pol-list li {
+  position: relative;
+  padding-left: 28px
+}
+
+.pol-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor
+}
+
 .certs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1427,7 +1473,7 @@ section {
   padding: clamp(24px, 2.5vw, 48px);
   display: flex;
   flex-direction: column;
-  gap: clamp(40px, 5vw, 100px);
+  gap: clamp(20px, 2vw, 32px);
   transform-style: preserve-3d;
   transition: box-shadow .5s;
   will-change: transform
@@ -1438,9 +1484,10 @@ section {
 }
 
 .cert .ph {
-  aspect-ratio: 330/410;
-  background-color: var(--sand);
+  aspect-ratio: 1/1;
+  background-color: #fff;
   background-size: contain;
+  background-position: center;
   background-repeat: no-repeat
 }
 
@@ -2033,7 +2080,7 @@ header.site.on-dark .logo img {
 @media (max-width: 560px) {
   .cert .ph {
     width: 100%;
-    max-height: 72svh;
+    max-width: 220px;
     margin-inline: auto
   }
 }
@@ -2462,6 +2509,10 @@ header.site,
 }
 
 @media (max-width: 1100px) {
+  #split {
+    height: auto
+  }
+
   .split-cards .split-pin {
     padding-block: 72px 56px;
     gap: 24px
@@ -2600,9 +2651,9 @@ header.site,
     position: absolute;
     top: 14px;
     right: 14px;
-    width: 52px;
+    width: 62px;
     margin: 0;
-    padding: 11px;
+    padding: 13px;
     border-radius: 50%;
     background: rgba(244, 238, 230, .94);
     z-index: 2
@@ -2668,5 +2719,43 @@ header.site,
 
   .split-cards.mob-dup .mob-t {
     font-size: clamp(19px, 5.2vw, 28px)
+  }
+}
+
+/* home: the icon row follows the Vision / Mission / Values pin closely */
+.values {
+  padding-top: clamp(16px, 2vw, 32px);
+  padding-bottom: clamp(48px, 5vw, 96px)
+}
+
+.values .val-grid {
+  margin-top: 0;
+  gap: 8px
+}
+
+@media (max-width: 1100px) {
+  .values {
+    padding-top: 8px
+  }
+}
+
+/* arrow headings ("→ Our Approach"): the second line lines up with the word after the arrow */
+.ap-title .h1,
+.ap-title h2 {
+  padding-left: calc(var(--h2) * 1.1);
+  text-indent: calc(var(--h2) * -1.1)
+}
+
+/* the arrow is an inline-block: it must not inherit the heading's negative indent */
+.ap-title .ar {
+  text-indent: 0
+}
+
+/* arrow section titles ("→ Our Approach") share one size on every page */
+@media (min-width: 901px) {
+  .ap-title .h1,
+  .ap-title h2 {
+    font-size: clamp(36px, 3.9vw, 76px);
+    line-height: 1.08
   }
 }

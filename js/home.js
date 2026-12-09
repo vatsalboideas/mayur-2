@@ -21,13 +21,13 @@ $$('[data-img]').forEach(el => {
     const cell = document.createElement('div'); cell.className = 'logo-cell';
     const im = new Image(); im.alt = '';
     im.onerror = () => cell.remove();
-    im.src = IMG_DIR + 'logo-' + String(i).padStart(2, '0') + '.webp';
+    im.src = IMG_DIR + 'home/clients/logo-' + String(i).padStart(2, '0') + '.webp';
     cell.appendChild(im); grid.appendChild(cell);
   }
 })();
 
 /* brand logos from Figma, when exported */
-[['footer .logo','logo-footer.svg']].forEach(([sel,file]) => {
+[['footer .logo','shared/logo-footer.svg']].forEach(([sel,file]) => {
   const im = new Image(); im.alt = 'Mayur Uniquoters';
   im.onload = () => { const a = $(sel); a.innerHTML = ''; im.style.height = '64px'; im.style.width = 'auto'; a.appendChild(im); };
   im.src = IMG_DIR + file;
@@ -42,12 +42,6 @@ $$('[data-words]').forEach(el => {
 const mBtn = $('#menuBtn'), mNav = $('#mnav');
 mBtn.addEventListener('click', () => { const o = mNav.hidden; mNav.hidden = !o; mBtn.setAttribute('aria-expanded', o); mBtn.textContent = o ? 'Close' : 'Menu'; $('#hdr').classList.toggle('on-dark', o); });
 $$('a', mNav).forEach(a => a.addEventListener('click', () => { mNav.hidden = true; mBtn.textContent = 'Menu'; mBtn.setAttribute('aria-expanded', false); }));
-
-/* ---------- chips ---------- */
-$$('#chips .chip').forEach(c => c.addEventListener('click', () => {
-  $$('#chips .chip').forEach(x => x.setAttribute('aria-pressed', x === c));
-  gsap.fromTo('.cert', { y: 24, opacity: .4 }, { y: 0, opacity: 1, duration: .7, stagger: .08, ease: 'power3.out' });
-}));
 
 /* ---------- board arrows + phone auto-slide ---------- */
 const row = $('#boardRow');
@@ -313,8 +307,8 @@ gsap.from('.val > *:not(.rule)', { y: 40, opacity: 0, duration: 1, stagger: .04,
 (() => {
   const track = $('#histTrack');
   const isPhone = matchMedia('(max-width:700px)');
-  /* phones: stop with the last card fully inside the side padding (not cropped by it) */
-  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = isPhone.matches ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) : 0; return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
+  /* travel by the container's content width, so the last card stops fully inside the side padding on every screen (and wide screens still scroll) */
+  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
     scrollTrigger: { trigger: '.history', start: 'top top', end: () => '+=' + (dist() + innerHeight * .4), pin: '.hist-pin', scrub: 1, invalidateOnRefresh: true,
       onUpdate: s => gsap.set('#histBar', { scaleX: .33 + s.progress * .67 }) } });
@@ -344,7 +338,7 @@ gsap.from('.bm-card', { y: 90, opacity: 0, duration: 1.3, stagger: .09, ease: 'e
 gsap.from('.cert', { y: 120, rotateX: 14, opacity: 0, duration: 1.4, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.certs', start: 'top 85%' } });
 $$('.cert').forEach((c, i) => {
   /* single column (phones): no float, so the stacked cards never overlap */
-  gsap.to(c, { yPercent: matchMedia('(max-width:560px)').matches ? 0 : (i ? -10 : 6), ease: 'none', scrollTrigger: { trigger: '.policies', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.to(c, { yPercent: matchMedia('(max-width:560px)').matches ? 0 : (i % 2 ? -10 : 6), ease: 'none', scrollTrigger: { trigger: '.policies', start: 'top bottom', end: 'bottom top', scrub: true } });
   c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     gsap.to(c, { rotateY: x * 10, rotateX: -y * 10, duration: .6, ease: 'power3.out' }); });
   c.addEventListener('pointerleave', () => gsap.to(c, { rotateY: 0, rotateX: 0, duration: .9, ease: 'elastic.out(1,.6)' }));

@@ -20,7 +20,7 @@ $$('img[data-logo]').forEach(im => {
   im.src = IMG_DIR + im.dataset.logo;
 });
 /* brand logos from Figma */
-[['footer .logo','logo-footer.svg']].forEach(([sel,file]) => {
+[['footer .logo','shared/logo-footer.svg']].forEach(([sel,file]) => {
   const im = new Image(); im.alt = 'Mayur Uniquoters';
   im.onload = () => { const a = $(sel); a.innerHTML = ''; im.style.height = '64px'; im.style.width = 'auto'; a.appendChild(im); };
   im.src = IMG_DIR + file;

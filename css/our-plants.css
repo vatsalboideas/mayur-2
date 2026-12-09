@@ -42,7 +42,7 @@
 .split-foot{display:flex;flex-direction:column;gap:28px;max-width:420px}
 .split5 .split-img{position:relative;overflow:hidden;background:var(--card);height:min(76vh,880px)}
 .step-stage .layer{background:var(--card);overflow:hidden}
-.step-stage .layer .inner{position:absolute;inset:0;background-size:cover;will-change:transform}
+.step-stage .layer .inner{position:absolute;inset:0;background-size:cover;will-change:transform; background-position:center;}
 .step-stage .pn{position:absolute;left:32px;bottom:24px;font-size:var(--h2);letter-spacing:-.025em;line-height:1;color:var(--stone)}
 .mob-t{display:none}
 @media (max-width:1100px){
@@ -169,4 +169,24 @@
 @media (max-width:700px){
   .reach-map{margin-bottom:28px}
   .rm-tag{left:0;top:calc(100% + 10px);transform:none}
+}
+
+/* facilities + approach (desktop): list/title in column 1; text on top and a wide picture below in column 2; both use the full screen height */
+@media (min-width:1101px){
+  #facilities .split-pin{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);grid-template-rows:auto minmax(0,1fr);align-content:stretch;align-items:start;row-gap:clamp(24px,3.4svh,44px);padding-top:clamp(140px,17svh,180px);padding-bottom:clamp(40px,6svh,72px)}
+  #facilities .split-list{grid-column:1;grid-row:1 / span 2}
+  #facilities .split-copy{grid-column:2;grid-row:1;align-self:start;padding-block:0;gap:18px}
+  #facilities .split-copy .slides{min-height:12.5em}
+  #facilities .split-copy .slide{gap:20px}
+  #facilities .split-copy .slide .h3{max-width:20em;font-size:clamp(28px,2.6vw,46px)}
+  #facilities .split-copy .slide .bm{max-width:48em;font-size:clamp(17px,1.3vw,21px);line-height:1.55}
+  #facilities .split-img{grid-column:2;grid-row:2;align-self:stretch;width:100%;height:auto;min-height:0}
+  #facilities .split-img .layer .inner{inset:-6% 0}
+
+  .approach{min-height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);grid-template-rows:auto minmax(0,1fr);align-content:stretch;align-items:start;row-gap:clamp(24px,3.4svh,44px);padding-block:clamp(120px,15svh,160px) clamp(40px,6svh,72px)}
+  .approach .ap-title{grid-column:1;grid-row:1 / span 2}
+  .approach .ap-title .h1{font-size:clamp(36px,3.9vw,76px);line-height:1.08}
+  .approach .ap-copy{grid-column:2;grid-row:1;padding-bottom:0}
+  .approach .ap-copy .bl{font-size:clamp(18px,1.5vw,26px);line-height:1.45}
+  .approach .ap-img{grid-column:2;grid-row:2;align-self:stretch;aspect-ratio:auto;min-height:34svh}
 }

@@ -18,7 +18,7 @@ $$('img[data-logo]').forEach(im => {
   im.src = IMG_DIR + im.dataset.logo;
 });
 /* brand logos from Figma */
-[['footer .logo','logo-footer.svg']].forEach(([sel,file]) => {
+[['footer .logo','shared/logo-footer.svg']].forEach(([sel,file]) => {
   const im = new Image(); im.alt = 'Mayur Uniquoters';
   im.onload = () => { const a = $(sel); a.innerHTML = ''; im.style.height = '64px'; im.style.width = 'auto'; a.appendChild(im); };
   im.src = IMG_DIR + file;
@@ -250,8 +250,8 @@ mm.add('(max-width: 1100px)', () => {
 (() => {
   const track = $('#histTrack'); if (!track) return;
   const isPhone = matchMedia('(max-width:700px)');
-  /* phones: stop with the last card fully inside the side padding (not cropped by it) */
-  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = isPhone.matches ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) : 0; return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
+  /* travel by the container's content width, so the last card stops fully inside the side padding on every screen (and wide screens still scroll) */
+  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
     scrollTrigger: { trigger: '#impact', start: 'top top', end: () => '+=' + (dist() + innerHeight * .4), pin: '#impact .hist-pin', scrub: 1, invalidateOnRefresh: true,
       onUpdate: s => gsap.set('#histBar', { scaleX: .2 + s.progress * .8 }) } });
