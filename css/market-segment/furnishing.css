@@ -15,7 +15,7 @@
 .chip[aria-disabled="true"]{cursor:default}
 .chip .soon{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:0;max-width:0;overflow:hidden;vertical-align:middle;transition:opacity .35s,max-width .45s}
 .chip.peek .soon{opacity:.6;max-width:120px}
-.m-hero-img{margin-top:clamp(28px,3vw,48px);aspect-ratio:1792/600;border-radius:16px;clip-path:inset(0 0 100% 0 round 16px)}
+.m-hero-img{margin-top:clamp(28px,3vw,48px);aspect-ratio:1792/600;border-radius:16px}
 .m-hero-img .inner{inset:0;will-change:transform}
 @media (max-width:900px){.m-hero-top{grid-template-columns:minmax(0,1fr)}.m-hero-img{aspect-ratio:4/3}.m-tabs-row .cap{display:none}}
 

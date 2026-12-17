@@ -140,10 +140,10 @@ gsap.ticker.add(pickFabric);
 
 /* ================= Global presence: map, region filter, location choosers ================= */
 const REGION = {
-  Americas: ['usa', 'canada', 'mexico', 'brazil', 'argentina', 'chile'],
-  Europe: ['united-kingdom', 'germany', 'austria', 'spain', 'portugal', 'france', 'italy', 'poland', 'turkey', 'russia'],
-  'Middle East & Africa': ['uae', 'saudi-arabia', 'egypt', 'morocco', 'nigeria', 'kenya', 'south-africa'],
-  'Asia Pacific': ['india', 'china', 'bangladesh', 'japan', 'south-korea', 'southeast-asia', 'australia', 'new-zealand']
+  Americas: ['usa', 'mexico', 'puerto-rico'],
+  Europe: ['united-kingdom', 'belgium', 'holland', 'lithuania', 'poland', 'russia', 'greece'],
+  'Middle East & Africa': ['jordan', 'saudi-arabia', 'qatar', 'uae', 'kenya', 'tanzania', 'south-africa'],
+  'Asia Pacific': ['india', 'nepal', 'bangladesh', 'myanmar', 'thailand', 'sri-lanka', 'malaysia', 'china', 'australia', 'new-zealand']
 };
 const regionOf = loc => Object.keys(REGION).find(r => REGION[r].includes(loc.countryId)) || 'Asia Pacific';
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -161,7 +161,7 @@ const choosers = $$('[data-chooser]').map(root => ({
 }));
 const buildMenus = () => {
   const list = visible();
-  const html = ['hub', 'office', 'client'].map(t => {
+  const html = ['hub', 'client'].map(t => {
     const items = list.filter(l => l.type === t); if (!items.length) return '';
     return `<li class="grp" role="presentation"><i class="d d--${t}"></i>${PRESENCE_TYPES[t].label}</li>` +
       items.map(l => `<li role="option" tabindex="-1" data-id="${l.id}">${esc(l.name)}</li>`).join('');
@@ -274,7 +274,7 @@ const applyRegion = r => {
   $$('#gpRegions .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.r === r));
   const ids = new Set(PRESENCE_LOCATIONS.filter(l => r === 'All regions' || regionOf(l) === r).map(l => l.id));
   $$('.pin', pinsEl).forEach(p => p.classList.toggle('dim', !ids.has(p.dataset.id)));
-  $('#gpCount').textContent = r === 'All regions' ? '38+ Locations' : `${PRESENCE_LOCATIONS.filter(l => regionOf(l) === r && l.primary).length} Locations`;
+  $('#gpCount').textContent = r === 'All regions' ? '30 Locations' : `${PRESENCE_LOCATIONS.filter(l => regionOf(l) === r && l.primary).length} Locations`;
   buildMenus();
   if (r === 'All regions') fullView(); else focusBounds(PRESENCE_LOCATIONS.filter(l => regionOf(l) === r));
 };

@@ -12,6 +12,7 @@
 
   /* start watching an element: the shimmer is only switched on if it is still loading after DELAY */
   const pending = el => {
+    if (el.hasAttribute('data-skel-now')) { el.setAttribute('data-skel', ''); return; }
     el._skelT = setTimeout(() => { el._skelT = 0; el.setAttribute('data-skel', ''); }, DELAY);
   };
 

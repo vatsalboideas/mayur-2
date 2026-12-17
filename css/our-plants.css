@@ -190,3 +190,20 @@
   .approach .ap-copy .bl{font-size:clamp(18px,1.5vw,26px);line-height:1.45}
   .approach .ap-img{grid-column:2;grid-row:2;align-self:stretch;aspect-ratio:auto;min-height:34svh}
 }
+
+/* capabilities: image tiles inside each card */
+.tiles{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4svh,16px) 14px;flex:1 1 auto;min-height:0}
+.tiles li{display:flex;flex-direction:column;gap:8px;min-height:0}
+.tiles .tile{flex:1 1 auto;min-height:90px;border-radius:10px;background-size:cover;background-position:center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tiles li:hover .tile{transform:scale(1.03)}
+.tiles .bm{font-size:clamp(12px,min(.95vw,1.8svh),15px);line-height:1.3;color:#CFC8C0}
+
+/* capabilities hero: oversize the layer so the sideways drift never exposes the card background */
+.ini--img .ph{overflow:hidden}
+.ini--img .ph .inner{position:absolute;top:0;bottom:0;left:-8%;right:-8%;width:auto;height:auto;background-size:cover;background-position:center}
+
+/* capabilities: figures sit under the title, tiles fill the rest of the card */
+#capabilities .ini .stats{margin-top:0;gap:12px 20px;padding-bottom:clamp(10px,1.6svh,18px);border-bottom:1px solid rgba(244,238,230,.1)}
+#capabilities .ini .stats .h2{font-size:clamp(26px,min(2.6vw,4.4svh),44px)}
+#capabilities .ini .stats .bm{font-size:clamp(12px,min(.95vw,1.8svh),15px);line-height:1.3}
+#capabilities .tiles{margin-top:0}

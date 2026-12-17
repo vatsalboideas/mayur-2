@@ -155,7 +155,6 @@ intro.from('#heroTitle .line-mask>span', { yPercent: 110, duration: 1.4, ease: '
   .from('.m-hero-sub', { opacity: 0, y: 24, duration: 1, ease: 'power3.out' }, '<.15')
   .from('.m-tabs .chip', { opacity: 0, y: 20, duration: .8, stagger: .07, ease: 'power3.out' }, '<.1')
   .from('.m-tabs-row .cap', { opacity: 0, duration: .8 }, '<.2')
-  .to('#heroImg', { clipPath: 'inset(0 0 0% 0 round 16px)', duration: 1.6, ease: 'expo.inOut' }, '<-.3')
   .fromTo('#heroImg .inner', { scale: 1.06 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, '<.2');
 gsap.to('.m-hero-top', { yPercent: -18, opacity: .3, ease: 'none', scrollTrigger: { trigger: '.m-hero', start: 'top top', end: 'bottom 30%', scrub: true } });
 const heroIn = $('#heroImg .inner');
@@ -186,8 +185,8 @@ mm.add('(min-width: 1101px)', () => {
   gsap.set(slides, { opacity: 0, y: 30 }); gsap.set(slides[0], { opacity: 1, y: 0 });
   gsap.set(layers, { clipPath: 'inset(100% 0 0 0)' }); gsap.set(layers[0], { clipPath: 'inset(0% 0 0 0)' });
   let cur = 0;
-  const go = i => { if (i === cur) return;
-    const prev = cur, dir = i > prev ? 1 : -1; cur = i;
+  const go = (i, d) => { if (i === cur) return;
+    const prev = cur, dir = d || (i > prev ? 1 : -1); cur = i;
     gsap.killTweensOf(slides);
     slides.forEach((sl, k) => { if (k !== prev && k !== i) gsap.set(sl, { opacity: 0, y: 0 }); });
     gsap.to(slides[prev], { opacity: 0, y: -24 * dir, duration: .3, ease: 'power2.in' });
@@ -196,11 +195,18 @@ mm.add('(min-width: 1101px)', () => {
     if (dir > 0) gsap.fromTo(layers[i].querySelector('.inner'), { scale: 1.25 }, { scale: 1, duration: 1.6, ease: 'expo.out' });
     btns.forEach((b, k) => b.classList.toggle('on', k === i));
     $('#splitCount').textContent = `0${i + 1} / 0${N}`; };
-  const st = ScrollTrigger.create({ trigger: '.split6', start: 'top top', end: 'bottom bottom', pin: '.split6 .split-pin', pinSpacing: false,
-    onUpdate: s => go(Math.min(N - 1, Math.floor(s.progress * N))) });
-  const to = i => { i = Math.max(0, Math.min(N - 1, i)); const y = st.start + (st.end - st.start) * (i + .5) / N; lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' }); };
-  btns.forEach((b, i) => b.addEventListener('click', () => to(i)));
-  const pv = () => to(cur - 1), nx = () => to(cur + 1);
+  /* flat section: slides change on their own, and when a title is hovered, focused or clicked */
+  const AUTO = 5200, sec = $('.split6'), list = btns[0].parentElement;
+  let timer = 0, visible = false, hovering = false;
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const play = () => { stop(); if (reduced || !visible || hovering) return; timer = setInterval(() => go((cur + 1) % N, 1), AUTO); };
+  const pick = i => { hovering = true; stop(); go(i); };
+  btns.forEach((b, i) => { b.addEventListener('mouseenter', () => pick(i)); b.addEventListener('focus', () => pick(i)); b.addEventListener('click', () => pick(i)); });
+  list.addEventListener('mouseleave', () => { hovering = false; play(); });
+  list.addEventListener('focusout', () => { hovering = false; play(); });
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; play(); }, { threshold: .35 });
+  io.observe(sec);
+  const pv = () => { stop(); go((cur - 1 + N) % N, -1); play(); }, nx = () => { stop(); go((cur + 1) % N, 1); play(); };
   $('#pPrev').addEventListener('click', pv); $('#pNext').addEventListener('click', nx);
   // image drifts slightly with the pointer while pinned
   const stage = $('.split6 .split-img');
@@ -208,7 +214,7 @@ mm.add('(min-width: 1101px)', () => {
   const mv = e => { const r = stage.getBoundingClientRect(); sx(((e.clientX - r.left) / r.width - .5) * 14); sy(((e.clientY - r.top) / r.height - .5) * 14); };
   const ml = () => { sx(0); sy(0); };
   stage.addEventListener('pointermove', mv); stage.addEventListener('pointerleave', ml);
-  return () => { gsap.set(slides, { clearProps: 'all' }); gsap.set(layers, { clearProps: 'clipPath' });
+  return () => { stop(); io.disconnect(); gsap.set(slides, { clearProps: 'all' }); gsap.set(layers, { clearProps: 'clipPath' });
     $('#pPrev').removeEventListener('click', pv); $('#pNext').removeEventListener('click', nx); stage.removeEventListener('pointermove', mv); stage.removeEventListener('pointerleave', ml); };
 });
 mm.add('(max-width: 1100px)', () => {
@@ -242,12 +248,35 @@ mm.add('(max-width: 1100px)', () => {
 })();
 
 /* ---------- performance attributes: cards rise, rules draw, textures drift ---------- */
-gsap.from('.attr', { y: 140, opacity: 0, duration: 1.5, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.attr-grid', start: 'top 85%' } });
-$$('.attr').forEach(a => {
-  gsap.fromTo(a.querySelector('.ph .inner'), { yPercent: -9 }, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: a, start: 'top bottom', end: 'bottom top', scrub: true } });
-  const lis = a.querySelectorAll('li');
-  gsap.fromTo(lis, { '--d': 0, opacity: 0, x: -12 }, { '--d': 1, opacity: 1, x: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: a.querySelector('ul'), start: 'top 92%' } });
-});
+(() => {
+  const show = $('#attrShow'); if (!show) return;
+  const btns = $$('.ticks button', show), layers = $$('.attr-stage .layer', show), count = $('#attrCount');
+  const N = btns.length, AUTO = 3600; let cur = 0, t0 = performance.now(), hold = false, vis = false;
+  const set = i => {
+    cur = (i + N) % N; t0 = performance.now();
+    btns.forEach((b, k) => { b.classList.toggle('on', k === cur); b.setAttribute('aria-pressed', k === cur); b.style.setProperty('--p', 0); });
+    layers.forEach((l, k) => l.classList.toggle('on', k === cur));
+    count.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+  };
+  btns.forEach((b, k) => {
+    b.addEventListener('mouseenter', () => { hold = true; if (k !== cur) set(k); else b.style.setProperty('--p', 1); });
+    b.addEventListener('focus', () => { hold = true; if (k !== cur) set(k); });
+    b.addEventListener('click', () => { hold = true; set(k); });
+  });
+  show.addEventListener('mouseleave', () => { hold = false; t0 = performance.now(); });
+  show.addEventListener('focusout', () => { hold = false; t0 = performance.now(); });
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; t0 = performance.now(); }, { threshold: .3 }).observe(show);
+  if (reduced) return;
+  gsap.ticker.add(() => {
+    if (!vis) return;
+    if (hold) { btns[cur].style.setProperty('--p', 1); t0 = performance.now(); return; }
+    const p = (performance.now() - t0) / AUTO;
+    btns[cur].style.setProperty('--p', Math.min(p, 1));
+    if (p >= 1) set(cur + 1);
+  });
+  gsap.from('.attr-stage', { y: 80, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: show, start: 'top 85%' } });
+  gsap.from('.ap-group', { y: 40, opacity: 0, duration: 1.1, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: show, start: 'top 80%' } });
+})();
 
 /* ---------- explore ---------- */
 gsap.to('#invImg', { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: '#invImg', start: 'top 90%', end: 'top 25%', scrub: true } });

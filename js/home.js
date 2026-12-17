@@ -250,56 +250,68 @@ $$('.about-imgs .ph').forEach((el, i) => {
   gsap.to(el, { yPercent: +el.dataset.speed * -1.6, ease: 'none', scrollTrigger: { trigger: '.about-imgs', start: 'top bottom', end: 'bottom top', scrub: true } });
 });
 
-/* ---------- vision / mission sticky ---------- */
+/* ---------- vision / mission: flat section, slides change on their own and on hover ---------- */
 const mm = gsap.matchMedia();
 mm.add('(min-width: 1101px)', () => {
-  const slides = $$('.split .slide'), btns = $$('.split-list button'), layers = $$('.split-img .layer');
-  const n = slides.length;
+  const sec = $('#split'), slides = $$('.split .slide'), btns = $$('.split-list button'), layers = $$('.split-img .layer');
+  const n = slides.length, AUTO = 5200;
   gsap.set(slides, { opacity: 0, y: 30 }); gsap.set(slides[0], { opacity: 1, y: 0 });
-  let cur = 0;
-  const go = i => { if (i === cur) return;
-    const prev = cur, dir = i > prev ? 1 : -1; cur = i;
+  let cur = 0, timer = 0, visible = false, hovering = false;
+  const go = (i, dir = i > cur ? 1 : -1) => { if (i === cur) return;
+    const prev = cur; cur = i;
     gsap.killTweensOf(slides);
     slides.forEach((sl, k) => { if (k !== prev && k !== i) gsap.set(sl, { opacity: 0, y: 0 }); });
     gsap.to(slides[prev], { opacity: 0, y: -24 * dir, duration: .3, ease: 'power2.in' });
     gsap.fromTo(slides[i], { opacity: 0, y: 24 * dir }, { opacity: 1, y: 0, duration: .6, delay: .28, ease: 'power3.out' });
     layers.forEach((l, k) => gsap.to(l, { clipPath: k <= i ? 'inset(0% 0 0 0)' : 'inset(100% 0 0 0)', duration: 1.1, ease: 'expo.inOut', overwrite: true }));
-    btns.forEach((b, k) => b.classList.toggle('on', k === i));
+    btns.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
     $('#splitCount').textContent = `0${i + 1} / 0${n}`; };
-  const st = ScrollTrigger.create({ trigger: '.split', start: 'top top', end: 'bottom bottom', pin: '.split-pin', pinSpacing: false,
-    onUpdate: s => go(Math.min(n - 1, Math.floor(s.progress * n))) });
-  btns.forEach((b, i) => b.addEventListener('click', () => { const y = st.start + (st.end - st.start) * (i + .5) / n; lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' }); }));
-  return () => { gsap.set(slides, { clearProps: 'all' }); gsap.set(layers, { clearProps: 'clipPath' }); };
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const play = () => { stop(); if (reduced || !visible || hovering) return; timer = setInterval(() => go((cur + 1) % n, 1), AUTO); };
+  const pick = i => { hovering = true; stop(); go(i); };
+  btns.forEach((b, i) => {
+    b.addEventListener('mouseenter', () => pick(i));
+    b.addEventListener('focus', () => pick(i));
+    b.addEventListener('click', () => pick(i));
+  });
+  const list = $('.split-list');
+  list.addEventListener('mouseleave', () => { hovering = false; play(); });
+  list.addEventListener('focusout', () => { hovering = false; play(); });
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; play(); }, { threshold: .35 });
+  io.observe(sec);
+  return () => { stop(); io.disconnect(); gsap.set(slides, { clearProps: 'all' }); gsap.set(layers, { clearProps: 'clipPath' }); };
 });
 
 /* values stagger */
 gsap.from('.val > *:not(.rule)', { y: 40, opacity: 0, duration: 1, stagger: .04, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '.val-grid', start: 'top 85%' } });
 
-/* ---------- history: horizontal pinned scroll (desktop, tablet and phone) ---------- */
+/* ---------- history: standalone auto-sliding loop (no scroll trigger), drag to move ---------- */
 (() => {
-  const track = $('#histTrack');
-  const isPhone = matchMedia('(max-width:700px)');
-  /* travel by the container's content width, so the last card stops fully inside the side padding on every screen (and wide screens still scroll) */
-  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
-  const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
-    scrollTrigger: { trigger: '.history', start: 'top top', end: () => '+=' + (dist() + innerHeight * .4), pin: '.hist-pin', scrub: 1, invalidateOnRefresh: true,
-      onUpdate: s => gsap.set('#histBar', { scaleX: .33 + s.progress * .67 }) } });
-  $$('.mile .inner').forEach(el => gsap.fromTo(el, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: el.closest('.mile'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
-  $$('.mile .yr').forEach(el => gsap.from(el, { yPercent: 60, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: el.closest('.mile'), containerAnimation: tw, start: 'left 90%', end: 'left 50%', scrub: true } }));
-  /* drag maps onto page scroll; touch keeps vertical scrolling so the pin can run */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const hst = tw.scrollTrigger, hp = $('.hist-pin');
-    let dragging = false, sx = 0, sy = 0;
-    hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
-    hp.addEventListener('pointermove', e => { if (!dragging) return;
-      const k = (hst.end - hst.start) / Math.max(1, dist());
-      const y = Math.min(hst.end, Math.max(hst.start, sy + (sx - e.clientX) * k * 1.4));
-      lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
-    const stop = e => { if (!dragging) return; dragging = false; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
-    hp.addEventListener('pointerup', stop); hp.addEventListener('pointercancel', stop);
-    hp.addEventListener('dragstart', e => e.preventDefault());
+  const track = $('#histTrack'), hp = $('#history .hist-pin'), bar = $('#histBar');
+  if (!track) return;
+  const originals = [...track.children];
+  originals.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); track.appendChild(k); });
+  const SPEED = 55;                       /* px per second */
+  let x = 0, loopW = 1, visible = false, hover = false, dragging = false, resumeAt = 0;
+  const measure = () => { loopW = Math.max(1, track.children[originals.length].offsetLeft - originals[0].offsetLeft); };
+  const apply = () => { x = -((((-x) % loopW) + loopW) % loopW); gsap.set(track, { x }); if (bar) gsap.set(bar, { scaleX: .08 + (-x / loopW) * .92 }); };
+  measure(); addEventListener('resize', () => { measure(); apply(); }); addEventListener('load', () => { measure(); apply(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .1 }).observe($('#history'));
+  gsap.ticker.add((t, dt) => {
+    if (reduced || !visible || hover || dragging || performance.now() < resumeAt) return;
+    x -= SPEED * dt / 1000; apply();
+  });
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let sx = 0, sxPos = 0;
+  hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sxPos = x; hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
+  hp.addEventListener('pointermove', e => { if (!dragging) return; x = sxPos + (e.clientX - sx); apply(); });
+  const end = e => { if (!dragging) return; dragging = false; resumeAt = performance.now() + 700; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
+  hp.addEventListener('pointerup', end); hp.addEventListener('pointercancel', end);
+  hp.addEventListener('dragstart', e => e.preventDefault());
+  if (fine) {
     const cur = $('#cursor');
-    hp.addEventListener('pointerenter', () => cur.classList.add('big')); hp.addEventListener('pointerleave', () => cur.classList.remove('big'));
+    hp.addEventListener('pointerenter', () => { hover = true; cur.classList.add('big'); });
+    hp.addEventListener('pointerleave', () => { hover = false; cur.classList.remove('big'); });
   }
 })();
 

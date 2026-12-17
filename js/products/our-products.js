@@ -168,8 +168,8 @@ mm.add('(min-width: 1101px)', () => {
   gsap.set(slides, { opacity: 0, y: 30 }); gsap.set(slides[0], { opacity: 1, y: 0 });
   gsap.set(layers, { clipPath: 'inset(100% 0 0 0)' }); gsap.set(layers[0], { clipPath: 'inset(0% 0 0 0)' });
   let cur = 0;
-  const go = i => { if (i === cur) return;
-    const prev = cur, dir = i > prev ? 1 : -1; cur = i;
+  const go = (i, d) => { if (i === cur) return;
+    const prev = cur, dir = d || (i > prev ? 1 : -1); cur = i;
     gsap.killTweensOf(slides);
     slides.forEach((sl, k) => { if (k !== prev && k !== i) gsap.set(sl, { opacity: 0, y: 0 }); });
     gsap.to(slides[prev], { opacity: 0, y: -24 * dir, duration: .3, ease: 'power2.in' });
@@ -180,18 +180,25 @@ mm.add('(min-width: 1101px)', () => {
     else if (ic) gsap.set(ic, { scale: 1 });
     btns.forEach((b, k) => b.classList.toggle('on', k === i));
     $('#splitCount').textContent = `0${i + 1} / 05`; };
-  const st = ScrollTrigger.create({ trigger: '.split5', start: 'top top', end: 'bottom bottom', pin: '.split5 .split-pin', pinSpacing: false,
-    onUpdate: s => go(Math.min(N - 1, Math.floor(s.progress * N))) });
-  const to = i => { i = Math.max(0, Math.min(N - 1, i)); const y = st.start + (st.end - st.start) * (i + .5) / N; lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' }); };
-  btns.forEach((b, i) => b.addEventListener('click', () => to(i)));
-  const pv = () => to(cur - 1), nx = () => to(cur + 1);
+  /* flat section: slides change on their own, and when a title is hovered, focused or clicked */
+  const AUTO = 5200, sec = $('.split5'), list = btns[0].parentElement;
+  let timer = 0, visible = false, hovering = false;
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const play = () => { stop(); if (reduced || !visible || hovering) return; timer = setInterval(() => go((cur + 1) % N, 1), AUTO); };
+  const pick = i => { hovering = true; stop(); go(i); };
+  btns.forEach((b, i) => { b.addEventListener('mouseenter', () => pick(i)); b.addEventListener('focus', () => pick(i)); b.addEventListener('click', () => pick(i)); });
+  list.addEventListener('mouseleave', () => { hovering = false; play(); });
+  list.addEventListener('focusout', () => { hovering = false; play(); });
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; play(); }, { threshold: .35 });
+  io.observe(sec);
+  const pv = () => { stop(); go((cur - 1 + N) % N, -1); play(); }, nx = () => { stop(); go((cur + 1) % N, 1); play(); };
   $('#pPrev').addEventListener('click', pv); $('#pNext').addEventListener('click', nx);
   const stage = $('.step-stage');
   const sx = gsap.quickTo(stage, 'x', { duration: 1.2, ease: 'power3' }), sy = gsap.quickTo(stage, 'y', { duration: 1.2, ease: 'power3' });
   const mv = e => { const r = stage.getBoundingClientRect(); sx(((e.clientX - r.left) / r.width - .5) * 14); sy(((e.clientY - r.top) / r.height - .5) * 14); };
   const ml = () => { sx(0); sy(0); };
   stage.addEventListener('pointermove', mv); stage.addEventListener('pointerleave', ml);
-  return () => { gsap.set(slides, { clearProps: 'all' }); gsap.set(layers, { clearProps: 'clipPath' });
+  return () => { stop(); io.disconnect(); gsap.set(slides, { clearProps: 'all' }); gsap.set(layers, { clearProps: 'clipPath' });
     $('#pPrev').removeEventListener('click', pv); $('#pNext').removeEventListener('click', nx); stage.removeEventListener('pointermove', mv); stage.removeEventListener('pointerleave', ml); };
 });
 mm.add('(max-width: 1100px)', () => {

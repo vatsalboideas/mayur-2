@@ -31,13 +31,14 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
     <a href="our-plants.html">Plants</a>
     <a href="products/our-products.html">Products</a>
     <a href="sustainability.html">Sustainability</a>
+    <a href="csr.html">CSR</a>
     <a href="global-presence.html" class="active" aria-current="page">Global Presence</a>
     <a href="news-and-media.html">News &amp; Media</a>
   </nav>
   <div class="hdr-right"><span class="lang"><a href="careers.html">Careers</a>&nbsp;&nbsp;/&nbsp;&nbsp;<a href="contact.html">Contact</a></span><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </header>
 <div class="mobile-nav" id="mnav" hidden>
-  <a href="index.html#about">About</a><a href="market-segment/furnishing.html">Market Segment</a><a href="our-plants.html">Plants</a><a href="products/our-products.html">Products</a><a href="sustainability.html">Sustainability</a><a href="global-presence.html" aria-current="page">Global Presence</a><a href="news-and-media.html">News &amp; Media</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+  <a href="index.html#about">About</a><a href="market-segment/furnishing.html">Market Segment</a><a href="our-plants.html">Plants</a><a href="products/our-products.html">Products</a><a href="sustainability.html">Sustainability</a><a href="csr.html">CSR</a><a href="global-presence.html" aria-current="page">Global Presence</a><a href="news-and-media.html">News &amp; Media</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
 </div>
 
 <main id="top">
@@ -61,7 +62,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         <button class="chip" aria-pressed="false" data-r="Middle East & Africa">Middle East &amp; Africa</button>
         <button class="chip" aria-pressed="false" data-r="Asia Pacific">Asia Pacific</button>
       </div>
-      <span class="cap muted" id="gpCount">38+ Locations</span>
+      <span class="cap muted" id="gpCount">30 Locations</span>
     </div>
   </section>
 
@@ -70,41 +71,38 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
     <div class="gp-stage" id="gpStage">
       <div class="gp-map" id="gpMap">
         <div class="gp-zoom" id="gpZoom">
-          <img src="img/global-presence/map.svg" alt="World map showing Mayur Uniquoters client, office and warehouse locations" width="1823" height="997">
+          <img src="img/global-presence/map.svg" alt="World map showing Mayur Uniquoters customer, branch office and warehouse locations" width="1823" height="997">
           <div class="gp-pins" id="gpPins">
-            <button class="pin pin--hub" type="button" data-id="mexico" style="left:17.3%;top:53.7%" aria-label="Mexico, Office / Warehouse & Clients"><i class="dot"></i><span class="tip r">Mexico</span></button>
-            <button class="pin pin--hub" type="button" data-id="south-africa" style="left:54.5%;top:83.5%" aria-label="South Africa, Office / Warehouse & Clients"><i class="dot"></i><span class="tip r">South Africa</span></button>
-            <button class="pin pin--hub" type="button" data-id="southeast-asia" style="left:81%;top:68.4%" aria-label="Southeast Asia, Office / Warehouse & Clients"><i class="dot"></i><span class="tip r">Southeast Asia</span></button>
-            <button class="pin pin--office" type="button" data-id="usa-east" style="left:19.4%;top:49.9%" aria-label="United States, Office / Warehouse"><i class="dot"></i><span class="tip r">United States</span></button>
-            <button class="pin pin--office" type="button" data-id="united-kingdom" style="left:44.3%;top:32.6%" aria-label="United Kingdom, Office / Warehouse"><i class="dot"></i><span class="tip r">United Kingdom</span></button>
-            <button class="pin pin--office" type="button" data-id="germany" style="left:50%;top:38.9%" aria-label="Germany, Office / Warehouse"><i class="dot"></i><span class="tip r">Germany</span></button>
-            <button class="pin pin--office" type="button" data-id="austria" style="left:52.4%;top:40.6%" aria-label="Austria, Office / Warehouse"><i class="dot"></i><span class="tip r">Austria</span></button>
-            <button class="pin pin--office" type="button" data-id="spain" style="left:44.2%;top:44.4%" aria-label="Spain, Office / Warehouse"><i class="dot"></i><span class="tip r">Spain</span></button>
-            <button class="pin pin--office" type="button" data-id="portugal" style="left:42%;top:43%" aria-label="Portugal, Office / Warehouse"><i class="dot"></i><span class="tip r">Portugal</span></button>
-            <button class="pin pin--office" type="button" data-id="uae" style="left:60.8%;top:54.3%" aria-label="United Arab Emirates, Office / Warehouse"><i class="dot"></i><span class="tip r">United Arab Emirates</span></button>
-            <button class="pin pin--office" type="button" data-id="india" style="left:69.1%;top:55.2%" aria-label="India, Office / Warehouse"><i class="dot"></i><span class="tip r">India</span></button>
-            <button class="pin pin--office" type="button" data-id="china" style="left:71.7%;top:46.2%" aria-label="China, Office / Warehouse"><i class="dot"></i><span class="tip r">China</span></button>
-            <button class="pin pin--office" type="button" data-id="brazil" style="left:26.4%;top:58.7%" aria-label="Brazil, Office / Warehouse"><i class="dot"></i><span class="tip r">Brazil</span></button>
-            <button class="pin pin--client" type="button" data-id="canada" style="left:22.4%;top:38.9%" aria-label="Canada, Our Clients"><i class="dot"></i><span class="tip r">Canada</span></button>
-            <button class="pin pin--client" type="button" data-id="usa-west" style="left:14.5%;top:43.5%" aria-label="United States, West, Our Clients"><i class="dot"></i><span class="tip r">United States, West</span></button>
-            <button class="pin pin--client" type="button" data-id="usa-midwest" style="left:19.9%;top:43.6%" aria-label="United States, Midwest, Our Clients"><i class="dot"></i><span class="tip r">United States, Midwest</span></button>
-            <button class="pin pin--client" type="button" data-id="argentina" style="left:21.3%;top:48.2%" aria-label="Argentina, Our Clients"><i class="dot"></i><span class="tip r">Argentina</span></button>
-            <button class="pin pin--client" type="button" data-id="chile" style="left:18.8%;top:51.9%" aria-label="Chile, Our Clients"><i class="dot"></i><span class="tip r">Chile</span></button>
-            <button class="pin pin--client" type="button" data-id="france" style="left:46.3%;top:33.6%" aria-label="France, Our Clients"><i class="dot"></i><span class="tip r">France</span></button>
-            <button class="pin pin--client" type="button" data-id="italy" style="left:49.5%;top:33.9%" aria-label="Italy, Our Clients"><i class="dot"></i><span class="tip r">Italy</span></button>
-            <button class="pin pin--client" type="button" data-id="poland" style="left:52.6%;top:32%" aria-label="Poland, Our Clients"><i class="dot"></i><span class="tip r">Poland</span></button>
-            <button class="pin pin--client" type="button" data-id="turkey" style="left:57.1%;top:38.5%" aria-label="Turkey, Our Clients"><i class="dot"></i><span class="tip r">Turkey</span></button>
-            <button class="pin pin--client" type="button" data-id="egypt" style="left:56.8%;top:49.9%" aria-label="Egypt, Our Clients"><i class="dot"></i><span class="tip r">Egypt</span></button>
-            <button class="pin pin--client" type="button" data-id="morocco" style="left:46.2%;top:46.2%" aria-label="Morocco, Our Clients"><i class="dot"></i><span class="tip r">Morocco</span></button>
-            <button class="pin pin--client" type="button" data-id="nigeria" style="left:54.5%;top:76.3%" aria-label="Nigeria, Our Clients"><i class="dot"></i><span class="tip r">Nigeria</span></button>
-            <button class="pin pin--client" type="button" data-id="kenya" style="left:55.7%;top:67.7%" aria-label="Kenya, Our Clients"><i class="dot"></i><span class="tip r">Kenya</span></button>
-            <button class="pin pin--client" type="button" data-id="saudi-arabia" style="left:61%;top:47.2%" aria-label="Saudi Arabia, Our Clients"><i class="dot"></i><span class="tip r">Saudi Arabia</span></button>
-            <button class="pin pin--client" type="button" data-id="bangladesh" style="left:72.2%;top:50.3%" aria-label="Bangladesh, Our Clients"><i class="dot"></i><span class="tip r">Bangladesh</span></button>
-            <button class="pin pin--client" type="button" data-id="japan" style="left:78.2%;top:46.2%" aria-label="Japan, Our Clients"><i class="dot"></i><span class="tip r">Japan</span></button>
-            <button class="pin pin--client" type="button" data-id="south-korea" style="left:74%;top:52.8%" aria-label="South Korea, Our Clients"><i class="dot"></i><span class="tip r">South Korea</span></button>
-            <button class="pin pin--client" type="button" data-id="australia" style="left:87%;top:80.6%" aria-label="Australia, Our Clients"><i class="dot"></i><span class="tip r">Australia</span></button>
-            <button class="pin pin--client" type="button" data-id="new-zealand" style="left:94.5%;top:88.2%" aria-label="New Zealand, Our Clients"><i class="dot"></i><span class="tip r">New Zealand</span></button>
-            <button class="pin pin--client" type="button" data-id="russia" style="left:74%;top:27%" aria-label="Russia, Our Clients"><i class="dot"></i><span class="tip r">Russia</span></button>
+            <button class="pin pin--hub" type="button" data-id="detroit" style="left:23.4%;top:42.3%" aria-label="Detroit, United States, Branch Office / Warehouse"><i class="dot"></i><span class="tip r">Detroit</span></button>
+            <button class="pin pin--client" type="button" data-id="memphis" style="left:20.9%;top:47.0%" aria-label="Memphis, United States, Our Customers"><i class="dot"></i><span class="tip r">Memphis</span></button>
+            <button class="pin pin--hub" type="button" data-id="olive-branch" style="left:21.8%;top:47.3%" aria-label="Olive Branch, United States, Branch Office / Warehouse"><i class="dot"></i><span class="tip r">Olive Branch</span></button>
+            <button class="pin pin--client" type="button" data-id="belleville" style="left:21.5%;top:44.9%" aria-label="Belleville, United States, Our Customers"><i class="dot"></i><span class="tip r">Belleville</span></button>
+            <button class="pin pin--hub" type="button" data-id="mexico" style="left:18.4%;top:53.2%" aria-label="Mexico, Branch Office / Warehouse"><i class="dot"></i><span class="tip r">Mexico</span></button>
+            <button class="pin pin--client" type="button" data-id="puerto-rico" style="left:28.1%;top:57.4%" aria-label="Puerto Rico, Our Customers"><i class="dot"></i><span class="tip r">Puerto Rico</span></button>
+            <button class="pin pin--client" type="button" data-id="united-kingdom" style="left:46.6%;top:35.7%" aria-label="United Kingdom, Our Customers"><i class="dot"></i><span class="tip r">United Kingdom</span></button>
+            <button class="pin pin--client" type="button" data-id="belgium" style="left:47.8%;top:36.2%" aria-label="Belgium, Our Customers"><i class="dot"></i><span class="tip r">Belgium</span></button>
+            <button class="pin pin--client" type="button" data-id="holland" style="left:48%;top:35.1%" aria-label="Holland, Our Customers"><i class="dot"></i><span class="tip r">Holland</span></button>
+            <button class="pin pin--hub" type="button" data-id="lithuania" style="left:53.7%;top:33.3%" aria-label="Lithuania, Branch Office / Warehouse"><i class="dot"></i><span class="tip r">Lithuania</span></button>
+            <button class="pin pin--client" type="button" data-id="poland" style="left:52.5%;top:35.2%" aria-label="Poland, Our Customers"><i class="dot"></i><span class="tip r">Poland</span></button>
+            <button class="pin pin--client" type="button" data-id="russia" style="left:57.1%;top:32.4%" aria-label="Russia, Our Customers"><i class="dot"></i><span class="tip r">Russia</span></button>
+            <button class="pin pin--client" type="button" data-id="greece" style="left:53.2%;top:45.6%" aria-label="Greece, Our Customers"><i class="dot"></i><span class="tip r">Greece</span></button>
+            <button class="pin pin--client" type="button" data-id="jordan" style="left:56.6%;top:49.2%" aria-label="Jordan, Our Customers"><i class="dot"></i><span class="tip r">Jordan</span></button>
+            <button class="pin pin--client" type="button" data-id="saudi-arabia" style="left:59.7%;top:53.6%" aria-label="Saudi Arabia, Our Customers"><i class="dot"></i><span class="tip r">Saudi Arabia</span></button>
+            <button class="pin pin--client" type="button" data-id="qatar" style="left:60.9%;top:53.8%" aria-label="Qatar, Our Customers"><i class="dot"></i><span class="tip r">Qatar</span></button>
+            <button class="pin pin--client" type="button" data-id="uae" style="left:62.1%;top:53.3%" aria-label="U.A.E., United Arab Emirates, Our Customers"><i class="dot"></i><span class="tip r">U.A.E.</span></button>
+            <button class="pin pin--client" type="button" data-id="kenya" style="left:56.9%;top:68.8%" aria-label="Kenya, Our Customers"><i class="dot"></i><span class="tip r">Kenya</span></button>
+            <button class="pin pin--client" type="button" data-id="tanzania" style="left:57.6%;top:71.9%" aria-label="Tanzania, Our Customers"><i class="dot"></i><span class="tip r">Tanzania</span></button>
+            <button class="pin pin--hub" type="button" data-id="south-africa" style="left:54.4%;top:83.3%" aria-label="South Africa, Branch Office / Warehouse"><i class="dot"></i><span class="tip r">South Africa</span></button>
+            <button class="pin pin--hub" type="button" data-id="india" style="left:67.8%;top:52.3%" aria-label="India, Branch Office / Warehouse"><i class="dot"></i><span class="tip r">India</span></button>
+            <button class="pin pin--client" type="button" data-id="nepal" style="left:70.5%;top:51.8%" aria-label="Nepal, Our Customers"><i class="dot"></i><span class="tip r">Nepal</span></button>
+            <button class="pin pin--client" type="button" data-id="bangladesh" style="left:71.9%;top:54.2%" aria-label="Bangladesh, Our Customers"><i class="dot"></i><span class="tip r">Bangladesh</span></button>
+            <button class="pin pin--client" type="button" data-id="myanmar" style="left:73.5%;top:58.3%" aria-label="Myanmar, Our Customers"><i class="dot"></i><span class="tip r">Myanmar</span></button>
+            <button class="pin pin--client" type="button" data-id="thailand" style="left:74.7%;top:60.1%" aria-label="Thailand, Our Customers"><i class="dot"></i><span class="tip r">Thailand</span></button>
+            <button class="pin pin--client" type="button" data-id="sri-lanka" style="left:68.9%;top:64.1%" aria-label="Sri Lanka, Our Customers"><i class="dot"></i><span class="tip r">Sri Lanka</span></button>
+            <button class="pin pin--client" type="button" data-id="malaysia" style="left:75%;top:66%" aria-label="Malaysia, Our Customers"><i class="dot"></i><span class="tip r">Malaysia</span></button>
+            <button class="pin pin--client" type="button" data-id="china" style="left:79.1%;top:44%" aria-label="China, Our Customers"><i class="dot"></i><span class="tip r">China</span></button>
+            <button class="pin pin--client" type="button" data-id="australia" style="left:87.4%;top:86.9%" aria-label="Australia, Our Customers"><i class="dot"></i><span class="tip r">Australia</span></button>
+            <button class="pin pin--client" type="button" data-id="new-zealand" style="left:94.8%;top:88.9%" aria-label="New Zealand, Our Customers"><i class="dot"></i><span class="tip r">New Zealand</span></button>
           </div>
         </div>
       </div>
@@ -117,9 +115,8 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
           <ul class="chooser-menu" role="listbox" aria-label="Locations" hidden data-lenis-prevent></ul>
         </div>
         <ul class="gp-legend" aria-label="Map legend">
-          <li><i class="d d--client"></i>Our Clients</li>
-          <li><i class="d d--office"></i>Office / Warehouse</li>
-          <li><i class="d d--hub"></i>Office / Warehouse &amp; Clients</li>
+          <li><i class="d d--client"></i>Our Customers</li>
+          <li><i class="d d--hub"></i>Branch Office / Warehouse</li>
         </ul>
       </div>
     </div>
@@ -133,12 +130,12 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <section class="reach container" id="reach" data-fabric="#E9E5DF" data-amp=".4">
     <div class="reach-top">
       <span class="eyebrow">Our Reach</span>
-      <p class="bl">A network built around our customers: clients, offices and warehouses across continents.</p>
+      <p class="bl">A network built around our customers: branch offices and warehouses across continents.</p>
     </div>
     <div class="reach-grid">
-      <div class="stat"><div class="rule"></div><span class="cap muted">01</span><span class="num" data-n="38" data-suf="+">38+</span><span class="bl muted">Global client locations</span></div>
-      <div class="stat"><div class="rule"></div><span class="cap muted">02</span><span class="num" data-n="8">8</span><span class="bl muted">Office and warehouse facilities</span></div>
-      <div class="stat"><div class="rule"></div><span class="cap muted">03</span><span class="num" data-n="3">3</span><span class="bl muted">Office, warehouse &amp; client hubs</span></div>
+      <div class="stat"><div class="rule"></div><span class="cap muted">01</span><span class="num" data-n="30">30</span><span class="bl muted">Global customer locations</span></div>
+      <div class="stat"><div class="rule"></div><span class="cap muted">02</span><span class="num" data-n="27">27</span><span class="bl muted">Countries served</span></div>
+      <div class="stat"><div class="rule"></div><span class="cap muted">03</span><span class="num" data-n="6">6</span><span class="bl muted">Branch office &amp; warehouse locations</span></div>
     </div>
   </section>
 
@@ -190,6 +187,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/no-reveal.js"></script>
 <script src="js/presence-data.js"></script>
 <script src="js/global-presence.js"></script>
 <div class="veil" id="veil" aria-hidden="true"></div>
