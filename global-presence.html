@@ -7,11 +7,11 @@
 try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeItem('from-nav'); document.documentElement.classList.add('from-nav'); } } catch (e) {}
 </script>
 <title>Global Presence — Mayur Uniquoters</title>
-<link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96">
-<link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg">
-<link rel="shortcut icon" href="img/favicon/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
-<link rel="manifest" href="img/favicon/site.webmanifest">
+<link rel="icon" type="image/png" href="media/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="media/favicon/favicon.svg">
+<link rel="shortcut icon" href="media/favicon/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="media/favicon/apple-touch-icon.png">
+<link rel="manifest" href="media/favicon/site.webmanifest">
 <meta name="description" content="Built here, trusted everywhere. Mayur Uniquoters' client locations, offices and warehouses across the world, and the plants in India where every material begins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,14 +24,13 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <div class="cursor" id="cursor" aria-hidden="true"><span>Drag</span></div>
 
 <header class="site" id="hdr">
-  <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="img/shared/logo.svg" alt=""></a>
+  <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="media/shared/logo.svg" alt=""></a>
   <nav class="nav" aria-label="Primary">
     <a href="index.html#about">About</a>
     <a href="market-segment/furnishing.html">Market Segment</a>
     <a href="our-plants.html">Plants</a>
     <a href="products/our-products.html">Products</a>
-    <a href="sustainability.html">Sustainability</a>
-    <a href="csr.html">CSR</a>
+    <div class="nav-dd"><a href="sustainability.html" class="nav-dd-top" aria-haspopup="true">Sustainability</a><div class="nav-dd-menu" role="menu"><a href="sustainability.html" role="menuitem">Sustainability Overview</a><a href="csr.html" role="menuitem">CSR</a></div></div>
     <a href="global-presence.html" class="active" aria-current="page">Global Presence</a>
     <a href="news-and-media.html">News &amp; Media</a>
   </nav>
@@ -71,7 +70,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
     <div class="gp-stage" id="gpStage">
       <div class="gp-map" id="gpMap">
         <div class="gp-zoom" id="gpZoom">
-          <img src="img/global-presence/map.svg" alt="World map showing Mayur Uniquoters customer, branch office and warehouse locations" width="1823" height="997">
+          <img src="media/global-presence/map.svg" alt="World map showing Mayur Uniquoters customer, branch office and warehouse locations" width="1823" height="997">
           <div class="gp-pins" id="gpPins">
             <button class="pin pin--hub" type="button" data-id="detroit" style="left:23.4%;top:42.3%" aria-label="Detroit, United States, Branch Office / Warehouse"><i class="dot"></i><span class="tip r">Detroit</span></button>
             <button class="pin pin--client" type="button" data-id="memphis" style="left:20.9%;top:47.0%" aria-label="Memphis, United States, Our Customers"><i class="dot"></i><span class="tip r">Memphis</span></button>
@@ -147,9 +146,9 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         <p class="bl muted">Every material we ship begins at one of our three manufacturing facilities in India.</p>
       </div>
       <div class="gp-plants-grid">
-        <article class="gp-plant"><div class="ph"><div class="inner" style="background-image:url('img/global-presence/plant-jaitpura.webp')"></div></div><span class="cap muted">01</span><h3 class="h4">Jaitpura Plant</h3><span class="bm muted">Jaipur, Rajasthan</span></article>
-        <article class="gp-plant"><div class="ph"><div class="inner" style="background-image:url('img/global-presence/plant-dhodhsar.webp')"></div></div><span class="cap muted">02</span><h3 class="h4">Dhodhsar Plant</h3><span class="bm muted">Rajasthan</span></article>
-        <article class="gp-plant"><div class="ph"><div class="inner" style="background-image:url('img/global-presence/plant-morena.webp')"></div></div><span class="cap muted">03</span><h3 class="h4">Morena Plant</h3><span class="bm muted">Madhya Pradesh</span></article>
+        <article class="gp-plant"><div class="ph"><div class="inner" style="background-image:url('media/global-presence/plant-jaitpura.webp')"></div></div><span class="cap muted">01</span><h3 class="h4">Jaitpura Plant</h3><span class="bm muted">Jaipur, Rajasthan</span></article>
+        <article class="gp-plant"><div class="ph"><div class="inner" style="background-image:url('media/global-presence/plant-dhodhsar.webp')"></div></div><span class="cap muted">02</span><h3 class="h4">Dhodhsar Plant</h3><span class="bm muted">Rajasthan</span></article>
+        <article class="gp-plant"><div class="ph"><div class="inner" style="background-image:url('media/global-presence/plant-morena.webp')"></div></div><span class="cap muted">03</span><h3 class="h4">Morena Plant</h3><span class="bm muted">Madhya Pradesh</span></article>
       </div>
       <a class="btn btn--ondark" href="index.html#history">Explore Our Plants <span class="arr">→</span></a>
     </div>
@@ -173,7 +172,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <!-- FOOTER -->
 <footer class="container dark" id="contact" data-dark>
   <div class="foot-top">
-    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="img/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
+    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="media/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
     <div class="foot-col"><h4><a href="careers.html">Career</a></h4><a href="careers.html#life">Life at Mayur</a><a href="careers.html#join">Student Programmes</a><a href="careers.html#join">Vacancies</a></div>
     <div class="foot-col"><h4><a href="contact.html">Contact Us</a></h4><a href="tel:+911423224001">+91-1423-224001</a><a href="mailto:info@mayur.biz">info@mayur.biz</a></div>
   </div>

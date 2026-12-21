@@ -161,8 +161,7 @@ nums.forEach(x => {
 const intro = gsap.timeline({ delay: .35 });
 intro.fromTo('.c-hero-media .bg', { scale: 1.18 }, { scale: 1.04, duration: 2.2, ease: 'expo.out' })
   .from('#heroTitle .line-mask>span', { yPercent: 110, duration: 1.3, stagger: .1, ease: 'expo.out' }, '<.2')
-  .from('.c-hero .hero-foot', { opacity: 0, y: 20, duration: .8 }, '<.4')
-  .from('.c-hero .hero-foot .rule', { scaleX: 0, transformOrigin: 'left', duration: 1.2, ease: 'expo.out' }, '<');
+  .from('.c-hero .hero-foot', { opacity: 0, y: 20, duration: .8 }, '<.4');
 gsap.to('.c-hero-media .bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.c-hero-media', start: 'top top', end: 'bottom top', scrub: true } });
 gsap.to('.c-hero-content', { yPercent: 28, opacity: .15, ease: 'none', scrollTrigger: { trigger: '.c-hero-media', start: 'top top', end: 'bottom top', scrub: true } });
 const heroBg = $('.c-hero-media .bg');
@@ -199,30 +198,6 @@ gsap.from('.gcard', { y: 80, opacity: 0, duration: 1.2, stagger: .12, ease: 'exp
 
 /* ---------- sports: picture drifts under the copy ---------- */
 gsap.fromTo('.c-sports-hero .bg', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.c-sports-hero', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-/* ---------- gallery: horizontal pinned scroll on every screen, drag on a mouse ---------- */
-(() => {
-  const track = $('#histTrack'); if (!track) return;
-  /* travel by the container's content width so the last photo stops fully inside the side padding */
-  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
-  const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
-    scrollTrigger: { trigger: '#gallery', start: 'top top', end: () => '+=' + (dist() * .62 + innerHeight * .4), pin: '#gallery .hist-pin', scrub: 1, invalidateOnRefresh: true,
-      onUpdate: s => gsap.set('#histBar', { scaleX: .08 + s.progress * .92 }) } });
-  $$('.shot img').forEach(el => gsap.fromTo(el, { xPercent: 4, scale: 1.08 }, { xPercent: -4, ease: 'none', scrollTrigger: { trigger: el.closest('.shot'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const hst = tw.scrollTrigger, hp = $('#gallery .hist-pin');
-  let dragging = false, sx = 0, sy = 0;
-  hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
-  hp.addEventListener('pointermove', e => { if (!dragging) return;
-    const k = (hst.end - hst.start) / Math.max(1, dist()); /* scroll distance per px dragged */
-    const y = Math.min(hst.end, Math.max(hst.start, sy + (sx - e.clientX) * k * 1.4));
-    lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
-  const stop = e => { if (!dragging) return; dragging = false; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
-  hp.addEventListener('pointerup', stop); hp.addEventListener('pointercancel', stop);
-  hp.addEventListener('dragstart', e => e.preventDefault());
-  const cur = $('#cursor');
-  hp.addEventListener('pointerenter', () => cur.classList.add('big')); hp.addEventListener('pointerleave', () => cur.classList.remove('big'));
-})();
 
 /* ---------- closing ---------- */
 gsap.from('.c-close .cta .btn', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.c-close .cta', start: 'top 92%' } });

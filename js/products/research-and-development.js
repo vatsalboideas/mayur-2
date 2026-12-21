@@ -143,7 +143,7 @@ gsap.ticker.add(pickFabric);
 if (reduced) {
   const c = $('#matCanvas'), im = new Image();
   im.onload = () => c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-  im.src = '../img/products/research-and-development/material/material-001.webp';
+  im.src = '../media/products/research-and-development/material/material-001.webp';
   $$('.callout').forEach(x => x.classList.add('on'));
   return;
 }
@@ -210,7 +210,7 @@ mm.add('(max-width: 1100px)', () => {
 
 
 /* ---------- our material: scroll-scrubbed image sequence (GSAP ScrollTrigger) ---------- */
-const FRAMES = 42, FRAME_SRC = i => `../img/products/research-and-development/material/material-${String(i + 1).padStart(3, '0')}.webp`;
+const FRAMES = 42, FRAME_SRC = i => `../media/products/research-and-development/material/material-${String(i + 1).padStart(3, '0')}.webp`;
 const callouts = $$('.callout'), matBar = $('#matBar'), matCount = $('#matCount'), matCanvas = $('#matCanvas'), mctx = matCanvas.getContext('2d');
 const frames = new Array(FRAMES);
 let matFrame = -1, matLayer = 0;

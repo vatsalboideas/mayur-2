@@ -2,7 +2,7 @@
  * Global Presence map markers (classic script: globals PRESENCE_*) and site addresses.
  * x / y are percentages of the map image (origin top-left).
  * Each marker is placed from the place's real latitude / longitude through the projection
- * fitted to the map artwork (img/global-presence/map.svg), so pins sit on the right country.
+ * fitted to the map artwork (media/global-presence/map.svg), so pins sit on the right country.
  *
  * Locations follow the Mayur global-presence map: Our Customers, Branch Offices and Warehouses.
  * type: 'client' = customers only; 'hub' = branch office / warehouse (and customers).

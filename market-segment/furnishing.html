@@ -7,15 +7,16 @@
 try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeItem('from-nav'); document.documentElement.classList.add('from-nav'); } } catch (e) {}
 </script>
 <title>Furnishing — Market Segment — Mayur Uniquoters</title>
-<link rel="icon" type="image/png" href="../img/favicon/favicon-96x96.png" sizes="96x96">
-<link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg">
-<link rel="shortcut icon" href="../img/favicon/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="../img/favicon/apple-touch-icon.png">
-<link rel="manifest" href="../img/favicon/site.webmanifest">
+<link rel="icon" type="image/png" href="../media/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="../media/favicon/favicon.svg">
+<link rel="shortcut icon" href="../media/favicon/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../media/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../media/favicon/site.webmanifest">
 <meta name="description" content="Furnishing materials from Mayur Uniquoters: industries, areas of application and performance attributes for residential, commercial and outdoor spaces.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/market-segment/furnishing.css">
 </head>
@@ -24,14 +25,13 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <div class="cursor" id="cursor" aria-hidden="true"><span>Drag</span></div>
 
 <header class="site" id="hdr">
-  <a href="../index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="../img/shared/logo.svg" alt=""></a>
+  <a href="../index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="../media/shared/logo.svg" alt=""></a>
   <nav class="nav" aria-label="Primary">
     <a href="../index.html#about">About</a>
     <a href="furnishing.html" class="active" aria-current="page">Market Segment</a>
     <a href="../our-plants.html">Plants</a>
     <a href="../products/our-products.html">Products</a>
-    <a href="../sustainability.html">Sustainability</a>
-    <a href="../csr.html">CSR</a>
+    <div class="nav-dd"><a href="../sustainability.html" class="nav-dd-top" aria-haspopup="true">Sustainability</a><div class="nav-dd-menu" role="menu"><a href="../sustainability.html" role="menuitem">Sustainability Overview</a><a href="../csr.html" role="menuitem">CSR</a></div></div>
     <a href="../global-presence.html">Global Presence</a>
     <a href="../news-and-media.html">News &amp; Media</a>
   </nav>
@@ -60,7 +60,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       </div>
       <span class="cap muted">01 / 04</span>
     </div>
-    <div class="m-hero-img ph" id="heroImg" data-skel-now><div class="inner" style="background-image:url('../img/market-segment/furnishing/hero.webp')"></div></div>
+    <div class="m-hero-img ph" id="heroImg" data-skel-now><div class="inner" style="background-image:url('../media/market-segment/furnishing/hero.webp')"></div></div>
   </section>
 
   <!-- 02 OVERVIEW -->
@@ -73,9 +73,9 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       </div>
     </div>
     <div class="ov-imgs">
-      <div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/grey.webp')"></div></div>
-      <div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/taupe.webp')"></div></div>
-      <div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/black.webp')"></div></div>
+      <div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/overview/1.webp')"></div></div>
+      <div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/overview/2.webp')"></div></div>
+      <div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/overview/3.webp')"></div></div>
     </div>
   </section>
 
@@ -96,12 +96,12 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       </div>
       <div class="split-copy">
         <div class="slides">
-          <div class="slide"><span class="h2 mob-t">Residential</span><div class="ph mob-img"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/residential.webp')"></div><span class="mob-n">01</span></div><p class="h3">Upholstery that keeps up with everyday living kids, pets and all.</p><p class="bm muted">Easy-clean, stain-resistant surfaces for sofas, recliners, headboards and soft furnishings at home.</p></div>
-          <div class="slide"><span class="h2 mob-t">Work Place</span><div class="ph mob-img"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/workspace.webp')"></div><span class="mob-n">02</span></div><p class="h3">Seating that looks sharp through long working days.</p><p class="bm muted">Abrasion-resistant materials for office chairs, lounges and meeting rooms.</p></div>
-          <div class="slide"><span class="h2 mob-t">Restaurants &amp; Retail</span><div class="ph mob-img"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/restaurant.webp')"></div><span class="mob-n">03</span></div><p class="h3">Built for high traffic, quick turnovers and constant cleaning.</p><p class="bm muted">Spill-proof, wipe-clean finishes for banquettes, booths and display seating.</p></div>
-          <div class="slide"><span class="h2 mob-t">Spas</span><div class="ph mob-img"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/spa.webp')"></div><span class="mob-n">04</span></div><p class="h3">Soft to the touch, resistant to water, oils and steam.</p><p class="bm muted">Skin-friendly, non-allergenic surfaces for treatment beds and lounge seating.</p></div>
-          <div class="slide"><span class="h2 mob-t">Stadiums &amp; Theatre</span><div class="ph mob-img"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/stadium.webp')"></div><span class="mob-n">05</span></div><p class="h3">Comfort that lasts the season, show after show.</p><p class="bm muted">Durable, colourfast materials for auditorium, cinema and stadium seating.</p></div>
-          <div class="slide"><span class="h2 mob-t">Poolside &amp; Outdoors</span><div class="ph mob-img"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/pool-side.webp')"></div><span class="mob-n">06</span></div><p class="h3">Made for sun, splash and open air.</p><p class="bm muted">UV and water-resistant materials for loungers, cushions and outdoor furniture.</p></div>
+          <div class="slide"><span class="h2 mob-t">Residential</span><div class="ph mob-img"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/residential.webp')"></div><span class="mob-n">01</span></div><p class="h3">Upholstery that keeps up with everyday living kids, pets and all.</p><p class="bm muted">Easy-clean, stain-resistant surfaces for sofas, recliners, headboards and soft furnishings at home.</p></div>
+          <div class="slide"><span class="h2 mob-t">Work Place</span><div class="ph mob-img"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/workspace.webp')"></div><span class="mob-n">02</span></div><p class="h3">Seating that looks sharp through long working days.</p><p class="bm muted">Abrasion-resistant materials for office chairs, lounges and meeting rooms.</p></div>
+          <div class="slide"><span class="h2 mob-t">Restaurants &amp; Retail</span><div class="ph mob-img"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/restaurant.webp')"></div><span class="mob-n">03</span></div><p class="h3">Built for high traffic, quick turnovers and constant cleaning.</p><p class="bm muted">Spill-proof, wipe-clean finishes for banquettes, booths and display seating.</p></div>
+          <div class="slide"><span class="h2 mob-t">Spas</span><div class="ph mob-img"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/spa.webp')"></div><span class="mob-n">04</span></div><p class="h3">Soft to the touch, resistant to water, oils and steam.</p><p class="bm muted">Skin-friendly, non-allergenic surfaces for treatment beds and lounge seating.</p></div>
+          <div class="slide"><span class="h2 mob-t">Stadiums &amp; Theatre</span><div class="ph mob-img"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/stadium.webp')"></div><span class="mob-n">05</span></div><p class="h3">Comfort that lasts the season, show after show.</p><p class="bm muted">Durable, colourfast materials for auditorium, cinema and stadium seating.</p></div>
+          <div class="slide"><span class="h2 mob-t">Poolside &amp; Outdoors</span><div class="ph mob-img"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/pool-side.webp')"></div><span class="mob-n">06</span></div><p class="h3">Made for sun, splash and open air.</p><p class="bm muted">UV and water-resistant materials for loungers, cushions and outdoor furniture.</p></div>
         </div>
         <div class="split-foot">
           <p class="bm muted">Our furnishing materials are specified wherever seating needs to look good and work hard.</p>
@@ -109,12 +109,12 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         </div>
       </div>
       <div class="split-img" aria-hidden="true">
-        <div class="layer"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/residential.webp')"></div><span class="pn">01 · Residential</span></div>
-        <div class="layer"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/workspace.webp')"></div><span class="pn">02 · Work Place</span></div>
-        <div class="layer"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/restaurant.webp')"></div><span class="pn">03 · Restaurants &amp; Retail</span></div>
-        <div class="layer"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/spa.webp')"></div><span class="pn">04 · Spas</span></div>
-        <div class="layer"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/stadium.webp')"></div><span class="pn">05 · Stadiums &amp; Theatre</span></div>
-        <div class="layer"><div class="inner" style="background-image:url('../img/market-segment/furnishing/industries/pool-side.webp')"></div><span class="pn">06 · Poolside &amp; Outdoors</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/residential.webp')"></div><span class="pn">01 · Residential</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/workspace.webp')"></div><span class="pn">02 · Work Place</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/restaurant.webp')"></div><span class="pn">03 · Restaurants &amp; Retail</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/spa.webp')"></div><span class="pn">04 · Spas</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/stadium.webp')"></div><span class="pn">05 · Stadiums &amp; Theatre</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('../media/market-segment/furnishing/industries/pool-side.webp')"></div><span class="pn">06 · Poolside &amp; Outdoors</span></div>
       </div>
     </div>
   </section>
@@ -126,18 +126,18 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         <div class="left"><span class="eyebrow">Area of Application</span><h2 class="h1 rv-h">Where our materials live and perform</h2></div>
         <p class="bl muted">Engineered to be cut, stitched and shaped for every kind of furniture from statement sofas to high-traffic public seating.</p>
       </div>
-      <div class="container app-rail">
-        <div class="hist-track" id="histTrack">
-          <article class="app-card"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/areas-of-applications/upholsetry.webp')"></div></div><span class="cap muted">01</span><h3 class="h4">Upholstery</h3><p class="bm muted">Lounge chairs, armchairs and accent seating.</p></article>
-          <article class="app-card"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/areas-of-applications/sofa.webp')"></div></div><span class="cap muted">02</span><h3 class="h4">Sofas &amp; Sectionals</h3><p class="bm muted">Large-format panels with consistent grain and colour.</p></article>
-          <article class="app-card"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/areas-of-applications/recliners.webp')"></div></div><span class="cap muted">03</span><h3 class="h4">Recliners &amp; Seating</h3><p class="bm muted">Flex-tested for daily stretch and recovery.</p></article>
-          <article class="app-card"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/areas-of-applications/bed-headboard.webp')"></div></div><span class="cap muted">04</span><h3 class="h4">Headboards &amp; Beds</h3><p class="bm muted">Soft-touch finishes for bedroom furniture.</p></article>
-          <article class="app-card"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/areas-of-applications/floor-seating.webp')"></div></div><span class="cap muted">05</span><h3 class="h4">Floor Seating &amp; Poufs</h3><p class="bm muted">Rugged, stitch-friendly materials for low seating.</p></article>
+      <div class="container app-rail swiper" id="histSwiper">
+        <div class="hist-track swiper-wrapper" id="histTrack">
+          <article class="swiper-slide app-card"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/areas-of-applications/upholsetry.webp')"></div></div><span class="cap muted">01</span><h3 class="h4">Upholstery</h3><p class="bm muted">Lounge chairs, armchairs and accent seating.</p></article>
+          <article class="swiper-slide app-card"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/areas-of-applications/sofa.webp')"></div></div><span class="cap muted">02</span><h3 class="h4">Sofas &amp; Sectionals</h3><p class="bm muted">Large-format panels with consistent grain and colour.</p></article>
+          <article class="swiper-slide app-card"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/areas-of-applications/recliners.webp')"></div></div><span class="cap muted">03</span><h3 class="h4">Recliners &amp; Seating</h3><p class="bm muted">Flex-tested for daily stretch and recovery.</p></article>
+          <article class="swiper-slide app-card"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/areas-of-applications/bed-headboard.webp')"></div></div><span class="cap muted">04</span><h3 class="h4">Headboards &amp; Beds</h3><p class="bm muted">Soft-touch finishes for bedroom furniture.</p></article>
+          <article class="swiper-slide app-card"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/areas-of-applications/floor-seating.webp')"></div></div><span class="cap muted">05</span><h3 class="h4">Floor Seating &amp; Poufs</h3><p class="bm muted">Rugged, stitch-friendly materials for low seating.</p></article>
         </div>
       </div>
       <div class="container hist-meta">
         <div class="hist-bar" style="flex:1"><i id="histBar"></i></div>
-        <span class="cap" style="letter-spacing:.08em;text-transform:uppercase">Drag / scroll&nbsp;&nbsp;→</span>
+        <div class="hist-arrows"><button class="icon-btn" id="hPrev" type="button" aria-label="Previous card">←</button><button class="icon-btn icon-btn--solid" id="hNext" type="button" aria-label="Next card">→</button></div>
       </div>
     </div>
   </section>
@@ -149,13 +149,13 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <p class="bl muted">Every furnishing material is tested for the realities of daily use wear, spills, sunlight and skin contact without compromising on look and feel.</p>
     </div>
     <div class="attr-grid">
-      <article class="attr"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/performace-attrubutes/hydrolysis-resistance.webp')"></div></div><span class="cap muted">01</span><h3 class="h3">Performance</h3>
+      <article class="attr"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/performace-attrubutes/hydrolysis-resistance.webp')"></div></div><span class="cap muted">01</span><h3 class="h3">Performance</h3>
         <ul><li>Hydrolysis Resistance</li><li>Stain Protection</li><li>Dye-Resistant Options</li></ul></article>
-      <article class="attr"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/performace-attrubutes/water-resistance.webp')"></div></div><span class="cap muted">02</span><h3 class="h3">Comfort</h3>
+      <article class="attr"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/performace-attrubutes/water-resistance.webp')"></div></div><span class="cap muted">02</span><h3 class="h3">Comfort</h3>
         <ul><li>Water Resistance</li><li>Skin Friendly</li><li>Non-Allergenic</li><li>Odourless</li></ul></article>
-      <article class="attr"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/performace-attrubutes/uv-resistance.webp')"></div></div><span class="cap muted">03</span><h3 class="h3">Functionality</h3>
+      <article class="attr"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/performace-attrubutes/uv-resistance.webp')"></div></div><span class="cap muted">03</span><h3 class="h3">Functionality</h3>
         <ul><li>UV Resistance</li><li>Antimicrobial Protection <em>(in select styles)</em></li></ul></article>
-      <article class="attr"><div class="ph"><div class="inner" style="background-image:url('../img/market-segment/furnishing/performace-attrubutes/design.webp')"></div></div><span class="cap muted">04</span><h3 class="h3">Design</h3>
+      <article class="attr"><div class="ph"><div class="inner" style="background-image:url('../media/market-segment/furnishing/performace-attrubutes/design.webp')"></div></div><span class="cap muted">04</span><h3 class="h3">Design</h3>
         <ul><li>Design-Forward Selections</li></ul></article>
     </div>
   </section>
@@ -163,7 +163,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <!-- 06 EXPLORE — investors pattern -->
   <section class="investors explore container" id="explore" data-fabric="#E4DED6" data-amp=".5">
     <div class="inv-grid">
-      <div class="inv-img ph" id="invImg"><div class="inner" style="background-image:url('../img/market-segment/furnishing/explore.webp')"></div></div>
+      <div class="inv-img ph" id="invImg"><div class="inner" style="background-image:url('../media/market-segment/furnishing/explore.webp')"></div></div>
       <div class="inv-copy">
         <span class="eyebrow">Explore</span>
         <h2 class="h1 rv-h">Find the right material for your space</h2>
@@ -177,7 +177,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <!-- FOOTER -->
 <footer class="container dark" id="contact" data-dark>
   <div class="foot-top">
-    <a href="../index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="../img/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
+    <a href="../index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="../media/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
     <div class="foot-col"><h4><a href="../careers.html">Career</a></h4><a href="../careers.html#life">Life at Mayur</a><a href="../careers.html#join">Student Programmes</a><a href="../careers.html#join">Vacancies</a></div>
     <div class="foot-col"><h4><a href="../contact.html">Contact Us</a></h4><a href="tel:+911423224001">+91-1423-224001</a><a href="mailto:info@mayur.biz">info@mayur.biz</a></div>
   </div>
@@ -194,6 +194,8 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <script src="../js/no-reveal.js"></script>
 <script src="../js/market-segment/furnishing.js"></script>
 <script src="../js/split-mobile.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script src="../js/hist-swiper.js"></script>
 <div class="veil" id="veil" aria-hidden="true"></div>
 <script src="../js/transition.js"></script>
 

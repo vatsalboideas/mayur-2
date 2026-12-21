@@ -285,36 +285,6 @@ mm.add('(min-width: 1101px)', () => {
 /* values stagger */
 gsap.from('.val > *:not(.rule)', { y: 40, opacity: 0, duration: 1, stagger: .04, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '.val-grid', start: 'top 85%' } });
 
-/* ---------- history: standalone auto-sliding loop (no scroll trigger), drag to move ---------- */
-(() => {
-  const track = $('#histTrack'), hp = $('#history .hist-pin'), bar = $('#histBar');
-  if (!track) return;
-  const originals = [...track.children];
-  originals.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); track.appendChild(k); });
-  const SPEED = 55;                       /* px per second */
-  let x = 0, loopW = 1, visible = false, hover = false, dragging = false, resumeAt = 0;
-  const measure = () => { loopW = Math.max(1, track.children[originals.length].offsetLeft - originals[0].offsetLeft); };
-  const apply = () => { x = -((((-x) % loopW) + loopW) % loopW); gsap.set(track, { x }); if (bar) gsap.set(bar, { scaleX: .08 + (-x / loopW) * .92 }); };
-  measure(); addEventListener('resize', () => { measure(); apply(); }); addEventListener('load', () => { measure(); apply(); });
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .1 }).observe($('#history'));
-  gsap.ticker.add((t, dt) => {
-    if (reduced || !visible || hover || dragging || performance.now() < resumeAt) return;
-    x -= SPEED * dt / 1000; apply();
-  });
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  let sx = 0, sxPos = 0;
-  hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sxPos = x; hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
-  hp.addEventListener('pointermove', e => { if (!dragging) return; x = sxPos + (e.clientX - sx); apply(); });
-  const end = e => { if (!dragging) return; dragging = false; resumeAt = performance.now() + 700; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
-  hp.addEventListener('pointerup', end); hp.addEventListener('pointercancel', end);
-  hp.addEventListener('dragstart', e => e.preventDefault());
-  if (fine) {
-    const cur = $('#cursor');
-    hp.addEventListener('pointerenter', () => { hover = true; cur.classList.add('big'); });
-    hp.addEventListener('pointerleave', () => { hover = false; cur.classList.remove('big'); });
-  }
-})();
-
 /* ---------- board ---------- */
 gsap.from('.bm-card', { y: 90, opacity: 0, duration: 1.3, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: '#boardRow', start: 'top 88%' } });
 

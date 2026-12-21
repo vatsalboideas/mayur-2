@@ -655,29 +655,32 @@ section {
 }
 
 .cut.sofa {
-  /* hero-sofa-1.webp is cropped to the sofa plus its floor shadow (1308x535, height .409 of width).
-     68vw wide, but never taller than the free space under the headline on short screens */
-  --sofa-w: min(68vw, calc((max(720px, 100svh) * .96 - var(--t-top) - 3.4 * var(--t-font) - 32px) / .409));
+  /* slide-1-2.webp is cropped to the sofa plus its floor shadow (1368x490, height .358 of width).
+     72vw wide, but never taller than the free space under the headline on short screens */
+  --sofa-w: min(72vw, calc((max(720px, 100svh) * .96 - var(--t-top) - 3.4 * var(--t-font) - 32px) / .358));
   width: var(--sofa-w);
-  aspect-ratio: 1308/535;
+  aspect-ratio: 1368/490;
   left: calc(50% - var(--sofa-w) / 2);
   bottom: 4%;
   background-position: center bottom
 }
 
 .cut.plant {
-  width: 18.75vw;
-  aspect-ratio: 360/504;
+  /* slide-1-3.webp: brass arched floor lamp (572x926, width .618 of height) */
+  width: min(24vw, calc((max(720px, 100svh) * .96 - var(--t-top) - 1.2 * var(--t-font)) * .618));
+  aspect-ratio: 572/926;
   right: 2.1%;
-  bottom: 0;
-  background-position: center top
+  bottom: 4%;
+  background-position: center bottom
 }
 
 .cut.table {
-  width: 15.6vw;
-  aspect-ratio: 1;
+  /* slide-1-1.webp: side table with vase and branches (451x816, width .553 of height) */
+  width: min(17vw, calc((max(720px, 100svh) * .96 - var(--t-top) - 3.1 * var(--t-font)) * .553));
+  aspect-ratio: 451/816;
   left: 1.56%;
-  bottom: 8.6%
+  bottom: 6%;
+  background-position: center bottom
 }
 
 /* slide 2 pieces are sized from the free area under the headline (cqw / cqh), so nothing collides at any screen size */
@@ -1249,8 +1252,8 @@ section {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
-  object-position: center top
+  object-fit: fill;
+  object-position: center top;
 }
 
 .founder .shade {
@@ -1265,7 +1268,7 @@ section {
   z-index: 2;
   height: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 776px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 720px);
   align-items: center
 }
 
@@ -2289,11 +2292,11 @@ header.site,
     bottom: var(--foot)
   }
 
-  /* slide 1: big sofa (50% of the free height) bleeding off the right edge; table behind it, plant in front */
-  /* the sofa is drawn a little larger than the shared width (hero-sofa-1.webp, 1308x535) */
+  /* slide 1: big sofa (50% of the free height) bleeding off the right edge; table behind it, lamp in front */
+  /* the sofa is drawn a little larger than the shared width (slide-1-2.webp, 1368x490) */
   .cut.sofa {
-    width: calc(var(--sw) * 1.09);
-    aspect-ratio: 1308 / 535;
+    width: calc(var(--sw) * 1.12);
+    aspect-ratio: 1368 / 490;
     background-size: 100% auto;
     background-position: center bottom;
     left: 4vw;
@@ -2313,7 +2316,7 @@ header.site,
   }
 
   .cut.plant {
-    width: calc(var(--sw) * .2);
+    width: calc(var(--sw) * .24);
     left: auto;
     right: -2vw;
     bottom: calc(var(--sb) - 1vw);
@@ -2321,7 +2324,7 @@ header.site,
   }
 
   .cut.table {
-    width: calc(var(--sw) * .15);
+    width: calc(var(--sw) * .17);
     left: -3vw;
     bottom: calc(var(--sb) + 3vw)
   }
@@ -2406,23 +2409,23 @@ header.site,
   }
 
   .cut.sofa {
-    width: calc(var(--sw) * 1.06);
-    aspect-ratio: 1308 / 535;
+    width: calc(var(--sw) * 1.1);
+    aspect-ratio: 1368 / 490;
     background-size: 100% auto;
     background-position: center bottom;
-    left: calc((100vw - var(--sw) * 1.06) / 2);
+    left: calc((100vw - var(--sw) * 1.1) / 2);
     bottom: var(--sb)
   }
 
   .cut.plant {
-    width: calc(var(--sw) * .25);
+    width: calc(var(--sw) * .28);
     right: calc((100vw - var(--sw)) / 2 - 2vw);
     bottom: calc(var(--sb) - 1vw);
     background-position: center bottom
   }
 
   .cut.table {
-    width: calc(var(--sw) * .19);
+    width: calc(var(--sw) * .2);
     left: calc((100vw - var(--sw)) / 2 - 2vw);
     bottom: calc(var(--sb) + 2vw)
   }
@@ -2845,3 +2848,184 @@ header.site,
 
 /* page-transition curtain removed */
 .veil { display: none !important }
+
+/* history: previous / next buttons */
+.hist-arrows {
+  display: flex;
+  gap: 12px;
+  flex: none
+}
+
+#history .hist-arrows .icon-btn {
+  color: var(--cream);
+  border-color: rgba(244, 238, 230, .4)
+}
+
+#history .hist-arrows .icon-btn--solid {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream)
+}
+
+/* no custom drag cursor on the history slider */
+#history,
+#history .hist-pin,
+#history .hist-pin.grabbing {
+  cursor: auto
+}
+
+/* keep the next button clear of the floating back-to-top button */
+#history .hist-meta {
+  padding-right: calc(var(--cpad) + 68px)
+}
+
+/* previous / next buttons + no drag cursor: every pinned sideways section, not only the home History */
+.hist-pin,
+.hist-pin.grabbing {
+  cursor: auto
+}
+
+.hist-meta .hist-arrows {
+  display: flex;
+  gap: 12px;
+  flex: none
+}
+
+.hist-meta .hist-arrows .icon-btn {
+  color: var(--cream);
+  border-color: rgba(244, 238, 230, .4)
+}
+
+.hist-meta .hist-arrows .icon-btn--solid {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream)
+}
+
+@media (min-width: 701px) {
+  .hist-meta {
+    padding-right: calc(var(--cpad) + 68px)
+  }
+}
+
+@media (max-width: 700px) {
+  .hist-meta {
+    padding-right: 72px
+  }
+}
+
+/* history on Swiper: the library owns the track; keep the old look */
+#history .hist-rail.swiper {
+  overflow: hidden;
+  width: 100%
+}
+
+#history .hist-track.swiper-wrapper {
+  width: 100%;
+  gap: 0;
+  padding-left: 0;
+  transition-timing-function: linear;
+  align-items: stretch;
+  height: auto
+}
+
+#history .mile.swiper-slide {
+  height: auto;
+  flex: none
+}
+
+/* sideways sections on Swiper (Life at Mayur, Range, Capabilities, Community, Application): the library owns the track,
+   cards bleed to the screen edges (the section clips them), and the old pinned scroll is gone */
+.hist-pin .swiper[id="histSwiper"].container {
+  overflow: visible !important
+}
+
+.hist-pin .swiper[id="histSwiper"] > .hist-track.swiper-wrapper {
+  width: 100% !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 0;
+  padding-left: 0;
+  padding-bottom: 0;
+  overflow: visible;
+  transition-timing-function: linear;
+  align-items: stretch;
+  height: 100%
+}
+
+.hist-pin .swiper[id="histSwiper"] > .hist-track > .swiper-slide {
+  height: auto;
+  flex: none
+}
+
+/* header: Sustainability opens a small menu with "Sustainability Overview" and "CSR" */
+.nav-dd {
+  position: relative;
+  display: flex;
+  align-items: center
+}
+
+.nav-dd-menu {
+  position: absolute;
+  top: 100%;
+  left: -18px;
+  min-width: 220px;
+  padding: 18px 0 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity .25s, transform .3s cubic-bezier(.2, .7, .2, 1), visibility .25s;
+  z-index: 70
+}
+
+.nav-dd-menu::before {
+  content: "";
+  position: absolute;
+  inset: 18px 0 0 0;
+  background: var(--cream);
+  border: 1px solid rgba(20, 18, 19, .1);
+  border-radius: 14px;
+  box-shadow: 0 22px 44px -24px rgba(20, 18, 19, .45);
+  z-index: -1
+}
+
+.nav-dd:hover .nav-dd-menu,
+.nav-dd:focus-within .nav-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none
+}
+
+.nav .nav-dd-menu a {
+  display: block;
+  padding: 11px 22px;
+  color: var(--ink);
+  opacity: .75;
+  font-size: 15px
+}
+
+.nav .nav-dd-menu a:first-child {
+  padding-top: 16px
+}
+
+.nav .nav-dd-menu a:last-child {
+  padding-bottom: 16px
+}
+
+.nav .nav-dd-menu a:hover,
+.nav .nav-dd-menu a[aria-current="page"] {
+  opacity: 1;
+  color: var(--maroon)
+}
+
+.nav .nav-dd-menu a::after {
+  display: none
+}
+
+.nav .nav-dd:hover .nav-dd-top {
+  opacity: 1
+}
+
+.nav .nav-dd:hover .nav-dd-top::after {
+  transform: scaleX(1)
+}

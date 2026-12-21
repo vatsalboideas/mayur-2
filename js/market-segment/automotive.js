@@ -221,32 +221,6 @@ mm.add('(max-width: 1100px)', () => {
   $$('.split6 .slide').forEach(sl => gsap.from(sl, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: sl, start: 'top 88%' } }));
 });
 
-/* ---------- application: horizontal pinned scroll on every screen, drag on a mouse ---------- */
-(() => {
-  const track = $('#histTrack'); if (!track) return;
-  const isPhone = matchMedia('(max-width:700px)');
-  /* travel by the container's content width, so the last card stops fully inside the side padding on every screen (and wide screens still scroll) */
-  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
-  const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
-    scrollTrigger: { trigger: '.application', start: 'top top', end: () => '+=' + (dist() + innerHeight * .4), pin: '.application .hist-pin', scrub: 1, invalidateOnRefresh: true,
-      onUpdate: s => gsap.set('#histBar', { scaleX: .2 + s.progress * .8 }) } });
-  $$('.app-card .inner').forEach(el => gsap.fromTo(el, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: el.closest('.app-card'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
-  $$('.app-card').forEach(card => gsap.from(card.querySelectorAll('.cap, .h4, .bm'), { y: 30, opacity: 0, stagger: .06, ease: 'power2.out', scrollTrigger: { trigger: card, containerAnimation: tw, start: 'left 95%', end: 'left 60%', scrub: true } }));
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const hst = tw.scrollTrigger, hp = $('.application .hist-pin');
-  let dragging = false, sx = 0, sy = 0;
-  hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
-  hp.addEventListener('pointermove', e => { if (!dragging) return;
-    const k = (hst.end - hst.start) / Math.max(1, dist());
-    const y = Math.min(hst.end, Math.max(hst.start, sy + (sx - e.clientX) * k * 1.4));
-    lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
-  const stop = e => { if (!dragging) return; dragging = false; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
-  hp.addEventListener('pointerup', stop); hp.addEventListener('pointercancel', stop);
-  hp.addEventListener('dragstart', e => e.preventDefault());
-  const cur = $('#cursor');
-  hp.addEventListener('pointerenter', () => cur.classList.add('big')); hp.addEventListener('pointerleave', () => cur.classList.remove('big'));
-})();
-
 /* ---------- performance attributes: cards rise, rules draw, textures drift ---------- */
 (() => {
   const show = $('#attrShow'); if (!show) return;

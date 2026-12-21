@@ -207,3 +207,46 @@
 #capabilities .ini .stats .h2{font-size:clamp(26px,min(2.6vw,4.4svh),44px)}
 #capabilities .ini .stats .bm{font-size:clamp(12px,min(.95vw,1.8svh),15px);line-height:1.3}
 #capabilities .tiles{margin-top:0}
+
+/* hero video sits on the still image and fades in when ready */
+.s-hero-media .bg .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.s-hero-media .bg .hero-video.is-on{opacity:1}
+
+/* two-image capability cards: the card splits into two tall halves, one picture each */
+.tiles:has(li:nth-child(2):last-child) .tile{min-height:80px}
+
+/* capabilities cards: readable text, at least 18px on standard desktop widths, scaling down for tablets and phones */
+#capabilities .ini .bm,
+#capabilities .ini .stats .bm,
+#capabilities .tiles .bm{font-size:clamp(15px,1.5vw,20px);line-height:1.35}
+#capabilities .ini .h4{font-size:clamp(22px,2.1vw,32px)}
+#capabilities .ini .stats .h2{font-size:clamp(30px,min(2.8vw,5svh),50px)}
+@media (max-width:700px){
+  #capabilities .ini .bm,#capabilities .ini .stats .bm,#capabilities .tiles .bm{font-size:14px;line-height:1.3}
+  #capabilities .ini .h4{font-size:20px}
+  #capabilities .ini .stats .h2{font-size:28px}
+}
+@media (max-width:700px) and (max-height:700px){
+  #capabilities .ini .h4{font-size:18px}
+  #capabilities .ini .stats .h2{font-size:24px}
+  #capabilities .ini .bm,#capabilities .ini .stats .bm,#capabilities .tiles .bm{font-size:13px}
+}
+/* short phones: the section may grow a little so the cards keep their full height */
+@media (max-width:700px){
+  #capabilities .hist-pin{height:auto;min-height:100svh}
+  #capabilities .ini-rail{flex:0 0 auto;min-height:clamp(300px,52svh,460px)}
+}
+
+/* every caption reserves two lines, so the pictures in a card all end at the same height */
+#capabilities .tiles .bm{min-height:calc(2 * 1.35em)}
+@media (max-width:700px){#capabilities .tiles .bm{min-height:calc(3 * 1.3em)}}
+
+/* visit CTA (desktop): the copy uses the whole right column */
+@media (min-width:1001px){
+  .cta-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cta-copy{max-width:none;gap:clamp(28px,3.4vw,52px)}
+  .cta-copy .h1{font-size:clamp(52px,5.8vw,112px);line-height:1.04}
+  .cta-copy .bl{max-width:34em;font-size:clamp(19px,1.7vw,28px);line-height:1.5}
+  .cta-copy .cta{gap:20px}
+  .cta-copy .cta .btn{font-size:clamp(15px,1.2vw,19px);min-height:60px;padding-inline:clamp(28px,2.4vw,44px)}
+}

@@ -7,15 +7,16 @@
 try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeItem('from-nav'); document.documentElement.classList.add('from-nav'); } } catch (e) {}
 </script>
 <title>Our Plants — Mayur Uniquoters</title>
-<link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96">
-<link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg">
-<link rel="shortcut icon" href="img/favicon/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
-<link rel="manifest" href="img/favicon/site.webmanifest">
+<link rel="icon" type="image/png" href="media/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="media/favicon/favicon.svg">
+<link rel="shortcut icon" href="media/favicon/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="media/favicon/apple-touch-icon.png">
+<link rel="manifest" href="media/favicon/site.webmanifest">
 <meta name="description" content="Manufacturing excellence, built across three facilities: Mayur Uniquoters' Jaitpura, Dhodhsar and Morena plants in India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/our-plants.css">
 </head>
@@ -24,14 +25,13 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <div class="cursor" id="cursor" aria-hidden="true"><span>Drag</span></div>
 
 <header class="site" id="hdr">
-  <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="img/shared/logo.svg" alt=""></a>
+  <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="media/shared/logo.svg" alt=""></a>
   <nav class="nav" aria-label="Primary">
     <a href="index.html#about">About</a>
     <a href="market-segment/furnishing.html">Market Segment</a>
     <a href="our-plants.html" class="active" aria-current="page">Plants</a>
     <a href="products/our-products.html">Products</a>
-    <a href="sustainability.html">Sustainability</a>
-    <a href="csr.html">CSR</a>
+    <div class="nav-dd"><a href="sustainability.html" class="nav-dd-top" aria-haspopup="true">Sustainability</a><div class="nav-dd-menu" role="menu"><a href="sustainability.html" role="menuitem">Sustainability Overview</a><a href="csr.html" role="menuitem">CSR</a></div></div>
     <a href="global-presence.html">Global Presence</a>
     <a href="news-and-media.html">News &amp; Media</a>
   </nav>
@@ -45,7 +45,9 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <!-- 01 HERO — full bleed -->
   <section class="s-hero c-hero" data-fabric="#EAE5DD" data-amp="1">
     <div class="s-hero-media">
-      <div class="bg" style="background-image:url('img/our-plants/hero.webp')" role="img" aria-label="Mayur Jaitpura manufacturing facility"></div>
+      <div class="bg" style="background-image:url('media/our-plants/hero.webp')" role="img" aria-label="Mayur Jaitpura manufacturing facility">
+        <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-fhd="media/our-plants/hero/plant-banner-1080.mp4" data-src-hd="media/our-plants/hero/plant-banner-720.mp4" data-src-sm="media/our-plants/hero/plant-banner-480.mp4"></video>
+      </div>
       <div class="shade"></div>
       <div class="s-hero-content container">
         <span class="eyebrow">Our Plants</span>
@@ -73,7 +75,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         <p class="bl stmt" data-words>Together, our plants combine advanced manufacturing, integrated processes and dedicated research capabilities to support quality, efficiency and responsible growth.</p>
       </div>
     </div>
-    <div class="ap-img ph" id="apImg"><div class="inner" style="background-image:url('img/our-plants/morena.webp')" role="img" aria-label="Mayur Morena plant with landscaped grounds"></div></div>
+    <div class="ap-img ph" id="apImg"><div class="inner" style="background-image:url('media/our-plants/morena.webp')" role="img" aria-label="Mayur Morena plant with landscaped grounds"></div></div>
   </section>
 
   <!-- 03 OUR FACILITIES — sticky split -->
@@ -90,16 +92,16 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       </div>
       <div class="split-copy">
         <div class="slides">
-          <div class="slide"><div class="mob-media is-photo" style="background-image:url('img/our-plants/jaitpura-plant.webp')"><span class="mob-n">01</span></div><span class="h2 mob-t">Jaitpura</span><span class="eyebrow">Jaipur, Rajasthan&nbsp;&nbsp;·&nbsp;&nbsp;Est. 1994</span><p class="h3">Where Mayur’s manufacturing journey began.</p><p class="bm muted">Established in 1994. Equipped with four Italian coating lines and dedicated in-house R&amp;D and Quality Assurance laboratories, the plant continues to play a vital role in delivering consistent quality and driving product innovation.</p></div>
-          <div class="slide"><div class="mob-media is-photo" style="background-image:url('img/our-plants/dhodsar-plant.webp')"><span class="mob-n">02</span></div><span class="h2 mob-t">Dhodhsar</span><span class="eyebrow">Jaipur, Rajasthan&nbsp;&nbsp;·&nbsp;&nbsp;Est. 2012</span><p class="h3">Vertically integrated manufacturing.</p><p class="bm muted">Designed to support textile production, coating, inspection and product development under one roof, the plant combines operational efficiency with dedicated research and quality assurance to ensure consistent product performance.</p></div>
-          <div class="slide"><div class="mob-media is-photo" style="background-image:url('img/our-plants/gwalior-plant.webp')"><span class="mob-n">03</span></div><span class="h2 mob-t">Morena</span><span class="eyebrow">Morena, Madhya Pradesh&nbsp;&nbsp;·&nbsp;&nbsp;Est. 2018</span><p class="h3">Our expansion into PU manufacturing.</p><p class="bm muted">Commissioned in 2018, the Morena facility represents Mayur’s expansion into PU artificial leather manufacturing. Built with future-ready infrastructure, the plant combines scalable production with a continued focus on innovation, quality and manufacturing efficiency.</p></div>
+          <div class="slide"><div class="mob-media is-photo" style="background-image:url('media/our-plants/jaitpura-plant.webp')"><span class="mob-n">01</span></div><span class="h2 mob-t">Jaitpura</span><span class="eyebrow">Jaipur, Rajasthan&nbsp;&nbsp;·&nbsp;&nbsp;Est. 1994</span><p class="h3">Where Mayur’s manufacturing journey began.</p><p class="bm muted">Established in 1994. Equipped with four Italian coating lines and dedicated in-house R&amp;D and Quality Assurance laboratories, the plant continues to play a vital role in delivering consistent quality and driving product innovation.</p></div>
+          <div class="slide"><div class="mob-media is-photo" style="background-image:url('media/our-plants/dhodsar-plant.webp')"><span class="mob-n">02</span></div><span class="h2 mob-t">Dhodhsar</span><span class="eyebrow">Jaipur, Rajasthan&nbsp;&nbsp;·&nbsp;&nbsp;Est. 2012</span><p class="h3">Vertically integrated manufacturing.</p><p class="bm muted">Designed to support textile production, coating, inspection and product development under one roof, the plant combines operational efficiency with dedicated research and quality assurance to ensure consistent product performance.</p></div>
+          <div class="slide"><div class="mob-media is-photo" style="background-image:url('media/our-plants/gwalior-plant.webp')"><span class="mob-n">03</span></div><span class="h2 mob-t">Morena</span><span class="eyebrow">Morena, Madhya Pradesh&nbsp;&nbsp;·&nbsp;&nbsp;Est. 2018</span><p class="h3">Our expansion into PU manufacturing.</p><p class="bm muted">Commissioned in 2018, the Morena facility represents Mayur’s expansion into PU artificial leather manufacturing. Built with future-ready infrastructure, the plant combines scalable production with a continued focus on innovation, quality and manufacturing efficiency.</p></div>
         </div>
         <div class="split-foot"><span class="cap muted" id="splitCount">01 / 03</span></div>
       </div>
       <div class="split-img step-stage" aria-hidden="true">
-        <div class="layer"><div class="inner" style="background-image:url('img/our-plants/jaitpura-plant.webp')"></div><span class="pn">01</span></div>
-        <div class="layer"><div class="inner" style="background-image:url('img/our-plants/dhodsar-plant.webp')"></div><span class="pn">02</span></div>
-        <div class="layer"><div class="inner" style="background-image:url('img/our-plants/gwalior-plant.webp')"></div><span class="pn">03</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('media/our-plants/jaitpura-plant.webp')"></div><span class="pn">01</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('media/our-plants/dhodsar-plant.webp')"></div><span class="pn">02</span></div>
+        <div class="layer"><div class="inner" style="background-image:url('media/our-plants/gwalior-plant.webp')"></div><span class="pn">03</span></div>
       </div>
     </div>
   </section>
@@ -111,17 +113,20 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         <div class="left"><span class="eyebrow">Capabilities</span><h2 class="h1 rv-h">Inside our<br>facilities</h2></div>
         <p class="bl muted">Advanced manufacturing, integrated processes and dedicated research, working together to support quality, efficiency and responsible growth.</p>
       </div>
-      <div class="container ini-rail">
-        <div class="hist-track" id="histTrack">
-          <article class="ini ini--img"><div class="ph"><div class="inner" style="background-image:url('img/our-plants/capabilities-hero.webp')" role="img" aria-label="Mayur manufacturing facility"></div></div></article>
-          <article class="ini"><span class="cap muted">01</span><h3 class="h4">Advanced Manufacturing</h3><div class="stats"><div><span class="h2 num" data-n="4">4</span><span class="bm muted">Italian coating lines · Jaitpura</span></div><div><span class="h2 num" data-n="3">3</span><span class="bm muted">Manufacturing facilities</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('img/our-plants/capabilities/italian-coating-line.webp')" role="img" aria-label="Italian Coating Line"></div><span class="bm">Italian Coating Line</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/italian-leatherette-coating-line.webp')" role="img" aria-label="Italian Leatherette Coating Line"></div><span class="bm">Italian Leatherette Coating Line</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/advanced-circular-knitting-german-machines.webp')" role="img" aria-label="Advanced Circular Knitting German Machines"></div><span class="bm">Advanced Circular Knitting German Machines</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/industrial-textile-dyeing-machine.webp')" role="img" aria-label="Industrial Textile Dyeing Machine"></div><span class="bm">Industrial Textile Dyeing Machine</span></li></ul></article>
-                  <article class="ini"><span class="cap muted">02</span><h3 class="h4">Research &amp; Quality</h3><div class="stats"><div><span class="h2">R&amp;D</span><span class="bm muted">In-house laboratory</span></div><div><span class="h2">QA</span><span class="bm muted">Quality Assurance laboratory</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('img/our-plants/capabilities/qa-quality-assurance-system.webp')" role="img" aria-label="QA – Quality Assurance System"></div><span class="bm">QA – Quality Assurance System</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/qc-quality-checking-system.webp')" role="img" aria-label="QC – Quality Checking System"></div><span class="bm">QC – Quality Checking System</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/technician-comparing-brown-swatches.webp')" role="img" aria-label="Technician Comparing Swatches"></div><span class="bm">Technician Comparing Swatches</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/advanced-finish-goods-maintainance-system.webp')" role="img" aria-label="Advanced Finished Goods Maintenance System"></div><span class="bm">Advanced Finished Goods Maintenance System</span></li></ul></article>
-                  <article class="ini"><span class="cap muted">03</span><h3 class="h4">Integrated Processes</h3><div class="stats"><div><span class="h2 num" data-n="1994">1994</span><span class="bm muted">Manufacturing since</span></div><div><span class="h2 num" data-n="30">30</span><span class="bm muted">Global customer locations</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('img/our-plants/capabilities/inhouse-dyeing-facility-for-color-backing.webp')" role="img" aria-label="In-house Dyeing Facility for Colour Backing"></div><span class="bm">In-house Dyeing Facility for Colour Backing</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/yarns-variety-for-different-quality-fabrics.webp')" role="img" aria-label="Yarn Variety for Different Quality Fabrics"></div><span class="bm">Yarn Variety for Different Quality Fabrics</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/2.1-million-liner-meter-fabric-production-month.webp')" role="img" aria-label="2.1 Million Linear Metre Fabric Production / Month"></div><span class="bm">2.1 Million Linear Metre Fabric Production / Month</span></li><li><div class="tile" style="background-image:url('img/our-plants/capabilities/0.1-million-linear-meter-month-perforation.webp')" role="img" aria-label="0.1 Million Linear Metre Perforation / Month"></div><span class="bm">0.1 Million Linear Metre Perforation / Month</span></li></ul></article>
+      <div class="container ini-rail swiper" id="histSwiper">
+        <div class="hist-track swiper-wrapper" id="histTrack">
+          <article class="swiper-slide ini ini--img"><div class="ph"><div class="inner" style="background-image:url('media/our-plants/capabilities-hero.webp')" role="img" aria-label="Mayur manufacturing facility"></div></div></article>
+          <article class="swiper-slide ini"><h3 class="h4">Advanced Manufacturing</h3><div class="stats s1"><div><span class="h2 num" data-n="4">4</span><span class="bm muted">Italian coating lines · Jaitpura</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('media/our-plants/capabilities/italian-coating-line.webp')" role="img" aria-label="Italian Coating Line"></div><span class="bm">Italian Coating Line</span></li><li><div class="tile" style="background-image:url('media/our-plants/capabilities/italian-leatherette-coating-line.webp')" role="img" aria-label="Italian Leatherette Coating Line"></div><span class="bm">Italian Leatherette Coating Line</span></li></ul></article>
+          <article class="swiper-slide ini"><h3 class="h4">Advanced Manufacturing</h3><div class="stats s1"><div><span class="h2 num" data-n="3">3</span><span class="bm muted">Manufacturing facilities</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('media/our-plants/capabilities/advanced-circular-knitting-german-machines.webp')" role="img" aria-label="Advanced Circular Knitting German Machines"></div><span class="bm">Advanced Circular Knitting German Machines</span></li><li><div class="tile" style="background-image:url('media/our-plants/capabilities/industrial-textile-dyeing-machine.webp')" role="img" aria-label="Industrial Textile Dyeing Machine"></div><span class="bm">Industrial Textile Dyeing Machine</span></li></ul></article>
+          <article class="swiper-slide ini"><h3 class="h4">Research &amp; Quality</h3><div class="stats s1"><div><span class="h2">QA</span><span class="bm muted">Quality Assurance laboratory</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('media/our-plants/capabilities/qa-quality-assurance-system.webp')" role="img" aria-label="QA – Quality Assurance System"></div><span class="bm">QA – Quality Assurance System</span></li><li><div class="tile" style="background-image:url('media/our-plants/capabilities/qc-quality-checking-system.webp')" role="img" aria-label="QC – Quality Checking System"></div><span class="bm">QC – Quality Checking System</span></li></ul></article>
+          <article class="swiper-slide ini"><h3 class="h4">Research &amp; Quality</h3><div class="stats s1"><div><span class="h2">R&amp;D</span><span class="bm muted">In-house laboratory</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('media/our-plants/capabilities/technician-comparing-brown-swatches.webp')" role="img" aria-label="Technician Comparing Swatches"></div><span class="bm">Technician Comparing Swatches</span></li><li><div class="tile" style="background-image:url('media/our-plants/capabilities/advanced-finish-goods-maintainance-system.webp')" role="img" aria-label="Advanced Finished Goods Maintenance System"></div><span class="bm">Advanced Finished Goods Maintenance System</span></li></ul></article>
+          <article class="swiper-slide ini"><h3 class="h4">Integrated Processes</h3><div class="stats s1"><div><span class="h2 num" data-n="1994">1994</span><span class="bm muted">Manufacturing since</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('media/our-plants/capabilities/inhouse-dyeing-facility-for-color-backing.webp')" role="img" aria-label="In-house Dyeing Facility for Colour Backing"></div><span class="bm">In-house Dyeing Facility for Colour Backing</span></li><li><div class="tile" style="background-image:url('media/our-plants/capabilities/yarns-variety-for-different-quality-fabrics.webp')" role="img" aria-label="Yarn Variety for Different Quality Fabrics"></div><span class="bm">Yarn Variety for Different Quality Fabrics</span></li></ul></article>
+          <article class="swiper-slide ini"><h3 class="h4">Integrated Processes</h3><div class="stats s1"><div><span class="h2 num" data-n="30">30</span><span class="bm muted">Global customer locations</span></div></div><ul class="tiles"><li><div class="tile" style="background-image:url('media/our-plants/capabilities/2.1-million-liner-meter-fabric-production-month.webp')" role="img" aria-label="2.1 Million Linear Metre Fabric Production / Month"></div><span class="bm">2.1 Million Linear Metre Fabric Production / Month</span></li><li><div class="tile" style="background-image:url('media/our-plants/capabilities/0.1-million-linear-meter-month-perforation.webp')" role="img" aria-label="0.1 Million Linear Metre Perforation / Month"></div><span class="bm">0.1 Million Linear Metre Perforation / Month</span></li></ul></article>
 </div>
       </div>
       <div class="container hist-meta">
         <div class="hist-bar" style="flex:1"><i id="histBar"></i></div>
-        <span class="cap" style="letter-spacing:.08em;text-transform:uppercase">Drag / scroll&nbsp;&nbsp;→</span>
+        <div class="hist-arrows"><button class="icon-btn" id="hPrev" type="button" aria-label="Previous card">←</button><button class="icon-btn icon-btn--solid" id="hNext" type="button" aria-label="Next card">→</button></div>
       </div>
     </div>
   </section>
@@ -140,7 +145,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         <a class="link" href="global-presence.html">View Global Presence <span class="arr">→</span></a>
       </div>
       <div class="reach-map" id="reachMap">
-        <img src="img/global-presence/map.svg" alt="World map showing Mayur customer, branch office and warehouse locations" width="1823" height="997">
+        <img src="media/global-presence/map.svg" alt="World map showing Mayur customer, branch office and warehouse locations" width="1823" height="997">
         <div class="rm-pins" id="rmPins">
           <i class="hub" style="left:23.4%;top:42.3%"></i>
           <i class="client" style="left:20.9%;top:47.0%"></i>
@@ -181,10 +186,10 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <!-- 06 CTA — see where our materials are made -->
   <section class="cta-sec container" id="visit" data-fabric="#F1EEE9" data-amp=".4">
     <div class="cta-grid">
-      <div class="cta-img ph" id="ctaImg"><div class="inner" style="background-image:url('img/our-plants/cta.webp')" role="img" aria-label="Entrance gate of the Jaitpura plant"></div></div>
+      <div class="cta-img ph" id="ctaImg"><div class="inner" style="background-image:url('media/our-plants/capabilities-hero.webp')" role="img" aria-label="Mayur manufacturing facility"></div></div>
       <div class="cta-copy">
         <span class="eyebrow">Work with us</span>
-        <h2 class="h1 rv-h">See where<br>our materials<br>are made</h2>
+        <h2 class="h1 rv-h">See where our materials are made</h2>
         <p class="bl">Talk to our team about manufacturing capabilities, sampling or custom development.</p>
         <div class="cta"><a class="btn btn--dark" href="contact.html">Get in Touch <span class="arr">→</span></a><a class="btn btn--secondary" href="products/our-products.html">Explore Products <span class="arr">→</span></a></div>
       </div>
@@ -195,7 +200,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <!-- FOOTER -->
 <footer class="container dark" id="footer" data-dark>
   <div class="foot-top">
-    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="img/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
+    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="media/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
     <div class="foot-col"><h4><a href="careers.html">Career</a></h4><a href="careers.html#life">Life at Mayur</a><a href="careers.html#join">Student Programmes</a><a href="careers.html#join">Vacancies</a></div>
     <div class="foot-col"><h4><a href="contact.html">Contact Us</a></h4><a href="tel:+911423224001">+91-1423-224001</a><a href="mailto:info@mayur.biz">info@mayur.biz</a></div>
   </div>
@@ -212,6 +217,8 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <script src="js/no-reveal.js"></script>
 <script src="js/our-plants.js"></script>
 <script src="js/split-mobile.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script src="js/hist-swiper.js"></script>
 <div class="veil" id="veil" aria-hidden="true"></div>
 <script src="js/transition.js"></script>
 

@@ -7,15 +7,16 @@
 try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeItem('from-nav'); document.documentElement.classList.add('from-nav'); } } catch (e) {}
 </script>
 <title>Corporate Social Responsibility — Mayur Uniquoters</title>
-<link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96">
-<link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg">
-<link rel="shortcut icon" href="img/favicon/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
-<link rel="manifest" href="img/favicon/site.webmanifest">
+<link rel="icon" type="image/png" href="media/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="media/favicon/favicon.svg">
+<link rel="shortcut icon" href="media/favicon/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="media/favicon/apple-touch-icon.png">
+<link rel="manifest" href="media/favicon/site.webmanifest">
 <meta name="description" content="Mayur Uniquoters' CSR work in rural communities: health, education, sports, green cover, water and clean energy, and inner well-being.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/csr.css">
 </head>
@@ -24,14 +25,13 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <div class="cursor" id="cursor" aria-hidden="true"><span>Drag</span></div>
 
 <header class="site" id="hdr">
-  <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="img/shared/logo.svg" alt=""></a>
+  <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="media/shared/logo.svg" alt=""></a>
   <nav class="nav" aria-label="Primary">
     <a href="index.html#about">About</a>
     <a href="market-segment/furnishing.html">Market Segment</a>
     <a href="our-plants.html">Plants</a>
     <a href="products/our-products.html">Products</a>
-    <a href="sustainability.html">Sustainability</a>
-    <a href="csr.html" class="active" aria-current="page">CSR</a>
+    <div class="nav-dd"><a href="sustainability.html" class="nav-dd-top active" aria-haspopup="true">Sustainability</a><div class="nav-dd-menu" role="menu"><a href="sustainability.html" role="menuitem">Sustainability Overview</a><a href="csr.html" role="menuitem" aria-current="page">CSR</a></div></div>
     <a href="global-presence.html">Global Presence</a>
     <a href="news-and-media.html">News &amp; Media</a>
   </nav>
@@ -45,7 +45,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <!-- 01 HERO — full bleed -->
   <section class="c-hero" data-fabric="#EAE5DD" data-amp="1">
     <div class="c-hero-media">
-      <div class="bg" role="img" aria-label="Schoolgirls carrying books in a village school courtyard" style="background-image:url('img/csr/hero.webp')"></div>
+      <div class="bg" role="img" aria-label="Schoolgirls carrying books in a village school courtyard" style="background-image:url('media/csr/hero.webp')"></div>
       <div class="shade"></div>
       <div class="c-hero-content container">
         <h1 class="display" id="heroTitle">
@@ -53,7 +53,6 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
           <span class="line-mask"><span>the villages around us.</span></span>
         </h1>
         <div class="hero-foot">
-          <div class="scroll"><div class="rule"></div><span class="cap">Scroll to discover ↓</span></div>
           <span class="cap" style="opacity:.75">Corporate Social Responsibility</span>
         </div>
       </div>
@@ -84,19 +83,19 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <p class="bl muted">We work on the things a village relies on, from a child’s first vaccine to the power that runs its water supply.</p>
     </div>
     <div class="fgrid">
-      <a class="fcard" href="#health"><span class="fc-img"><img src="img/csr/health.webp" alt="" width="1254" height="627" loading="lazy" style="--pos:70% 50%"></span><span class="fc-top"><span class="cap">01</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Maternal and child health</span><span class="bm">41,000+ children immunised</span></span></a>
-      <a class="fcard" href="#education"><span class="fc-img"><img src="img/csr/scholarships.webp" alt="" width="2048" height="922" loading="lazy" style="--pos:50% 50%"></span><span class="fc-top"><span class="cap">02</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Education and scholarships</span><span class="bm">31,000+ students reached</span></span></a>
-      <a class="fcard" href="#sports"><span class="fc-img"><img src="img/csr/playground.webp" alt="" width="2048" height="921" loading="lazy" style="--pos:66% 50%"></span><span class="fc-top"><span class="cap">03</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Sports and community fitness</span><span class="bm">8,000+ players and residents</span></span></a>
-      <a class="fcard" href="#green"><span class="fc-img"><img src="img/csr/planting.webp" alt="" width="1254" height="627" loading="lazy" style="--pos:82% 50%"></span><span class="fc-top"><span class="cap">04</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Oxygen zones and livelihoods</span><span class="bm">58,000+ trees planted</span></span></a>
-      <a class="fcard" href="#energy"><span class="fc-img"><img src="img/csr/solar.webp" alt="" width="2048" height="1196" loading="lazy" style="--pos:66% 50%"></span><span class="fc-top"><span class="cap">05</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Water and clean energy</span><span class="bm">80+ kW of solar installed</span></span></a>
-      <a class="fcard" href="#wellbeing"><span class="fc-img"><img src="img/csr/wellbeing.webp" alt="" width="2048" height="1077" loading="lazy" style="--pos:40% 50%"></span><span class="fc-top"><span class="cap">06</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Mental and spiritual well-being</span><span class="bm">3,000+ students and teachers</span></span></a>
+      <a class="fcard" href="#health"><span class="fc-img"><img src="media/csr/health.webp" alt="" width="1254" height="627" loading="lazy" style="--pos:70% 50%"></span><span class="fc-top"><span class="cap">01</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Maternal and child health</span><span class="bm">41,000+ children immunised</span></span></a>
+      <a class="fcard" href="#education"><span class="fc-img"><img src="media/csr/scholarships.webp" alt="" width="2048" height="922" loading="lazy" style="--pos:50% 50%"></span><span class="fc-top"><span class="cap">02</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Education and scholarships</span><span class="bm">31,000+ students reached</span></span></a>
+      <a class="fcard" href="#sports"><span class="fc-img"><img src="media/csr/playground.webp" alt="" width="2048" height="921" loading="lazy" style="--pos:66% 50%"></span><span class="fc-top"><span class="cap">03</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Sports and community fitness</span><span class="bm">8,000+ players and residents</span></span></a>
+      <a class="fcard" href="#green"><span class="fc-img"><img src="media/csr/planting.webp" alt="" width="1254" height="627" loading="lazy" style="--pos:82% 50%"></span><span class="fc-top"><span class="cap">04</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Oxygen zones and livelihoods</span><span class="bm">58,000+ trees planted</span></span></a>
+      <a class="fcard" href="#energy"><span class="fc-img"><img src="media/csr/solar.webp" alt="" width="2048" height="1196" loading="lazy" style="--pos:66% 50%"></span><span class="fc-top"><span class="cap">05</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Water and clean energy</span><span class="bm">80+ kW of solar installed</span></span></a>
+      <a class="fcard" href="#wellbeing"><span class="fc-img"><img src="media/csr/wellbeing.webp" alt="" width="2048" height="1077" loading="lazy" style="--pos:40% 50%"></span><span class="fc-top"><span class="cap">06</span><span class="fc-ar" aria-hidden="true">↓</span></span><span class="fc-body"><span class="h4">Mental and spiritual well-being</span><span class="bm">3,000+ students and teachers</span></span></a>
     </div>
   </section>
 
   <!-- 04 HEALTH -->
   <section class="c-sec container" id="health" data-fabric="#F1EEE9" data-amp=".4">
     <div class="c-split">
-      <div class="c-img c-img--tall"><img src="img/csr/health.webp" alt="A doctor examining a child held by her mother" width="1254" height="627" loading="lazy" style="--pos:68% 50%"></div>
+      <div class="c-img c-img--tall"><img src="media/csr/health.webp" alt="A doctor examining a child held by her mother" width="1254" height="627" loading="lazy" style="--pos:68% 50%"></div>
       <div class="c-copy">
         <span class="eyebrow">01&ensp;Health</span>
         <h2 class="c-title rv-h">Healthier mothers, healthier children</h2>
@@ -117,7 +116,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <div class="left"><span class="eyebrow">02&ensp;Education</span><h2 class="c-title rv-h">Education, a source of a happy life</h2></div>
       <p class="bl muted">We upgrade school buildings, award merit scholarships and help rural students go further.</p>
     </div>
-    <div class="c-img c-img--wide"><img src="img/csr/classroom.webp" alt="Students using Mayur-provided desks at Jhida school" width="2048" height="922" loading="lazy" style="--pos:60% 40%"></div>
+    <div class="c-img c-img--wide"><img src="media/csr/classroom.webp" alt="Students using Mayur-provided desks at Jhida school" width="2048" height="922" loading="lazy" style="--pos:60% 40%"></div>
     <div class="ledgers">
       <div class="ledger">
         <h3 class="h4">Students and scholarships</h3>
@@ -144,7 +143,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <!-- 06 SPORTS — dark, full-bleed picture -->
   <section class="c-sports dark" id="sports" data-fabric="#191516" data-amp=".7" data-dark>
     <div class="c-sports-hero">
-      <div class="bg" role="img" aria-label="Athletes receiving sports scholarships from Mayur" style="background-image:url('img/csr/sports.webp')"></div>
+      <div class="bg" role="img" aria-label="Athletes receiving sports scholarships from Mayur" style="background-image:url('media/csr/sports.webp')"></div>
       <div class="shade"></div>
       <div class="container c-sports-in">
         <div class="c-sports-copy">
@@ -172,7 +171,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
     </div>
     <div class="duo">
       <article class="gcard">
-        <div class="gc-img"><img src="img/csr/planting.webp" alt="A man tending a newly planted sapling" width="1254" height="627" loading="lazy" style="--pos:82% 50%"></div>
+        <div class="gc-img"><img src="media/csr/planting.webp" alt="A man tending a newly planted sapling" width="1254" height="627" loading="lazy" style="--pos:82% 50%"></div>
         <div class="gc-body">
           <span class="h1 num">58,000+</span>
           <h3 class="h3">Trees planted in oxygen zones</h3>
@@ -184,7 +183,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         </div>
       </article>
       <article class="gcard">
-        <div class="gc-img"><img src="img/csr/nursery.webp" alt="Rows of young plants in a nursery" width="760" height="627" loading="lazy" style="--pos:50% 60%"></div>
+        <div class="gc-img"><img src="media/csr/nursery.webp" alt="Rows of young plants in a nursery" width="760" height="627" loading="lazy" style="--pos:50% 60%"></div>
         <div class="gc-body">
           <span class="h1 num">₹8 lakh</span>
           <h3 class="h3">Yearly income for Dhodhsar Gram Panchayat</h3>
@@ -210,7 +209,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <div class="fig"><span class="h1 num">2</span><h3 class="h4">Villages with zero electricity bills</h3><p class="bm muted">For their public-use utilities.</p></div>
     </div>
     <div class="e-low">
-      <div class="c-img c-img--land"><img src="img/csr/solar.webp" alt="Solar panels in a field at Dhoblai" width="2048" height="1196" loading="lazy" style="--pos:63% 68%"></div>
+      <div class="c-img c-img--land"><img src="media/csr/solar.webp" alt="Solar panels in a field at Dhoblai" width="2048" height="1196" loading="lazy" style="--pos:63% 68%"></div>
       <div class="e-notes">
         <div><h3 class="h4">No power bills for public utilities</h3><p class="bm muted">Covers village water supply points, schools and Gram Panchayat buildings.</p></div>
         <div><h3 class="h4">A smaller carbon footprint</h3><p class="bm muted">Replacing grid electricity with clean solar energy lowers the villages’ greenhouse gas emissions.</p></div>
@@ -232,7 +231,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
           <li><h3 class="h4">Support for teachers</h3><p class="bm muted">Value-based approaches that help create positive, harmonious classrooms.</p></li>
         </ul>
       </div>
-      <div class="c-img c-img--tall"><img src="img/csr/wellbeing.webp" alt="Children in traditional dress with teachers and guests at a school celebration" width="2048" height="1077" loading="lazy" style="--pos:36% 45%"></div>
+      <div class="c-img c-img--tall"><img src="media/csr/wellbeing.webp" alt="Children in traditional dress with teachers and guests at a school celebration" width="2048" height="1077" loading="lazy" style="--pos:36% 45%"></div>
     </div>
   </section>
 
@@ -242,26 +241,26 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <div class="sec-head container">
         <div class="left"><span class="eyebrow">Gallery</span><h2 class="h1 rv-h">From the field</h2></div>
       </div>
-      <div class="container g-rail">
-        <div class="hist-track" id="histTrack">
-          <figure class="shot" style="--ar:1.6"><img src="img/csr/scholarships.webp" alt="Students holding scholarship cheques at Govindgarh" width="2048" height="922" loading="lazy"><figcaption class="cap">Scholarship awards</figcaption></figure>
-          <figure class="shot" style="--ar:1.52"><img src="img/csr/g-classrooms.webp" alt="New classroom block with an access ramp at Mahatma Gandhi Government School" width="2048" height="1348" loading="lazy"><figcaption class="cap">Five new classrooms at Kushalpura</figcaption></figure>
-          <figure class="shot" style="--ar:.81"><img src="img/csr/g-inauguration.webp" alt="Guests unveiling the plaque at Kushalpura school" width="1652" height="2048" loading="lazy" style="--pos:50% 79%"><figcaption class="cap">Classroom inauguration</figcaption></figure>
-          <figure class="shot" style="--ar:1.5"><img src="img/csr/g-bhamashah.webp" alt="Mayur receiving the Bhamashah Samman award" width="2048" height="1365" loading="lazy"><figcaption class="cap">Bhamashah Samman</figcaption></figure>
-          <figure class="shot" style="--ar:1.6"><img src="img/csr/playground.webp" alt="Children climbing and sliding on playground equipment" width="2048" height="921" loading="lazy" style="--pos:72% 50%"><figcaption class="cap">School playground</figcaption></figure>
-          <figure class="shot" style="--ar:1.6"><img src="img/csr/g-vijaysinghpura.webp" alt="Students and staff outside the school building" width="1599" height="899" loading="lazy"><figcaption class="cap">Vijaysinghpura school</figcaption></figure>
-          <figure class="shot" style="--ar:1.33"><img src="img/csr/g-renovation.webp" alt="Colourful exterior of the renovated school" width="2048" height="1536" loading="lazy"><figcaption class="cap">School renovation in Jaitpura</figcaption></figure>
-          <figure class="shot" style="--ar:1.33"><img src="img/csr/g-water.webp" alt="Save Water mural along the school corridor" width="2048" height="1536" loading="lazy"><figcaption class="cap">Water conservation in Jaitpura</figcaption></figure>
-          <figure class="shot" style="--ar:1.5"><img src="img/csr/g-equipment.webp" alt="Guests beside a board listing Mayur contributions to the school" width="2048" height="1360" loading="lazy" style="--pos:64% 50%"><figcaption class="cap">School equipment and learning materials</figcaption></figure>
-          <figure class="shot" style="--ar:1.6"><img src="img/csr/g-young-learners.webp" alt="A child receiving supplies in a classroom" width="2048" height="921" loading="lazy"><figcaption class="cap">Support for young learners</figcaption></figure>
-          <figure class="shot" style="--ar:1.6"><img src="img/csr/g-sanitation-jatawali.webp" alt="Guests opening the new school toilets in Jatawali" width="2048" height="922" loading="lazy" style="--pos:41% 50%"><figcaption class="cap">Sanitation facilities at Jatawali</figcaption></figure>
-          <figure class="shot" style="--ar:1.6"><img src="img/csr/g-sanitation-radhaswami.webp" alt="School community celebrating the new toilet block" width="2048" height="922" loading="lazy"><figcaption class="cap">Sanitation facilities at Radhaswami Bag</figcaption></figure>
-          <figure class="shot" style="--ar:1.5"><img src="img/csr/g-odisha.webp" alt="Tour group at the Konark Sun Temple" width="2048" height="1365" loading="lazy"><figcaption class="cap">Educational tour of Odisha</figcaption></figure>
+      <div class="container g-rail swiper" id="histSwiper">
+        <div class="hist-track swiper-wrapper" id="histTrack">
+          <figure class="swiper-slide shot" style="--ar:1.6"><img src="media/csr/scholarships.webp" alt="Students holding scholarship cheques at Govindgarh" width="2048" height="922" loading="lazy"><figcaption class="cap">Scholarship awards</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.52"><img src="media/csr/g-classrooms.webp" alt="New classroom block with an access ramp at Mahatma Gandhi Government School" width="2048" height="1348" loading="lazy"><figcaption class="cap">Five new classrooms at Kushalpura</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:.81"><img src="media/csr/g-inauguration.webp" alt="Guests unveiling the plaque at Kushalpura school" width="1652" height="2048" loading="lazy" style="--pos:50% 79%"><figcaption class="cap">Classroom inauguration</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.5"><img src="media/csr/g-bhamashah.webp" alt="Mayur receiving the Bhamashah Samman award" width="2048" height="1365" loading="lazy"><figcaption class="cap">Bhamashah Samman</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.6"><img src="media/csr/playground.webp" alt="Children climbing and sliding on playground equipment" width="2048" height="921" loading="lazy" style="--pos:72% 50%"><figcaption class="cap">School playground</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.6"><img src="media/csr/g-vijaysinghpura.webp" alt="Students and staff outside the school building" width="1599" height="899" loading="lazy"><figcaption class="cap">Vijaysinghpura school</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.33"><img src="media/csr/g-renovation.webp" alt="Colourful exterior of the renovated school" width="2048" height="1536" loading="lazy"><figcaption class="cap">School renovation in Jaitpura</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.33"><img src="media/csr/g-water.webp" alt="Save Water mural along the school corridor" width="2048" height="1536" loading="lazy"><figcaption class="cap">Water conservation in Jaitpura</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.5"><img src="media/csr/g-equipment.webp" alt="Guests beside a board listing Mayur contributions to the school" width="2048" height="1360" loading="lazy" style="--pos:64% 50%"><figcaption class="cap">School equipment and learning materials</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.6"><img src="media/csr/g-young-learners.webp" alt="A child receiving supplies in a classroom" width="2048" height="921" loading="lazy"><figcaption class="cap">Support for young learners</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.6"><img src="media/csr/g-sanitation-jatawali.webp" alt="Guests opening the new school toilets in Jatawali" width="2048" height="922" loading="lazy" style="--pos:41% 50%"><figcaption class="cap">Sanitation facilities at Jatawali</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.6"><img src="media/csr/g-sanitation-radhaswami.webp" alt="School community celebrating the new toilet block" width="2048" height="922" loading="lazy"><figcaption class="cap">Sanitation facilities at Radhaswami Bag</figcaption></figure>
+          <figure class="swiper-slide shot" style="--ar:1.5"><img src="media/csr/g-odisha.webp" alt="Tour group at the Konark Sun Temple" width="2048" height="1365" loading="lazy"><figcaption class="cap">Educational tour of Odisha</figcaption></figure>
         </div>
       </div>
       <div class="container hist-meta">
         <div class="hist-bar" style="flex:1"><i id="histBar"></i></div>
-        <span class="cap" style="letter-spacing:.08em;text-transform:uppercase">Drag / scroll&nbsp;&nbsp;→</span>
+        <div class="hist-arrows"><button class="icon-btn" id="hPrev" type="button" aria-label="Previous photo">←</button><button class="icon-btn icon-btn--solid" id="hNext" type="button" aria-label="Next photo">→</button></div>
       </div>
     </div>
   </section>
@@ -281,7 +280,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <!-- FOOTER -->
 <footer class="container dark" id="contact" data-dark>
   <div class="foot-top">
-    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="img/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
+    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="media/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
     <div class="foot-col"><h4><a href="careers.html">Career</a></h4><a href="careers.html#life">Life at Mayur</a><a href="careers.html#join">Student Programmes</a><a href="careers.html#join">Vacancies</a></div>
     <div class="foot-col"><h4><a href="contact.html">Contact Us</a></h4><a href="tel:+911423224001">+91-1423-224001</a><a href="mailto:info@mayur.biz">info@mayur.biz</a></div>
   </div>
@@ -297,6 +296,8 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/no-reveal.js"></script>
 <script src="js/csr.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script src="js/hist-swiper.js"></script>
 <div class="veil" id="veil" aria-hidden="true"></div>
 <script src="js/transition.js"></script>
 

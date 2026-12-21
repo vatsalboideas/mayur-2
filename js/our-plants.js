@@ -206,32 +206,6 @@ mm.add('(max-width: 1100px)', () => {
   $$('.split5 .slide').forEach(sl => gsap.from(sl, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: sl, start: 'top 88%' } }));
 });
 
-/* ---------- capabilities: horizontal pinned scroll on every screen, drag on a mouse ---------- */
-(() => {
-  const track = $('#histTrack'); if (!track) return;
-  const isPhone = matchMedia('(max-width:700px)');
-  /* travel by the container's content width, so the last card stops fully inside the side padding on every screen (and wide screens still scroll) */
-  const dist = () => { const cs = getComputedStyle(track.parentElement), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); return Math.max(0, track.scrollWidth - track.parentElement.clientWidth + pad); };
-  const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
-    scrollTrigger: { trigger: '#capabilities', start: 'top top', end: () => '+=' + (dist() + innerHeight * .6), pin: '#capabilities .hist-pin', scrub: 1, invalidateOnRefresh: true,
-      onUpdate: s => gsap.set('#histBar', { scaleX: .2 + s.progress * .8 }) } });
-  $$('.ini .inner').forEach(el => gsap.fromTo(el, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: el.closest('.ini'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
-  $$('.ini .num').forEach(el => { const end = +el.dataset.n, suf = el.dataset.suf || '', o = { v: 0 }; ScrollTrigger.create({ trigger: '#capabilities', start: 'top 80%', once: true, onEnter: () => gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(o.v) + suf; } }) }); });
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const hst = tw.scrollTrigger, hp = $('#capabilities .hist-pin');
-  let dragging = false, sx = 0, sy = 0;
-  hp.addEventListener('pointerdown', e => { if (e.button !== 0) return; dragging = true; sx = e.clientX; sy = hst.scroll(); hp.classList.add('grabbing'); hp.setPointerCapture(e.pointerId); });
-  hp.addEventListener('pointermove', e => { if (!dragging) return;
-    const k = (hst.end - hst.start) / Math.max(1, dist());
-    const y = Math.min(hst.end, Math.max(hst.start, sy + (sx - e.clientX) * k * 1.4));
-    lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
-  const stop = e => { if (!dragging) return; dragging = false; hp.classList.remove('grabbing'); try { hp.releasePointerCapture(e.pointerId); } catch (_) {} };
-  hp.addEventListener('pointerup', stop); hp.addEventListener('pointercancel', stop);
-  hp.addEventListener('dragstart', e => e.preventDefault());
-  const cur = $('#cursor');
-  hp.addEventListener('pointerenter', () => cur.classList.add('big')); hp.addEventListener('pointerleave', () => cur.classList.remove('big'));
-})();
-
 /* ---------- global reach ---------- */
 $$('.rs').forEach((st, i) => {
   const n = $('.num', st), end = +n.dataset.n, suf = n.dataset.suf || '', o = { v: 0 };
@@ -264,4 +238,25 @@ const jumpHash = () => {
   else t.scrollIntoView();
 };
 addEventListener('load', () => { ScrollTrigger.refresh(); jumpHash(); });
+})();
+
+
+/* ---------- hero video: loaded only after the page is ready, never blocks it ----------
+   The still image shows first; the video fades in once it can play. Skipped on data saver, slow
+   connections and reduced motion. Phones get the smaller file; it pauses when scrolled out of view. */
+(() => {
+  const v = document.querySelector('.hero-video'); if (!v) return;
+  const c = navigator.connection || {};
+  if (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const start = () => {
+    /* 1080p for desktops on a fast connection, 720p for tablets / slower links, 480p for phones */
+    const fast = !c.downlink || c.downlink >= 5;
+    v.src = innerWidth <= 800 ? v.dataset.srcSm : (innerWidth > 1100 && fast ? v.dataset.srcFhd : v.dataset.srcHd);
+    v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
+    v.play().catch(() => {});
+    new IntersectionObserver(es => { es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .05 }).observe(v);
+    document.addEventListener('visibilitychange', () => { document.hidden ? v.pause() : v.play().catch(() => {}); });
+  };
+  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
+  document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
 })();
