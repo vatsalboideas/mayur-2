@@ -218,7 +218,7 @@
 /* capabilities cards: readable text, at least 18px on standard desktop widths, scaling down for tablets and phones */
 #capabilities .ini .bm,
 #capabilities .ini .stats .bm,
-#capabilities .tiles .bm{font-size:clamp(15px,1.5vw,20px);line-height:1.35}
+#capabilities .tiles .bm{font-size:clamp(15px,1.5vw,18px);line-height:1.35}
 #capabilities .ini .h4{font-size:clamp(22px,2.1vw,32px)}
 #capabilities .ini .stats .h2{font-size:clamp(30px,min(2.8vw,5svh),50px)}
 @media (max-width:700px){
