@@ -163,7 +163,7 @@ const pickFabric = () => {
 };
 gsap.ticker.add(pickFabric);
 
-/* ---------- hero carousel (layered slides, autoplay, dots) ---------- */
+/* ---------- hero carousel (layered slides, autoplay, dots, previous / next) ---------- */
 (() => {
   const root = $('[data-hero]'); if (!root) return;
   const slides = $$('.hero-slide', root), dots = $$('.hero-dot', root), lines = $$('#heroTitle .line-mask', root);
@@ -181,29 +181,32 @@ gsap.ticker.add(pickFabric);
     slides.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.classList.remove('is-leaving', 'is-entering'); s.style.zIndex = ''; s.setAttribute('aria-hidden', k !== i); gsap.set(layers(s), { x: k === i ? 0 : dist() }); });
     setDots(i); setIndent(i); cur = i; busy = false; tl = null;
   };
-  const go = n => {
+  /* dir 1: pieces travel right to left (next, autoplay, dots); dir -1: left to right (previous) */
+  const go = (n, dir = 1) => {
     n = (n + slides.length) % slides.length;
     if (n === cur || busy) return;
     if (reduced) { finish(n); return; }
     busy = true; stop(); tl && tl.kill();
     const out = slides[cur], inn = slides[n], d = dist();
-    gsap.set(layers(out), { x: 0 }); gsap.set(layers(inn), { x: d });
+    gsap.set([...layers(out), ...layers(inn)], { x: 0 });
     out.classList.add('is-leaving'); inn.classList.add('is-entering'); out.style.zIndex = 2; inn.style.zIndex = 1;
     tl = gsap.timeline({ defaults: { ease: 'power2.inOut', force3D: true }, onComplete: () => { finish(n); start(); } });
     /* each piece leaves completely: travel at least to its own right edge, so a wide sofa never stops half way */
-    const rootLeft = root.getBoundingClientRect().left;
-    layers(out).forEach((l, i) => {
-      const c = l.firstElementChild, edge = c ? c.getBoundingClientRect().right - rootLeft + 24 : 0;
-      tl.to(l, { x: -Math.max(d, edge), duration: EXIT }, i * STAGGER);
-    });
-    layers(inn).forEach((l, i) => tl.fromTo(l, { x: d }, { x: 0, duration: ENTER, immediateRender: true }, .22 + i * STAGGER));
+    const box = root.getBoundingClientRect();
+    const pastLeft = l => { const c = l.firstElementChild; return -Math.max(d, c ? c.getBoundingClientRect().right - box.left + 24 : 0); };
+    const pastRight = l => { const c = l.firstElementChild; return Math.max(d, c ? box.right - c.getBoundingClientRect().left + 24 : 0); };
+    const outX = layers(out).map(dir > 0 ? pastLeft : pastRight), innX = layers(inn).map(dir > 0 ? pastRight : pastLeft);
+    layers(out).forEach((l, i) => tl.to(l, { x: outX[i], duration: EXIT }, i * STAGGER));
+    layers(inn).forEach((l, i) => tl.fromTo(l, { x: innX[i] }, { x: 0, duration: ENTER, immediateRender: true }, .22 + i * STAGGER));
     tl.to(lines[1], { marginLeft: INDENT()[n][0] + 'em', duration: ENTER }, .22).to(lines[2], { marginLeft: INDENT()[n][1] + 'em', duration: ENTER }, .22);
     setDots(n);
   };
   const start = () => { if (reduced) return; stop(); timer = setInterval(() => go(cur + 1), HOLD); };
   const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
   dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.slideTo); }));
-  root.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  $('[data-hero-prev]', root)?.addEventListener('click', () => go(cur - 1, -1));
+  $('[data-hero-next]', root)?.addEventListener('click', () => go(cur + 1));
+  root.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1, -1); });
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : (!busy && start()));
   addEventListener('resize', () => { if (!busy) finish(cur); });
   finish(0);

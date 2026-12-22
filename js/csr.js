@@ -149,7 +149,12 @@ const pickFabric = () => {
 };
 gsap.ticker.add(pickFabric);
 
-if (reduced) { $('#histBar').style.transform = 'scaleX(1)'; return; }
+/* ---------- focus areas: the picture follows the row under the pointer or keyboard focus ---------- */
+const areas = $$('.area');
+const showArea = a => areas.forEach(x => x.classList.toggle('on', x === a));
+areas.forEach(a => { a.addEventListener('pointerenter', () => showArea(a)); a.addEventListener('focus', () => showArea(a)); });
+
+if (reduced) return;
 
 /* numbers start at zero and count up as they come into view */
 nums.forEach(x => {
@@ -157,16 +162,14 @@ nums.forEach(x => {
   ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => countUp(x) });
 });
 
-/* ---------- hero intro + parallax ---------- */
-const intro = gsap.timeline({ delay: .35 });
-intro.fromTo('.c-hero-media .bg', { scale: 1.18 }, { scale: 1.04, duration: 2.2, ease: 'expo.out' })
-  .from('#heroTitle .line-mask>span', { yPercent: 110, duration: 1.3, stagger: .1, ease: 'expo.out' }, '<.2')
-  .from('.c-hero .hero-foot', { opacity: 0, y: 20, duration: .8 }, '<.4');
-gsap.to('.c-hero-media .bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.c-hero-media', start: 'top top', end: 'bottom top', scrub: true } });
-gsap.to('.c-hero-content', { yPercent: 28, opacity: .15, ease: 'none', scrollTrigger: { trigger: '.c-hero-media', start: 'top top', end: 'bottom top', scrub: true } });
-const heroBg = $('.c-hero-media .bg');
-const hx = gsap.quickTo(heroBg, 'x', { duration: 1.4, ease: 'power3.out' });
-$('.c-hero-media').addEventListener('pointermove', e => hx(-(e.clientX / innerWidth - .5) * 36));
+/* ---------- hero: the framed picture opens to the full width as you scroll ---------- */
+const frame = $('.v-hero-frame'), open = { v: 0 };
+const cpad = () => parseFloat(getComputedStyle($('.v-hero-head')).paddingLeft) || 0;
+let pad = cpad();
+const paintFrame = () => { frame.style.clipPath = `inset(0 ${pad * (1 - open.v)}px round ${20 * (1 - open.v)}px)`; };
+addEventListener('resize', () => { pad = cpad(); paintFrame(); });
+gsap.to(open, { v: 1, ease: 'none', onUpdate: paintFrame, scrollTrigger: { trigger: '.v-hero', start: 'top top', end: 'bottom 45%', scrub: true } });
+gsap.fromTo('.v-hero-frame .bg', { yPercent: 0 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.v-hero', start: 'top top', end: 'bottom top', scrub: true } });
 
 /* ---------- generic reveals ---------- */
 $$('.rv-h').forEach(h => {
@@ -179,28 +182,8 @@ $$('main .eyebrow').forEach(e => { gsap.from(e, { opacity: 0, x: -16, duration: 
 $$('[data-words]').forEach(el => gsap.to(el.querySelectorAll('.w'), { opacity: 1, stagger: .1, ease: 'none',
   scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 50%', scrub: true } }));
 
-/* figures rise in with their rule */
-$$('.figs').forEach(g => gsap.from(g.querySelectorAll('.fig'), { y: 40, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 88%' } }));
-$$('.ledger').forEach(l => gsap.from(l.querySelectorAll('li'), { y: 28, opacity: 0, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: l, start: 'top 85%' } }));
-$$('.c-trio>div, .e-notes>div, .outcomes li').forEach(el => gsap.from(el, { y: 28, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-
-/* ---------- focus-area cards ---------- */
-gsap.from('.fcard', { y: 90, opacity: 0, duration: 1.2, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.fgrid', start: 'top 85%' } });
-
-/* ---------- pictures: clip open, drift inside ---------- */
-$$('.c-img').forEach(f => {
-  gsap.to(f, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 92%', end: 'top 30%', scrub: true } });
-  gsap.fromTo(f.querySelector('img'), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
-});
-
-/* ---------- oxygen-zone cards ---------- */
-gsap.from('.gcard', { y: 80, opacity: 0, duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.duo', start: 'top 85%' } });
-
-/* ---------- sports: picture drifts under the copy ---------- */
-gsap.fromTo('.c-sports-hero .bg', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.c-sports-hero', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-/* ---------- closing ---------- */
-gsap.from('.c-close .cta .btn', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.c-close .cta', start: 'top 92%' } });
+/* ---------- sports: picture drifts inside its frame ---------- */
+gsap.fromTo('.v-sports-media .bg', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.v-sports-media', start: 'top bottom', end: 'bottom top', scrub: true } });
 
 /* ---------- footer ---------- */
 const fl = $('.foot-line'); fl.innerHTML = fl.textContent.split(' ').map(w => `<span class="line-mask" style="display:inline-block"><span style="display:inline-block">${w}</span></span>`).join(' ');

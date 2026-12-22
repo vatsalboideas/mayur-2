@@ -216,7 +216,6 @@ gsap.from('#rmPins i', { scale: 0, opacity: 0, duration: .7, stagger: { each: .0
 
 /* ---------- cta ---------- */
 gsap.to('#ctaImg', { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'none', scrollTrigger: { trigger: '#ctaImg', start: 'top 92%', end: 'top 30%', scrub: true } });
-gsap.fromTo('#ctaImg .inner', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#ctaImg', start: 'top bottom', end: 'bottom top', scrub: true } });
 gsap.from('.cta-copy .cta .btn', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.cta-copy .cta', start: 'top 92%' } });
 
 /* ---------- footer ---------- */

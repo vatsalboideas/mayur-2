@@ -16,3 +16,13 @@ a.chip{display:inline-flex;align-items:center}
 @media (max-width:1200px){.icon-grid--5,.icon-grid--4{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:800px){.icon-grid--5,.icon-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.icon-grid--5,.icon-grid--4{grid-template-columns:minmax(0,1fr)}}
+
+/* overview: four pictures on this page (four across, two by two on tablet and phone) */
+.ov-imgs--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ov-imgs--4 .ph{aspect-ratio:1/1}
+.ov-imgs--4 .ph:nth-child(even){margin-top:64px}
+@media (max-width:900px){
+  .ov-imgs--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov-imgs--4 .ph:nth-child(even){margin-top:32px}
+  .ov-imgs--4 .ph:nth-child(3){grid-column:auto}
+}

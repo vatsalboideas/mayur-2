@@ -59,10 +59,12 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         <div class="lyr" data-layer><div class="cut car" data-depth="0.6" style="background-image:url('media/home/hero/car.webp')"></div></div>
       </div>
     </div>
+    <button type="button" class="hero-arrow hero-arrow--prev" data-hero-prev aria-label="Previous slide">←</button>
     <div class="hero-dots" role="tablist" aria-label="Hero slides">
       <button type="button" class="hero-dot is-active" role="tab" data-slide-to="0" aria-label="Show slide 1" aria-selected="true"></button>
       <button type="button" class="hero-dot" role="tab" data-slide-to="1" aria-label="Show slide 2" aria-selected="false"></button>
     </div>
+    <button type="button" class="hero-arrow hero-arrow--next" data-hero-next aria-label="Next slide">→</button>
     <div class="hero-foot">
       <div class="scroll"><div class="rule"></div><span class="cap">Scroll to discover ↓</span></div>
       <span class="cap muted">Since 1994</span>
@@ -141,7 +143,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
         <div class="left"><h2 class="h1 rv-h">History</h2></div>
         <p class="bl">From a single manufacturing facility in 1994 to a globally trusted material solutions company, our journey has been defined by innovation, expansion and a relentless pursuit of excellence. Every milestone reflects our commitment to creating better products, building stronger partnerships and growing responsibly.</p>
       </div>
-      <div class="hist-rail swiper" id="histSwiper" data-lead>
+      <div class="hist-rail swiper" id="histSwiper" data-speed="66" data-lead>
         <div class="hist-track swiper-wrapper" id="histTrack">
           <article class="swiper-slide mile"><div class="ph"><div class="inner" style="background-image:url('media/home/history/1994-jaitpura-plant.webp')"></div></div>
             <div class="mile-body"><span class="yr">1994</span><p class="bm">Establishment of the company at Jaitpura plant with one PVC coating line</p></div></article>
@@ -217,7 +219,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
           <li>Environment</li>
           <li>Occupational Health &amp; Safety</li>
           <li>Information Security</li>
-          <li>Responsible Business</li>
+          <li>Process Improvement &amp; Practices</li>
         </ul>
       </div>
       <div class="certs">
@@ -250,14 +252,14 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <div class="logo-cell"><img src="media/home/clients/logo-02.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-03.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-04.webp" alt=""></div>
-      <div class="logo-cell"><img src="media/home/clients/logo-05.webp" alt=""></div>
-      <div class="logo-cell"><img src="media/home/clients/logo-06.webp" alt=""></div>
+      <div class="logo-cell"><img src="media/home/clients/logo-05.webp" alt="" style="--logo-scale:1.75"></div>
+      <div class="logo-cell"><img src="media/home/clients/logo-06.webp" alt="" style="--logo-scale:1.65"></div>
       <div class="logo-cell"><img src="media/home/clients/logo-07.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-08.webp" alt=""></div>
-      <div class="logo-cell"><img src="media/home/clients/logo-09.webp" alt=""></div>
+      <div class="logo-cell"><img src="media/home/clients/logo-09.webp" alt="" style="--logo-scale:2.4"></div>
       <div class="logo-cell"><img src="media/home/clients/logo-10.webp" alt=""></div>
-      <div class="logo-cell"><img src="media/home/clients/logo-11.webp" alt=""></div>
-      <div class="logo-cell"><img src="media/home/clients/logo-12.webp" alt=""></div>
+      <div class="logo-cell"><img src="media/home/clients/logo-11.webp" alt="" style="--logo-scale:1.55"></div>
+      <div class="logo-cell"><img src="media/home/clients/logo-12.webp" alt="" style="--logo-scale:1.4"></div>
       <div class="logo-cell"><img src="media/home/clients/logo-13.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-14.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-15.webp" alt=""></div>
@@ -268,7 +270,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
       <div class="logo-cell"><img src="media/home/clients/logo-20.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-21.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-22.webp" alt=""></div>
-      <div class="logo-cell"><img src="media/home/clients/logo-23.webp" alt=""></div>
+      <div class="logo-cell"><img src="media/home/clients/logo-23.webp" alt="" style="--logo-scale:1.2"></div>
       <div class="logo-cell"><img src="media/home/clients/logo-24.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-25.webp" alt=""></div>
       <div class="logo-cell"><img src="media/home/clients/logo-26.webp" alt=""></div>

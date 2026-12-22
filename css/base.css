@@ -710,6 +710,40 @@ section {
   background-position: center
 }
 
+/* previous / next: quiet glass circles on the left and right edges, halfway down the hero */
+.hero-arrow {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 18, 19, .1);
+  background: rgba(244, 238, 230, .5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: rgba(20, 18, 19, .55);
+  transition: background .3s, color .3s, border-color .3s
+}
+
+.hero-arrow--prev {
+  left: 16px
+}
+
+.hero-arrow--next {
+  right: 16px
+}
+
+.hero-arrow:hover,
+.hero-arrow:focus-visible {
+  background: rgba(244, 238, 230, .85);
+  border-color: rgba(20, 18, 19, .25);
+  color: var(--maroon)
+}
+
 .hero-dots {
   position: absolute;
   z-index: 4;
@@ -1278,6 +1312,11 @@ section {
   gap: 40px
 }
 
+/* designation sits on the photo: light enough to read, still quieter than the name */
+.founder .muted {
+  color: rgba(244, 238, 230, .85)
+}
+
 .founder .stmt .w {
   opacity: .18
 }
@@ -1611,6 +1650,8 @@ section {
 }
 
 .logo-cell img {
+  /* --logo-scale (set inline) evens out files with built-in empty space around the logo */
+  transform: scale(var(--logo-scale, 1));
   display: block;
   max-height: 45%;
   max-width: 100%;
@@ -1620,6 +1661,13 @@ section {
   filter: grayscale(1);
   opacity: .75;
   transition: filter .4s, opacity .4s
+}
+
+/* phones: narrow cells, so the enlarged logos stop short of the edges */
+@media (max-width:700px) {
+  .logo-cell img {
+    transform: scale(min(var(--logo-scale, 1), 1.85))
+  }
 }
 
 .logo-cell:hover img {
