@@ -154,6 +154,24 @@ const areas = $$('.area');
 const showArea = a => areas.forEach(x => x.classList.toggle('on', x === a));
 areas.forEach(a => { a.addEventListener('pointerenter', () => showArea(a)); a.addEventListener('focus', () => showArea(a)); });
 
+/* ---------- gallery viewer: any picture opens at full size, with previous / next and the arrow keys ---------- */
+const lanes = $$('.lane'), viewer = $('#viewer'), vImg = $('#vImg');
+const pics = $$('.shot button').sort((a, b) => a.dataset.i - b.dataset.i).map(b => ({ src: $('img', b).getAttribute('src'), alt: $('img', b).alt, cap: $('.shot-cap', b).textContent }));
+let vCur = 0;
+const showPic = i => {
+  vCur = (i + pics.length) % pics.length; const p = pics[vCur];
+  vImg.src = p.src; vImg.alt = p.alt; $('#vCap').textContent = p.cap; $('#vCount').textContent = `${vCur + 1} / ${pics.length}`;
+};
+$('#lanes').addEventListener('click', e => { const b = e.target.closest('.shot button'); if (!b) return; showPic(+b.dataset.i); viewer.showModal(); lenis && lenis.stop(); });
+$('#vPrev').addEventListener('click', () => showPic(vCur - 1));
+$('#vNext').addEventListener('click', () => showPic(vCur + 1));
+$('#vClose').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener('close', () => lenis && lenis.start());
+viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPic(vCur - 1); if (e.key === 'ArrowRight') showPic(vCur + 1); });
+/* the rows clip their pictures, which defeats lazy loading: fetch them all as the section gets close */
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); $$('.shot img').forEach(i => { i.loading = 'eager'; }); } }, { rootMargin: '900px 0px' }).observe($('#gallery'));
+
 if (reduced) return;
 
 /* numbers start at zero and count up as they come into view */
@@ -184,6 +202,44 @@ $$('[data-words]').forEach(el => gsap.to(el.querySelectorAll('.w'), { opacity: 1
 
 /* ---------- sports: picture drifts inside its frame ---------- */
 gsap.fromTo('.v-sports-media .bg', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.v-sports-media', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+/* ---------- gallery rows: endless drift in opposite directions; hover or keyboard focus pauses a row, drag moves it ---------- */
+const DRIFT = 105;                                               /* px per second, same as the other sliders (js/hist-swiper.js) */
+let galleryOn = false;
+new IntersectionObserver(es => { galleryOn = es[0].isIntersecting; }).observe($('#lanes'));
+const rows = lanes.map(el => {
+  const track = $('.lane-track', el), own = [...track.children], dir = +el.dataset.dir;
+  for (let k = 0; k < 2; k++) own.forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); $('button', d).tabIndex = -1; track.appendChild(d); });
+  el.classList.add('is-live');
+  const r = { x: 0, hover: false, focus: false, drag: false, tw: null };
+  const loop = () => track.children[own.length].offsetLeft - track.children[0].offsetLeft;
+  let w = loop(); addEventListener('resize', () => { const f = r.x / w; w = loop(); r.x = f * w; paint(); });
+  const paint = () => { track.style.transform = `translate3d(${-(((r.x % w) + w) % w)}px,0,0)`; };
+  r.move = d => { r.x += d; paint(); };
+  r.glide = s => {                                               /* arrows: each row jumps one picture along its own direction */
+    if (r.tw) r.tw.kill(); const o = { v: 0 }; let last = 0;
+    r.tw = gsap.to(o, { v: s * dir * own[0].offsetWidth, duration: .8, ease: 'power3.out', onUpdate: () => { r.move(o.v - last); last = o.v; }, onComplete: () => { r.tw = null; } });
+  };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    el.addEventListener('pointerenter', () => { r.hover = true; });
+    el.addEventListener('pointerleave', () => { r.hover = false; });
+  }
+  el.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    r.focus = true; el.scrollLeft = 0; r.x = Math.max(0, e.target.closest('.shot').offsetLeft - track.children[0].offsetLeft - 24); paint();
+  });
+  el.addEventListener('focusout', () => { r.focus = false; });
+  let px = 0, sx = 0, moved = false;
+  el.addEventListener('pointerdown', e => { if (e.button) return; r.drag = true; moved = false; px = sx = e.clientX; if (r.tw) { r.tw.kill(); r.tw = null; } });
+  addEventListener('pointermove', e => { if (!r.drag) return; if (Math.abs(e.clientX - sx) > 6) moved = true; if (moved) r.move(px - e.clientX); px = e.clientX; });
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { r.drag = false; }));
+  el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  r.tick = dt => { if (r.hover || r.focus || r.drag || r.tw) return; r.move(dir * DRIFT * dt); };
+  return r;
+});
+gsap.ticker.add((t, dt) => { if (galleryOn && !document.hidden && !viewer.open) rows.forEach(r => r.tick(Math.min(dt, 100) / 1000)); });
+$('#gPrev').addEventListener('click', () => rows.forEach(r => r.glide(-1)));
+$('#gNext').addEventListener('click', () => rows.forEach(r => r.glide(1)));
 
 /* ---------- footer ---------- */
 const fl = $('.foot-line'); fl.innerHTML = fl.textContent.split(' ').map(w => `<span class="line-mask" style="display:inline-block"><span style="display:inline-block">${w}</span></span>`).join(' ');

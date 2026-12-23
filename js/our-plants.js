@@ -241,7 +241,7 @@ addEventListener('load', () => { ScrollTrigger.refresh(); jumpHash(); });
 
 
 /* ---------- hero video: loaded only after the page is ready, never blocks it ----------
-   The still image shows first; the video fades in once it can play. Skipped on data saver, slow
+   The hero is plain black first (no still image); the video fades in once it plays. Skipped on data saver, slow
    connections and reduced motion. Phones get the smaller file; it pauses when scrolled out of view. */
 (() => {
   const v = document.querySelector('.hero-video'); if (!v) return;

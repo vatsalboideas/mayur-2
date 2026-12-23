@@ -12,7 +12,7 @@
   const gap = parseFloat(getComputedStyle(track).columnGap) || 40;
   const useCpad = el.hasAttribute('data-lead');                 /* full-bleed rail: cards start at the container edge */
   const lead = () => useCpad ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cpad')) || 0) : 0;
-  const SPEED = +el.dataset.speed || 55;                         /* px per second; data-speed on the slider overrides it */
+  const SPEED = +el.dataset.speed || 105;                        /* px per second; data-speed on the slider overrides it */
   const sw = new Swiper(el, {
     slidesPerView: 'auto', spaceBetween: gap, slidesOffsetBefore: lead(),
     freeMode: { enabled: true, momentum: false }, resistanceRatio: 0, touchStartPreventDefault: false

@@ -58,7 +58,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   <section class="v-sec container" id="intro" data-fabric="#F1EEE9" data-amp=".4">
     <div class="v-state">
       <span class="eyebrow">Corporate Social Responsibility</span>
-      <p class="h2 stmt" data-words>Our corporate social responsibility work supports rural communities through healthcare, education, sports, green cover, clean energy and inner well-being.</p>
+      <p class="stmt" data-words>Our corporate social responsibility work supports rural communities through healthcare, education, sports, green cover, clean energy and inner well-being.</p>
       <a class="link" href="#focus">See our focus areas <span class="arr">↓</span></a>
     </div>
     <div class="band">
@@ -132,7 +132,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   </section>
 
   <!-- 06 SPORTS: dark split, the figure sits on the picture as a card -->
-  <section class="v-sports dark" id="sports" data-fabric="#191516" data-amp=".7" data-dark>
+  <section class="v-sports dark" id="sports" data-fabric="#E4DED6" data-amp=".35" data-dark>
     <div class="container v-sports-in">
       <div class="v-sports-copy">
         <span class="eyebrow">03&ensp;Sports</span>
@@ -221,40 +221,48 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
     </ul>
   </section>
 
-  <!-- 10 GALLERY: photo wall, every row flush -->
-  <section class="v-sec container" id="gallery" data-fabric="#E4DED6" data-amp=".35">
-    <div class="wall-head"><h2 class="h1 rv-h">From the field</h2><span class="eyebrow">Gallery</span></div>
-    <div class="wall">
-      <div class="wall-row">
-        <figure class="shot" style="--ar:1.6"><img src="media/csr/scholarships.webp" alt="Students holding scholarship cheques at Govindgarh" width="2048" height="922" loading="lazy"><figcaption class="cap">Scholarship awards</figcaption></figure>
-        <figure class="shot" style="--ar:1.52"><img src="media/csr/g-classrooms.webp" alt="New classroom block with an access ramp at Mahatma Gandhi Government School" width="2048" height="1348" loading="lazy"><figcaption class="cap">Five new classrooms at Kushalpura</figcaption></figure>
-        <figure class="shot" style="--ar:.81"><img src="media/csr/g-inauguration.webp" alt="Guests unveiling the plaque at Kushalpura school" width="1652" height="2048" loading="lazy" style="--pos:50% 79%"><figcaption class="cap">Classroom inauguration</figcaption></figure>
+  <!-- 10 GALLERY: two rows of pictures drifting in opposite directions; a picture opens in the full-size viewer -->
+  <section class="g-sec dark" id="gallery" data-fabric="#E4DED6" data-amp=".35" data-dark>
+    <div class="g-head container">
+      <div class="g-head-l"><span class="eyebrow">Gallery</span><h2 class="v-title rv-h">From the field</h2></div>
+      <div class="g-arrows"><button class="icon-btn" id="gPrev" type="button" aria-label="Previous pictures">←</button><button class="icon-btn icon-btn--solid" id="gNext" type="button" aria-label="Next pictures">→</button></div>
+    </div>
+    <div class="lanes" id="lanes">
+      <div class="lane" data-dir="1">
+        <ul class="lane-track">
+          <li class="shot" style="--ar:1.6"><button type="button" data-i="0"><img src="media/csr/scholarships.webp" alt="Students holding scholarship cheques at Govindgarh" width="2048" height="922" loading="lazy" draggable="false"><span class="shot-cap">Scholarship awards</span></button></li>
+          <li class="shot" style="--ar:.81"><button type="button" data-i="2"><img src="media/csr/g-inauguration.webp" alt="Guests unveiling the plaque at Kushalpura school" width="1652" height="2048" loading="lazy" style="--pos:50% 79%" draggable="false"><span class="shot-cap">Classroom inauguration</span></button></li>
+          <li class="shot" style="--ar:1.6"><button type="button" data-i="4"><img src="media/csr/playground.webp" alt="Children climbing and sliding on playground equipment" width="2048" height="921" loading="lazy" style="--pos:72% 50%" draggable="false"><span class="shot-cap">School playground</span></button></li>
+          <li class="shot" style="--ar:1.33"><button type="button" data-i="6"><img src="media/csr/g-renovation.webp" alt="Colourful exterior of the renovated school" width="2048" height="1536" loading="lazy" draggable="false"><span class="shot-cap">School renovation in Jaitpura</span></button></li>
+          <li class="shot" style="--ar:1.5"><button type="button" data-i="8"><img src="media/csr/g-equipment.webp" alt="Guests beside a board listing Mayur contributions to the school" width="2048" height="1360" loading="lazy" style="--pos:64% 50%" draggable="false"><span class="shot-cap">School equipment and learning materials</span></button></li>
+          <li class="shot" style="--ar:1.6"><button type="button" data-i="10"><img src="media/csr/g-sanitation-jatawali.webp" alt="Guests opening the new school toilets in Jatawali" width="2048" height="922" loading="lazy" style="--pos:41% 50%" draggable="false"><span class="shot-cap">Sanitation facilities at Jatawali</span></button></li>
+          <li class="shot" style="--ar:1.5"><button type="button" data-i="12"><img src="media/csr/g-odisha.webp" alt="Tour group at the Konark Sun Temple" width="2048" height="1365" loading="lazy" draggable="false"><span class="shot-cap">Educational tour of Odisha</span></button></li>
+        </ul>
       </div>
-      <div class="wall-row">
-        <figure class="shot" style="--ar:1.5"><img src="media/csr/g-bhamashah.webp" alt="Mayur receiving the Bhamashah Samman award" width="2048" height="1365" loading="lazy"><figcaption class="cap">Bhamashah Samman</figcaption></figure>
-        <figure class="shot" style="--ar:1.6"><img src="media/csr/playground.webp" alt="Children climbing and sliding on playground equipment" width="2048" height="921" loading="lazy" style="--pos:72% 50%"><figcaption class="cap">School playground</figcaption></figure>
-      </div>
-      <div class="wall-row">
-        <figure class="shot" style="--ar:1.6"><img src="media/csr/g-vijaysinghpura.webp" alt="Students and staff outside the school building" width="1599" height="899" loading="lazy"><figcaption class="cap">Vijaysinghpura school</figcaption></figure>
-        <figure class="shot" style="--ar:1.33"><img src="media/csr/g-renovation.webp" alt="Colourful exterior of the renovated school" width="2048" height="1536" loading="lazy"><figcaption class="cap">School renovation in Jaitpura</figcaption></figure>
-        <figure class="shot" style="--ar:1.33"><img src="media/csr/g-water.webp" alt="Save Water mural along the school corridor" width="2048" height="1536" loading="lazy"><figcaption class="cap">Water conservation in Jaitpura</figcaption></figure>
-      </div>
-      <div class="wall-row">
-        <figure class="shot" style="--ar:1.5"><img src="media/csr/g-equipment.webp" alt="Guests beside a board listing Mayur contributions to the school" width="2048" height="1360" loading="lazy" style="--pos:64% 50%"><figcaption class="cap">School equipment and learning materials</figcaption></figure>
-        <figure class="shot" style="--ar:1.6"><img src="media/csr/g-young-learners.webp" alt="A child receiving supplies in a classroom" width="2048" height="921" loading="lazy"><figcaption class="cap">Support for young learners</figcaption></figure>
-      </div>
-      <div class="wall-row">
-        <figure class="shot" style="--ar:1.6"><img src="media/csr/g-sanitation-jatawali.webp" alt="Guests opening the new school toilets in Jatawali" width="2048" height="922" loading="lazy" style="--pos:41% 50%"><figcaption class="cap">Sanitation facilities at Jatawali</figcaption></figure>
-        <figure class="shot" style="--ar:1.6"><img src="media/csr/g-sanitation-radhaswami.webp" alt="School community celebrating the new toilet block" width="2048" height="922" loading="lazy"><figcaption class="cap">Sanitation facilities at Radhaswami Bag</figcaption></figure>
-        <figure class="shot" style="--ar:1.5"><img src="media/csr/g-odisha.webp" alt="Tour group at the Konark Sun Temple" width="2048" height="1365" loading="lazy"><figcaption class="cap">Educational tour of Odisha</figcaption></figure>
+      <div class="lane" data-dir="-1">
+        <ul class="lane-track">
+          <li class="shot" style="--ar:1.52"><button type="button" data-i="1"><img src="media/csr/g-classrooms.webp" alt="New classroom block with an access ramp at Mahatma Gandhi Government School" width="2048" height="1348" loading="lazy" draggable="false"><span class="shot-cap">Five new classrooms at Kushalpura</span></button></li>
+          <li class="shot" style="--ar:1.5"><button type="button" data-i="3"><img src="media/csr/g-bhamashah.webp" alt="Mayur receiving the Bhamashah Samman award" width="2048" height="1365" loading="lazy" draggable="false"><span class="shot-cap">Bhamashah Samman</span></button></li>
+          <li class="shot" style="--ar:1.6"><button type="button" data-i="5"><img src="media/csr/g-vijaysinghpura.webp" alt="Students and staff outside the school building" width="1599" height="899" loading="lazy" draggable="false"><span class="shot-cap">Vijaysinghpura school</span></button></li>
+          <li class="shot" style="--ar:1.33"><button type="button" data-i="7"><img src="media/csr/g-water.webp" alt="Save Water mural along the school corridor" width="2048" height="1536" loading="lazy" draggable="false"><span class="shot-cap">Water conservation in Jaitpura</span></button></li>
+          <li class="shot" style="--ar:1.6"><button type="button" data-i="9"><img src="media/csr/g-young-learners.webp" alt="A child receiving supplies in a classroom" width="2048" height="921" loading="lazy" draggable="false"><span class="shot-cap">Support for young learners</span></button></li>
+          <li class="shot" style="--ar:1.6"><button type="button" data-i="11"><img src="media/csr/g-sanitation-radhaswami.webp" alt="School community celebrating the new toilet block" width="2048" height="922" loading="lazy" draggable="false"><span class="shot-cap">Sanitation facilities at Radhaswami Bag</span></button></li>
+        </ul>
       </div>
     </div>
+    <dialog class="viewer" id="viewer" aria-label="Gallery picture" data-lenis-prevent>
+      <img id="vImg" alt="" data-no-skel>
+      <div class="viewer-bar">
+        <p class="bm" id="vCap" aria-live="polite"></p><span class="cap" id="vCount"></span>
+        <div class="g-arrows"><button class="icon-btn" id="vPrev" type="button" aria-label="Previous picture">←</button><button class="icon-btn" id="vNext" type="button" aria-label="Next picture">→</button><button class="icon-btn icon-btn--solid" id="vClose" type="button" aria-label="Close picture">✕</button></div>
+      </div>
+    </dialog>
   </section>
 
   <!-- 11 CLOSING: white card -->
   <section class="v-close container" id="journey" data-fabric="#F1EEE9" data-amp=".4">
     <div class="v-close-card">
-      <h2 class="h1 rv-h">Part of how we grow responsibly</h2>
+      <h2 class="v-title rv-h">Part of how we grow responsibly</h2>
       <p class="h4">Our community work sits within our wider approach to sustainability, built on Purpose, People, Planet, Product and Prosperity.</p>
       <div class="cta"><a class="btn btn--primary" href="sustainability.html">Explore Sustainability <span class="arr">→</span></a><a class="btn btn--secondary" href="contact.html">Contact Us <span class="arr">→</span></a></div>
     </div>
