@@ -170,7 +170,7 @@ gsap.ticker.add(pickFabric);
   if (slides.length < 2) return;
   /* title indents per slide (em of the title size): slide 1 flush, slide 2 stepped under the car */
   const small = matchMedia('(max-width:700px)');
-  const INDENT = () => small.matches ? [[0, 0], [1.2, 2.4]] : [[0, 0], [3.15, 5.35]];
+  const INDENT = () => small.matches ? [[0, 0], [1.2, 2.4], [0, 0]] : [[0, 0], [3.15, 5.35], [0, 0]];
   const HOLD = 5000, EXIT = 1.4, ENTER = 1.4, STAGGER = .08;
   let cur = 0, busy = false, timer = null, tl = null;
   const layers = s => $$('.lyr', s);

@@ -2423,6 +2423,116 @@ header.site,
   }
 }
 
+/* ---- home hero, slide 3: leather rolls and oak blocks ----
+   Placed from the 2000x1125 reference picture: --u is one reference pixel, --k the same for the blocks, --r for the rolls (10% smaller).
+   --rx / --bx: left edge of the rolls / blocks. --fl: floor line (bottom of the front block). */
+.hero-slide--3 {
+  --h: max(720px, 100svh);
+  --u: min(100vw / 2000, var(--h) / 1125);
+  --k: var(--u);
+  --r: calc(var(--u) * .9);
+  --ox: calc((100vw - 2000 * var(--u)) / 2);
+  /* --gap: 10% of the block group's width. The group starts one gap further right than the reference,
+     and each block stands one more gap away from the one before it */
+  --gap: calc(70 * var(--k));
+  --bx: calc(var(--ox) + 129 * var(--u) + var(--gap));
+  /* the rolls stand clear of the first headline line, then a further 10% of the screen to the right */
+  --rx: calc(max(calc(var(--ox) + 883 * var(--u)), calc(var(--cpad) + 8.4 * var(--t-font) + 32px - 72 * var(--u))) + 10vw);
+  --fl: max(calc(103 * var(--u)), 78px)
+}
+
+.hero-slide.hero-slide--3 .lyr:nth-child(n) {
+  z-index: 1
+}
+
+.cut.roll-black {
+  width: calc(208 * var(--r));
+  aspect-ratio: 238 / 984;
+  left: calc(var(--rx) + 184 * var(--r));
+  bottom: calc(var(--fl) + 43 * var(--r))
+}
+
+.cut.roll-brown {
+  width: calc(167 * var(--r));
+  aspect-ratio: 211 / 1022;
+  left: calc(var(--rx) + 32 * var(--r));
+  bottom: calc(var(--fl) + 84 * var(--r))
+}
+
+/* the lean lives on an inner element: the mouse parallax owns the outer one's rotation */
+.cut.roll-brown .lean {
+  position: absolute;
+  inset: 0;
+  background: center bottom / contain no-repeat;
+  transform: rotate(5.4deg)
+}
+
+/* soft contact shadow, the roll cut-outs have none of their own */
+.cut.roll-black::before,
+.cut.roll-brown::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  width: 150%;
+  height: 6%;
+  bottom: 0;
+  background: radial-gradient(closest-side, rgba(20, 18, 19, .3), rgba(20, 18, 19, .1) 55%, transparent)
+}
+
+.cut.roll-brown::before {
+  left: -35%;
+  bottom: -2%
+}
+
+.cut.block-left {
+  width: calc(377 * var(--k));
+  aspect-ratio: 1070 / 880;
+  left: calc(var(--bx) - 2.5 * var(--k));
+  bottom: calc(var(--fl) + 51 * var(--k))
+}
+
+.cut.block-right {
+  width: calc(341 * var(--k));
+  aspect-ratio: 1012 / 842;
+  left: calc(var(--bx) + 2 * var(--gap) + 419 * var(--k));
+  bottom: calc(var(--fl) + 26 * var(--k))
+}
+
+.cut.block-front {
+  width: calc(356 * var(--k));
+  aspect-ratio: 970 / 810;
+  left: calc(var(--bx) + var(--gap) + 213 * var(--k));
+  bottom: calc(var(--fl) - 30 * var(--k))
+}
+
+/* tablet: above the dots; upright tablets centre the whole group under the headline */
+@media (min-width:701px) and (max-width:1100px) {
+  .hero-slide--3 {
+    --fl: 132px
+  }
+}
+
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait) {
+  .hero-slide--3 {
+    --u: min(100vw / 1230, var(--stage) / 960);
+    --k: calc(var(--u) * .9);
+    --bx: calc((100vw - 1135 * var(--u)) / 2 + 20px);
+    --rx: calc(100vw - 20px - 384 * var(--r))
+  }
+}
+
+/* phone: rolls on the right, blocks in front of them on the left */
+@media (max-width:700px) {
+  .hero-slide--3 {
+    --u: min(.115vw, var(--stage) / 960);
+    --k: min(.076vw, 1.1 * var(--u));
+    --bx: 12px;
+    --rx: calc(100vw - 4px - 384 * var(--r));
+    --fl: calc(var(--foot) + var(--stage) * .03)
+  }
+}
+
 /* phones: pinned timelines keep clear of the header, and their "Scroll" label of the back-to-top button */
 @media (max-width: 700px) {
   .history .hist-pin {
