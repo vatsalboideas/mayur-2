@@ -253,10 +253,10 @@ $$('.about-imgs .ph').forEach((el, i) => {
   gsap.to(el, { yPercent: +el.dataset.speed * -1.6, ease: 'none', scrollTrigger: { trigger: '.about-imgs', start: 'top bottom', end: 'bottom top', scrub: true } });
 });
 
-/* ---------- vision / mission: flat section, slides change on their own and on hover ---------- */
+/* ---------- vision / mission and policies: flat section, slides change on their own and on hover ---------- */
 const mm = gsap.matchMedia();
-mm.add('(min-width: 1101px)', () => {
-  const sec = $('#split'), slides = $$('.split .slide'), btns = $$('.split-list button'), layers = $$('.split-img .layer');
+$$('section.split').forEach(sec => mm.add('(min-width: 1101px)', () => {
+  const slides = $$('.slide', sec), btns = $$('.split-list button', sec), layers = $$('.split-img .layer', sec), count = $('.split-count', sec);
   const n = slides.length, AUTO = 5200;
   gsap.set(slides, { opacity: 0, y: 30 }); gsap.set(slides[0], { opacity: 1, y: 0 });
   let cur = 0, timer = 0, visible = false, hovering = false;
@@ -268,7 +268,7 @@ mm.add('(min-width: 1101px)', () => {
     gsap.fromTo(slides[i], { opacity: 0, y: 24 * dir }, { opacity: 1, y: 0, duration: .6, delay: .28, ease: 'power3.out' });
     layers.forEach((l, k) => gsap.to(l, { clipPath: k <= i ? 'inset(0% 0 0 0)' : 'inset(100% 0 0 0)', duration: 1.1, ease: 'expo.inOut', overwrite: true }));
     btns.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
-    $('#splitCount').textContent = `0${i + 1} / 0${n}`; };
+    count.textContent = `0${i + 1} / 0${n}`; };
   const stop = () => { clearInterval(timer); timer = 0; };
   const play = () => { stop(); if (reduced || !visible || hovering) return; timer = setInterval(() => go((cur + 1) % n, 1), AUTO); };
   const pick = i => { hovering = true; stop(); go(i); };
@@ -277,29 +277,19 @@ mm.add('(min-width: 1101px)', () => {
     b.addEventListener('focus', () => pick(i));
     b.addEventListener('click', () => pick(i));
   });
-  const list = $('.split-list');
+  const list = $('.split-list', sec);
   list.addEventListener('mouseleave', () => { hovering = false; play(); });
   list.addEventListener('focusout', () => { hovering = false; play(); });
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; play(); }, { threshold: .35 });
   io.observe(sec);
   return () => { stop(); io.disconnect(); gsap.set(slides, { clearProps: 'all' }); gsap.set(layers, { clearProps: 'clipPath' }); };
-});
+}));
 
 /* values stagger */
 gsap.from('.val > *:not(.rule)', { y: 40, opacity: 0, duration: 1, stagger: .04, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '.val-grid', start: 'top 85%' } });
 
 /* ---------- board ---------- */
 gsap.from('.bm-card', { y: 90, opacity: 0, duration: 1.3, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: '#boardRow', start: 'top 88%' } });
-
-/* ---------- certificates: float + 3D tilt ---------- */
-gsap.from('.cert', { y: 120, rotateX: 14, opacity: 0, duration: 1.4, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.certs', start: 'top 85%' } });
-$$('.cert').forEach((c, i) => {
-  /* single column (phones): no float, so the stacked cards never overlap */
-  gsap.to(c, { yPercent: matchMedia('(max-width:560px)').matches ? 0 : (i % 2 ? -10 : 6), ease: 'none', scrollTrigger: { trigger: '.policies', start: 'top bottom', end: 'bottom top', scrub: true } });
-  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    gsap.to(c, { rotateY: x * 10, rotateX: -y * 10, duration: .6, ease: 'power3.out' }); });
-  c.addEventListener('pointerleave', () => gsap.to(c, { rotateY: 0, rotateX: 0, duration: .9, ease: 'elastic.out(1,.6)' }));
-});
 
 /* ---------- investors ---------- */
 

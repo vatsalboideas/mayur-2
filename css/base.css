@@ -1450,6 +1450,15 @@ section {
   padding-block: clamp(100px, 9vw, 180px)
 }
 
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 760px;
+  margin-top: 24px
+}
+
+/* two-column block, used on the Sustainability page */
 .pol-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1462,94 +1471,8 @@ section {
   gap: 32px
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  max-width: 760px;
-  margin-top: 24px
-}
-
-.pol-list {
-  list-style: none;
-  margin: 24px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 18px;
-  font-size: var(--bl);
-  font-weight: 500
-}
-
-.pol-list li {
-  position: relative;
-  padding-left: 28px
-}
-
-.pol-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .55em;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor
-}
-
-.certs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  perspective: 1200px
-}
-
-.cert {
-  background: #fff;
-  border-radius: 20px;
-  padding: clamp(24px, 2.5vw, 48px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(20px, 2vw, 32px);
-  transform-style: preserve-3d;
-  transition: box-shadow .5s;
-  will-change: transform
-}
-
-.cert:hover {
-  box-shadow: 0 30px 60px -30px rgba(20, 18, 19, .35)
-}
-
-.cert .ph {
-  aspect-ratio: 1/1;
-  background-color: #fff;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat
-}
-
-.cert .meta {
-  display: flex;
-  flex-direction: column;
-  gap: 6px
-}
-
-.cert .name {
-  font-size: var(--bl);
-  font-weight: 500
-}
-
-.pol-note {
-  display: none
-}
-
 @media (max-width:1000px) {
   .pol-grid {
-    grid-template-columns: minmax(0,1fr)
-  }
-}
-
-@media (max-width:560px) {
-  .certs {
     grid-template-columns: minmax(0,1fr)
   }
 }
@@ -2097,41 +2020,6 @@ header.site.on-dark .logo img {
   filter: brightness(0) invert(1)
 }
 
-/* ---- policies & certificates: cards size to their content instead of stretching to the left column (additive) ---- */
-.certs {
-  /* the group is as tall as its content (not stretched to the left column); both cards share the taller one's height */
-  align-self: start;
-  align-items: stretch
-}
-
-.cert {
-  height: auto
-}
-
-@media (max-width: 1000px) {
-  .certs {
-    width: 100%;
-    max-width: 760px
-  }
-
-  .cert {
-    padding: clamp(16px, 3.4vw, 32px);
-    gap: clamp(16px, 3vw, 32px)
-  }
-
-  .cert .name {
-    font-size: clamp(17px, 2.4vw, 22px)
-  }
-}
-
-@media (max-width: 560px) {
-  .cert .ph {
-    width: 100%;
-    max-width: 220px;
-    margin-inline: auto
-  }
-}
-
 /* ---- footer top row: logo on the left, Career and Contact Us grouped on the right ---- */
 @media (min-width: 901px) {
   .foot-top {
@@ -2329,7 +2217,7 @@ header.site,
     --stage: calc(100svh - var(--title-end) - var(--foot));
     /* picture-group width shared by both slides (slide 2's car is sized from it) */
     --sw: calc(var(--stage) * 1.389);
-    --sb: calc(var(--foot) + var(--stage) * .09)
+    --sb: calc(var(--foot) + var(--stage) * .03)
   }
 
   .hero-dots {
@@ -2364,24 +2252,27 @@ header.site,
   }
 
   .cut.plant {
-    width: calc(var(--sw) * .24);
+    width: calc(var(--sw) * .32);
     left: auto;
     right: -2vw;
-    bottom: calc(var(--sb) - 1vw);
+    bottom: calc(var(--sb) - 3vw);
     background-position: center bottom
   }
 
   .cut.table {
     width: calc(var(--sw) * .17);
     left: -3vw;
-    bottom: calc(var(--sb) + 3vw)
+    /* set back: higher than the sofa and lamp */
+    bottom: calc(var(--foot) + var(--stage) * .12 + 3vw)
   }
 
   /* slide 2: same idea as slide 1 — big car bleeding off the right edge, the two photos layered BEHIND it, no borders */
   .hero-slide--2 .lyr {
     --c: var(--sw);
     --ch: calc(var(--c) * .426);
-    --cb: calc(var(--sb) - var(--foot))
+    /* the car sits at the bottom, the two photos well above it (but never into the headline on short phones) */
+    --cb: 0px;
+    --bb: calc(var(--stage) * .2)
   }
 
   .cut.car {
@@ -2411,7 +2302,7 @@ header.site,
     left: 8vw;
     width: 36vw;
     border-radius: 16px;
-    bottom: calc(var(--cb) + var(--ch) * .66)
+    bottom: min(calc(var(--bb) + var(--ch) * .66), calc(var(--stage) - 36vw - 14px))
   }
 
   .cut.box2 {
@@ -2419,7 +2310,7 @@ header.site,
     right: 0;
     width: 46vw;
     border-radius: 16px 0 0 16px;
-    bottom: calc(var(--cb) + var(--ch) * .8)
+    bottom: min(calc(var(--bb) + var(--ch) * .8), calc(var(--stage) - 24vw - 26px))
   }
 
   /* headline stays one flush column */
@@ -3076,4 +2967,124 @@ header.site,
 
 .nav .nav-dd:hover .nav-dd-top::after {
   transform: scaleX(1)
+}
+
+/* ---- home Policies & Certificates: same design as Vision / Mission / Values. Policy areas on the left, their
+   certificates in the middle, the logos on a white panel at the right; a stack of cards on phones and tablets ---- */
+#policies {
+  height: auto;
+  padding-block: clamp(80px, 7vw, 130px)
+}
+
+#policies .split-pin {
+  height: auto;
+  min-height: 0;
+  align-items: start;
+  padding-block: clamp(36px, 4.4vw, 84px) 0
+}
+
+#policies .cert-logos img {
+  object-fit: contain;
+  transform: scale(var(--s, 1))
+}
+
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0
+}
+
+.cert-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px
+}
+
+.cert-list li + li {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule)
+}
+
+@media (min-width: 1101px) {
+  #policies .split-list {
+    margin-top: -.3em;
+    gap: 14px
+  }
+
+  #policies .split-list button {
+    align-items: baseline;
+    gap: 20px;
+    font-size: clamp(32px, min(calc(min(100vw, var(--container-max)) * .029), 6.6vh), 56px)
+  }
+
+  /* the band is darker than the Vision one: a deeper grey keeps the resting titles readable */
+  #policies .split-list button:not(.on) {
+    color: #9A938C
+  }
+
+  #policies .split-list button .ar {
+    font-size: .8em;
+    width: .9em
+  }
+
+  #policies .split-copy {
+    padding-block: 0
+  }
+
+  #policies .split-img {
+    position: relative;
+    overflow: hidden;
+    height: clamp(400px, 34vw, 600px);
+    background: #fff
+  }
+
+  #policies .split-img .layer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8%;
+    padding: 8%;
+    background: #fff
+  }
+
+  #policies .split-img img {
+    width: 62%;
+    height: 42%
+  }
+
+  #policies .split-img img:only-child {
+    height: 56%
+  }
+}
+
+@media (max-width: 1100px) {
+  #policies .split-count {
+    display: none
+  }
+
+  #policies .mob-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8%;
+    aspect-ratio: 16 / 9;
+    padding: 7% 8%;
+    background: #fff
+  }
+
+  #policies .mob-media img {
+    width: 40%;
+    height: 100%
+  }
+
+  #policies .mob-t {
+    font-size: clamp(24px, 6.4vw, 34px)
+  }
+
+  #policies .cert-list li + li {
+    margin-top: 12px;
+    padding-top: 12px
+  }
 }

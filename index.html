@@ -102,7 +102,7 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
           <div class="slide"><div class="mob-media is-photo" style="background-image:url('media/home/about/split.webp')"><span class="mob-n">02</span></div><span class="h2 mob-t">Mission</span><p class="bl">Drive profitable growth by providing an excellent customer experience through consistency, high-quality products and services, with great stakeholder relationships, in a sustainable manner.</p></div>
           <div class="slide"><div class="mob-media is-photo" style="background-image:url('media/home/about/about-2.webp')"><span class="mob-n">03</span></div><span class="h2 mob-t">Values</span><p class="h4">The principles that guide every decision, every partnership and every innovation.</p></div>
         </div>
-        <span class="cap muted" id="splitCount">01 / 03</span>
+        <span class="cap muted split-count" id="splitCount">01 / 03</span>
       </div>
       <div class="split-img ph" aria-hidden="true">
         <div class="layer" style="background-image:url('media/home/about/about-1.webp')"></div>
@@ -209,23 +209,35 @@ try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeIte
   </section>
 
   <!-- 08 POLICIES -->
-  <section class="policies container" id="policies" data-fabric="#E4DED6" data-amp=".55">
-    <div class="pol-grid">
-      <div class="pol-left">
-        <h2 class="h1 rv-h">Policies &amp; Certificates</h2>
-        <p class="bl muted" style="max-width:720px">Our commitment to quality, responsible manufacturing and operational excellence is supported by globally recognised management systems, industry certifications and robust governance practices that reinforce trust across every aspect of our business.</p>
-        <ul class="pol-list">
-          <li>Quality</li>
-          <li>Environment</li>
-          <li>Occupational Health &amp; Safety</li>
-          <li>Information Security</li>
-          <li>Process Improvement &amp; Practices</li>
-        </ul>
+  <section class="split split-cards" id="policies" data-fabric="#E4DED6" data-amp=".55">
+    <div class="sec-head container">
+      <div class="left"><h2 class="h1 rv-h">Policies &amp; Certificates</h2></div>
+      <p class="bl muted">Our commitment to quality, responsible manufacturing and operational excellence is supported by globally recognised management systems, industry certifications and robust governance practices that reinforce trust across every aspect of our business.</p>
+    </div>
+    <div class="split-pin container">
+      <div class="split-list" role="tablist" aria-label="Policy areas">
+        <button class="on" data-i="0" role="tab" aria-selected="true"><span class="ar">→</span><span>Quality</span></button>
+        <button data-i="1" role="tab" aria-selected="false"><span class="ar">→</span><span>Environment</span></button>
+        <button data-i="2" role="tab" aria-selected="false"><span class="ar">→</span><span>Occupational Health &amp; Safety</span></button>
+        <button data-i="3" role="tab" aria-selected="false"><span class="ar">→</span><span>Information Security</span></button>
+        <button data-i="4" role="tab" aria-selected="false"><span class="ar">→</span><span>Process Improvement &amp; Practices</span></button>
       </div>
-      <div class="certs">
-        <article class="cert"><div class="ph" role="img" aria-label="ISO 9001 certified" style="background-image:url('media/home/certifications/2005-Quality-Certification-ISO-90012000.png')"></div><div class="meta"><span class="name">ISO 9001:2015</span><span class="bm muted">Quality Management System</span></div></article>
-        <article class="cert"><div class="ph" role="img" aria-label="IATF 16949 certified" style="background-image:url('media/home/certifications/2016-IATF-automotive-export-certification-16949.png')"></div><div class="meta"><span class="name">IATF 16949:2016</span><span class="bm muted">Quality Management System for Automotive</span></div></article>
-        <article class="cert"><div class="ph" role="img" aria-label="Bureau of Indian Standards" style="background-image:url('media/home/certifications/2026-bis-licence.png')"></div><div class="meta"><span class="name">BIS Licence</span><span class="bm muted">Bureau of Indian Standards, Cinema Seating</span></div></article>
+      <div class="split-copy">
+        <div class="slides">
+          <div class="slide"><div class="mob-media cert-logos" aria-hidden="true"><img src="media/home/certifications/2005-Quality-Certification-ISO-90012000.png" alt="" loading="lazy"><img src="media/home/certifications/2016-IATF-automotive-export-certification-16949.png" alt="" loading="lazy" style="--s:1.22"></div><span class="h2 mob-t">Quality</span><ul class="cert-list"><li><span class="h4">ISO 9001:2015</span><span class="bm muted">Quality management system</span></li><li><span class="h4">IATF 16949:2016</span><span class="bm muted">Automotive quality management system</span></li></ul></div>
+          <div class="slide"><div class="mob-media cert-logos" aria-hidden="true"><img src="media/home/certifications/iso-14001.png" alt="" loading="lazy"></div><span class="h2 mob-t">Environment</span><ul class="cert-list"><li><span class="h4">ISO 14001:2015</span><span class="bm muted">Environmental management system</span></li></ul></div>
+          <div class="slide"><div class="mob-media cert-logos" aria-hidden="true"><img src="media/home/certifications/iso-45001.webp" alt="" loading="lazy"></div><span class="h2 mob-t">Occupational Health &amp; Safety</span><ul class="cert-list"><li><span class="h4">ISO 45001:2018</span><span class="bm muted">Health and safety management system</span></li></ul></div>
+          <div class="slide"><div class="mob-media cert-logos" aria-hidden="true"><img src="media/home/certifications/iso-27001.webp" alt="" loading="lazy"><img src="media/home/certifications/Tisax.png" alt="" loading="lazy"></div><span class="h2 mob-t">Information Security</span><ul class="cert-list"><li><span class="h4">ISO 27001:2022</span><span class="bm muted">Information security management system</span></li><li><span class="h4">TISAX</span><span class="bm muted">Automotive information security</span></li></ul></div>
+          <div class="slide"><div class="mob-media cert-logos" aria-hidden="true"><img src="media/home/certifications/VDA-63.jpg" alt="" loading="lazy"></div><span class="h2 mob-t">Process Improvement &amp; Practices</span><ul class="cert-list"><li><span class="h4">VDA 6.3</span><span class="bm muted">Process audit</span></li></ul></div>
+        </div>
+        <span class="cap muted split-count">01 / 05</span>
+      </div>
+      <div class="split-img" aria-hidden="true">
+        <div class="layer cert-logos"><img src="media/home/certifications/2005-Quality-Certification-ISO-90012000.png" alt="" loading="lazy"><img src="media/home/certifications/2016-IATF-automotive-export-certification-16949.png" alt="" loading="lazy" style="--s:1.22"></div>
+        <div class="layer cert-logos"><img src="media/home/certifications/iso-14001.png" alt="" loading="lazy"></div>
+        <div class="layer cert-logos"><img src="media/home/certifications/iso-45001.webp" alt="" loading="lazy"></div>
+        <div class="layer cert-logos"><img src="media/home/certifications/iso-27001.webp" alt="" loading="lazy"><img src="media/home/certifications/Tisax.png" alt="" loading="lazy"></div>
+        <div class="layer cert-logos"><img src="media/home/certifications/VDA-63.jpg" alt="" loading="lazy"></div>
       </div>
     </div>
   </section>
