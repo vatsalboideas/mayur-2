@@ -2228,7 +2228,7 @@ header.site,
     bottom: var(--foot)
   }
 
-  /* slide 1: big sofa (50% of the free height) bleeding off the right edge; table behind it, lamp in front */
+  /* slide 1: big sofa (50% of the free height) bleeding off the right edge; table behind it */
   /* the sofa is drawn a little larger than the shared width (slide-1-2.webp, 1368x490) */
   .cut.sofa {
     width: calc(var(--sw) * 1.12);
@@ -2251,12 +2251,9 @@ header.site,
     z-index: 1
   }
 
+  /* .plant is the floor lamp (slide-1-3.webp): not shown on phones */
   .cut.plant {
-    width: calc(var(--sw) * .32);
-    left: auto;
-    right: -2vw;
-    bottom: calc(var(--sb) - 3vw);
-    background-position: center bottom
+    display: none
   }
 
   .cut.table {

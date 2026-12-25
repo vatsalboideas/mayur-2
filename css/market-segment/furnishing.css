@@ -132,3 +132,28 @@
 }
 
 a.chip{display:inline-flex;align-items:center}
+
+/* industries with a separate square picture set (.split-sq): desktop uses .split-img, tablet and phone cards show the square set uncropped */
+@media (max-width:1100px){
+  .split6.split-sq .slide .mob-img,
+  .split6.split-sq .slide:last-child:nth-child(odd) .mob-img{aspect-ratio:1/1}
+}
+/* tablet: the odd last card spans both columns, so its square picture sits beside the text */
+@media (min-width:701px) and (max-width:1100px){
+  .split6.split-sq .slide:last-child:nth-child(odd){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto auto 1fr;column-gap:calc(22px + var(--p));padding-bottom:0}
+  .split6.split-sq .slide:last-child:nth-child(odd) .mob-img{grid-column:1;grid-row:1/-1;margin:0 0 0 calc(var(--p) * -1)}
+  .split6.split-sq .slide:last-child:nth-child(odd)>:not(.mob-img){grid-column:2}
+  .split6.split-sq .slide:last-child:nth-child(odd) .mob-t{align-self:end}
+}
+
+/* Furnishing page only (.pg-furnishing: this file is also loaded by Automotive)
+   overview: 5:4 like the files themselves, no oversized inner layer and no hover zoom, so each picture shows in full */
+.pg-furnishing .ov-imgs .ph{aspect-ratio:5/4}
+.pg-furnishing .ov-imgs .ph .inner{inset:0}
+.pg-furnishing .ov-imgs .ph:hover .inner{scale:1}
+/* area of application: frames are 3:2 like the files (1620x1080), so nothing is cropped, whatever the screen height, so the section grows to fit the cards */
+.pg-furnishing #application .hist-pin{height:auto;min-height:0;overflow:visible}
+.pg-furnishing #application .app-rail{flex:none;min-height:0;overflow:hidden}
+.pg-furnishing #application .app-card{height:auto;min-height:0}
+.pg-furnishing #application .app-card .ph{flex:none;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:3/2}
+.pg-furnishing #application .app-card .ph .inner{inset:0}

@@ -174,8 +174,8 @@ $$('[data-words]').forEach(el => gsap.to(el.querySelectorAll('.w'), { opacity: 1
 /* ---------- overview images: rise in, then drift at different speeds ---------- */
 gsap.from('.ov-imgs .ph', { y: 120, opacity: 0, clipPath: 'inset(30% 0 0 0 round 16px)', duration: 1.5, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.ov-imgs', start: 'top 85%' } });
 $$('.ov-imgs .ph').forEach((p, i) => {
-  gsap.fromTo(p.querySelector('.inner'), { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.to(p, { yPercent: [-6, 6, -10][i], ease: 'none', scrollTrigger: { trigger: '.ov-imgs', start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* only the frame drifts: moving the picture inside it would crop it. On tablet and phone the last two stay put so they never overlap */
+  gsap.to(p, { yPercent: () => (innerWidth <= 900 ? [-6, 0, 0] : [-6, 6, -10])[i], ease: 'none', scrollTrigger: { trigger: '.ov-imgs', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
 });
 
 /* ---------- industries: sticky split, 6 states ---------- */

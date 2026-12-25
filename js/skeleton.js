@@ -44,6 +44,8 @@
   /* inline style="background-image:url(...)": the browser is already fetching it; this Image() reuses that request */
   const watchBg = el => {
     if (el._skel || el.matches(SKIP)) return;
+    /* split sections hold a desktop and a mobile picture set: don't download the one this screen isn't showing */
+    if (el.closest('.mob-img, .split-img') && !el.getClientRects().length) return;
     el._skel = 1;
     const src = urlOf(el);
     if (!src) return;

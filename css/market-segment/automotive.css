@@ -30,3 +30,9 @@ a.chip{display:inline-flex;align-items:center}
 .logo-grid img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--logo-scale,1));max-width:70%;max-height:42%;width:auto;height:auto;object-fit:contain}
 @media (max-width:1100px){.logo-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(96px,16vw,160px)}}
 @media (max-width:600px){.logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:96px}.logo-grid img{transform:translate(-50%,-50%) scale(min(var(--logo-scale,1),1.6))}}
+
+/* area of application: the picture is always 4:3, whatever the screen height, so the section grows to fit the cards */
+#application .hist-pin{height:auto;min-height:0;overflow:visible}
+#application .app-rail{flex:none;min-height:0;overflow:hidden}
+#application .app-card{height:auto;min-height:0}
+#application .app-card .ph{flex:none;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:4/3}
