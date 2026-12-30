@@ -176,7 +176,7 @@ gsap.from('.join-form .f, .join-form .f-row, .join-form .f-actions', { y: 40, op
 
 /* ---------- routes ---------- */
 gsap.from('.route', { y: 140, opacity: 0, duration: 1.5, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.routes-grid', start: 'top 85%' } });
-$$('.route .ph .inner').forEach(el => gsap.fromTo(el, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el.closest('.route'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+$$('.route .ph .inner').forEach(el => gsap.fromTo(el, { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: el.closest('.route'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
 /* ---------- footer ---------- */
 const fl = $('.foot-line'); fl.innerHTML = fl.textContent.split(' ').map(w => `<span class="line-mask" style="display:inline-block"><span style="display:inline-block">${w}</span></span>`).join(' ');

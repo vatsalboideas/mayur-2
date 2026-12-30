@@ -29,6 +29,26 @@
 @media (min-width:1101px) and (max-width:1250px){.approach{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr)}}
 @media (max-width:1100px){.approach{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ap-img{grid-column:1/-1;aspect-ratio:4/3}}
 @media (max-width:700px){.approach{grid-template-columns:minmax(0,1fr)}}
+/* why mayur image: full 9:16 photo (1:1 on phones), section height follows it */
+#why{padding-block:clamp(64px,5.6vw,96px)}
+#why .ap-img{aspect-ratio:9/16}
+#why .ap-img .inner{inset:0}
+@media (min-width:1101px){
+  #why .ap-img{width:min(100%,max(340px,calc((100svh - 160px)*9/16)));justify-self:end}
+  #why .ap-copy{padding-bottom:0}
+}
+@media (min-width:701px) and (max-width:1100px){
+  #why{grid-template-rows:auto 1fr}
+  #why .ap-title{grid-column:1;grid-row:1}
+  #why .ap-copy{grid-column:1;grid-row:2;align-self:end;padding-bottom:0}
+  #why .ap-img{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:700px){
+  #why .ap-copy{padding-bottom:0}
+  /* phones: square window, centred on the people */
+  #why .ap-img{aspect-ratio:1/1}
+  #why .ap-img .inner{background-position:50% 34%}
+}
 
 /* 03 5P — sticky split with 5 states */
 .split4{height:500vh}
@@ -42,14 +62,29 @@
 .split-foot{display:flex;flex-direction:column;gap:28px;max-width:420px}
 .split4 .split-img{position:relative;overflow:hidden;background:var(--card);height:min(76vh,880px)}
 .pillar-stage .layer{display:grid;place-items:center;background:var(--card)}
-.pillar-stage .layer img{width:46%;max-width:320px;height:auto;will-change:transform}
-.pillar-stage .pn{position:absolute;left:32px;bottom:24px;font-size:var(--h2);letter-spacing:-.025em;line-height:1;color:var(--stone)}
+.pillar-stage .layer .inner{position:absolute;inset:0;background-size:cover;background-position:center}
+/* these icon files have wide empty margins: drawn larger and pulled left so they match the 5P icons */
+.pillar-ic{display:block;width:clamp(92px,8.4vw,148px);height:auto;margin:clamp(8px,1.4svh,20px) 0 0 -14px}
+.pillar-stage .pn{position:absolute;left:32px;bottom:24px;z-index:2;font-size:var(--h2);letter-spacing:-.025em;line-height:1;color:var(--cream);text-shadow:0 1px 14px rgba(20,18,19,.45)}
 .mob-t{display:none}
 @media (max-width:1100px){
   .split4{height:auto}.split4 .split-pin{padding-top:96px}
   .split-head{position:static;margin-bottom:8px}.split-arrows{display:none}
   .split4 .split-img{display:none}.split4 .slides{min-height:0}
   .mob-t{display:block}#splitCount{display:none}
+}
+/* culture photos: 1:2 on desktop, 1:1 on the phone / tablet cards (same layout as the Sustainability 5P section) */
+@media (min-width:1101px){
+  #culture .split-img{width:min(100%,38vh,440px);height:auto;aspect-ratio:1/2;justify-self:end}
+  /* middle column: heading starts at the top edge of the photo, counter ends at its bottom edge */
+  #culture .split-copy{padding-block:0}
+  #culture .slide .h3{margin-top:0;text-box:trim-start cap alphabetic}
+  #culture #splitCount{text-box:trim-end cap alphabetic}
+}
+@media (max-width:1100px){
+  #culture .slide .mob-media{aspect-ratio:1/1}
+  #culture .slide .pillar-ic{padding:3px}
+  #culture .slide>p{display:none} /* the same line is already shown once above the cards */
 }
 
 

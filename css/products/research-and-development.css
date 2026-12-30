@@ -50,6 +50,18 @@
   .split5 .split-img{display:none}.split5 .slides{min-height:0}
   .mob-t{display:block}#splitCount{display:none}
 }
+/* development process images: 1:2 on desktop, 1:1 on the phone / tablet cards */
+@media (min-width:1101px){
+  #process .split-img{width:min(100%,38vh,440px);height:auto;aspect-ratio:1/2;justify-self:end}
+  /* middle column: step label starts at the top edge of the photo, counter ends at its bottom edge */
+  #process .split-copy{padding-block:0}
+  #process .slide .eyebrow{line-height:1;margin-top:-2px}
+  #process #splitCount{text-box:trim-end cap alphabetic}
+}
+@media (max-width:1100px){
+  #process .slide .mob-media{aspect-ratio:1/1}
+  #process .slide:last-child:nth-child(odd){grid-column:auto}
+}
 
 
 /* hero extras: title left, intro right */
@@ -110,8 +122,8 @@
 .lab .chip:hover{border-color:transparent;background:transparent}
 .lab-grid{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .surf{margin:0;position:relative}
-.surf .ph{aspect-ratio:516/536;border-radius:16px}
-.surf .ph .inner{transition:scale 1.4s cubic-bezier(.2,.7,.2,1)}
+.surf .ph{aspect-ratio:1/1;border-radius:16px}
+.surf .ph .inner{inset:-4% 0;transition:scale 1.4s cubic-bezier(.2,.7,.2,1)}
 .surf:hover .ph .inner{scale:1.08}
 .tag{position:absolute;left:20px;bottom:20px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:500;padding:9px 18px;border-radius:999px}
 @media (max-width:1100px){.lab-grid{grid-column:1/-1}}

@@ -233,7 +233,7 @@ callouts.forEach(c => gsap.from($('.ln', c), { scaleX: 0, duration: 1.1, ease: '
 
 /* ---------- design lab ---------- */
 gsap.from('.surf', { y: 120, opacity: 0, duration: 1.5, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.lab-grid', start: 'top 85%' } });
-$$('.surf .ph .inner').forEach(el => gsap.fromTo(el, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el.closest('.surf'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+$$('.surf .ph .inner').forEach(el => gsap.fromTo(el, { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: el.closest('.surf'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
 /* ---------- quality assurance ---------- */
 /* cards rise first, then the note follows once they have settled (no overlap while animating) */

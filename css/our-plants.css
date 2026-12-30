@@ -24,7 +24,8 @@
 .ap-title .ar{color:var(--maroon);font-size:var(--h2);display:inline-block;width:1.1em;vertical-align:.32em}
 .ap-copy{display:flex;flex-direction:column;gap:48px;padding-bottom:clamp(64px,9vw,150px)}
 .ap-copy .stmt .w{opacity:.16}
-.ap-img{aspect-ratio:4/3;border-radius:16px;clip-path:inset(10% 10% 10% 10% round 16px)}
+.ap-img{aspect-ratio:10/7;border-radius:16px;clip-path:inset(10% 10% 10% 10% round 16px)}
+#apImg .inner{inset:-2.5% 0}
 .ph .inner{position:absolute;inset:-10% 0;background-size:cover;background-position:center}
 @media (min-width:1101px) and (max-width:1250px){.approach{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr)}}
 @media (max-width:1100px){.approach{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ap-copy{padding-bottom:0}.ap-img{grid-column:1/-1}}
@@ -234,20 +235,25 @@
   .cap-name{left:10px;right:10px;bottom:10px;font-size:14px}
 }
 
-/* capabilities cards keep one fixed size: every picture is 1:2 (--pw wide), the card is built around its pictures,
+/* capabilities cards keep one fixed size: every picture is 1:1 (--pw wide), the card is built around its pictures,
    and the section grows to fit, so nothing stretches or squeezes with the screen height */
-#capabilities{--pw:220px;--pg:12px;--pad:24px}
+#capabilities{--pw:clamp(300px,27vw,440px);--pg:12px;--pad:24px}
 #capabilities .hist-pin{height:auto;min-height:0}
 #capabilities .ini-rail{flex:none;height:auto;min-height:0;overflow:visible}
 #capabilities .cap-card{width:calc(2 * var(--pw) + var(--pg) + 2 * var(--pad) + 2px);height:auto;min-height:0;padding:var(--pad);justify-content:space-between}
 #capabilities .cap-pics{flex:none;grid-auto-columns:var(--pw);gap:var(--pg)}
-#capabilities .cap-pics li{aspect-ratio:1/2}
-/* the card with a single picture: same card size, one picture across the full width, as tall as the 1:2 ones */
-#capabilities .cap-card--one .cap-pics{grid-auto-columns:minmax(0,1fr)}
-#capabilities .cap-card--one .cap-pics li{aspect-ratio:auto;height:calc(2 * var(--pw))}
+#capabilities .cap-pics li{aspect-ratio:1/1}
+/* the card with a single picture: one square picture, so the card is one picture wide */
+#capabilities .cap-card--one{width:calc(var(--pw) + 2 * var(--pad) + 2px)}
 /* phones: same proportions, scaled so a whole card fits the screen */
 @media (max-width:700px){
-  #capabilities{--pg:8px;--pad:16px;--pw:min(220px,calc((86vw - 42px) / 2))}
+  #capabilities{--pg:10px;--pad:16px;--pw:min(290px,calc((100vw - 76px) / 2))}
+  /* the squares are small here, so the names sit under the pictures instead of over them */
+  #capabilities .cap-pics li{aspect-ratio:auto;overflow:visible;border-radius:0}
+  #capabilities .cap-pics li::after{display:none}
+  #capabilities .cap-pic{position:relative;inset:auto;aspect-ratio:1/1;border-radius:12px}
+  #capabilities .cap-name{position:static;display:block;margin-top:10px}
+  #capabilities .cap-card{justify-content:flex-start}
 }
 /* same header height on every screen, so the whole card stays one size */
 @media (min-width:701px){

@@ -864,7 +864,7 @@ section {
 }
 
 .about-imgs .ph {
-  aspect-ratio: 430/560;
+  aspect-ratio: 4/5;
   border-radius: 4px
 }
 
@@ -2829,12 +2829,36 @@ header.site,
     padding-block: clamp(112px, 9vw, 160px)
   }
 
+  /* 1:2 photos; the text starts at the photo's top edge and the counter ends at its bottom edge */
   #split .split-img {
-    height: min(72vh, 800px)
+    width: min(100%, 38vh, 440px);
+    height: auto;
+    aspect-ratio: 1/2;
+    justify-self: end
+  }
+
+  #split .slide > p {
+    margin-top: 0;
+    text-box: trim-start cap alphabetic
+  }
+
+  #split #splitCount {
+    text-box: trim-end cap alphabetic
   }
 
   #split .split-list button {
     cursor: pointer
+  }
+}
+
+/* home Vision / Mission / Values cards: square photos on phones and tablets */
+@media (max-width:1100px) {
+  #split .slide .mob-media {
+    aspect-ratio: 1/1
+  }
+
+  #split .slide:last-child:nth-child(odd) {
+    grid-column: auto
   }
 }
 

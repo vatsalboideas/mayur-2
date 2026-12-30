@@ -92,6 +92,9 @@
   .explore .inv-grid{grid-template-columns:minmax(0,1fr)}
   .explore .inv-img{aspect-ratio:4/3}
 }
+/* automotive, footwear, leather goods: square picture at every width, with only a small crop */
+body:not(.pg-furnishing) .explore .inv-img{aspect-ratio:1/1}
+body:not(.pg-furnishing) .explore .inv-img .inner{inset:-4% 0}
 @media (prefers-reduced-motion:reduce){
   .ov-copy .stmt .w{opacity:1!important}
   .m-hero-img{clip-path:none}

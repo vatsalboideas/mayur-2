@@ -159,7 +159,7 @@ $$('[data-words]').forEach(el => gsap.to(el.querySelectorAll('.w'), { opacity: 1
 
 /* ---------- why mayur image ---------- */
 gsap.to('#apImg', { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'none', scrollTrigger: { trigger: '#apImg', start: 'top 92%', end: 'top 30%', scrub: true } });
-gsap.fromTo('#apImg .inner', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#apImg', start: 'top bottom', end: 'bottom top', scrub: true } });
+gsap.fromTo('#apImg .inner', { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: '#apImg', start: 'top bottom', end: 'bottom top', scrub: true } });
 
 /* ---------- culture: sticky split, 4 states ---------- */
 const mm = gsap.matchMedia();

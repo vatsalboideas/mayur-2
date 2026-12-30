@@ -224,7 +224,7 @@ mm.add('(max-width: 1100px)', () => {
 
 /* ---------- explore ---------- */
 gsap.to('#invImg', { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: '#invImg', start: 'top 90%', end: 'top 25%', scrub: true } });
-gsap.fromTo('#invImg .inner', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#invImg', start: 'top bottom', end: 'bottom top', scrub: true } });
+gsap.fromTo('#invImg .inner', { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: '#invImg', start: 'top bottom', end: 'bottom top', scrub: true } });
 gsap.from('.explore .cta .btn', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.explore .cta', start: 'top 92%' } });
 
 /* ---------- attribute icon grid ---------- */

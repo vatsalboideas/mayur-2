@@ -29,6 +29,22 @@
 @media (min-width:1101px) and (max-width:1250px){.approach{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr)}}
 @media (max-width:1100px){.approach{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ap-img{grid-column:1/-1;aspect-ratio:4/3}}
 @media (max-width:700px){.approach{grid-template-columns:minmax(0,1fr)}}
+/* our products intro: 1:2 photo beside the text, 1:1 photo on phones; the section height follows it */
+#intro{padding-block:clamp(64px,5.6vw,96px)}
+#intro .ap-copy{padding-bottom:0}
+#intro .ap-img{aspect-ratio:1/2}
+#intro .ap-img .inner{inset:-4% 0;background-image:url('../../media/products/our-products/our-products/Fabric_Swatches_1x2.webp')}
+@media (min-width:1101px){#intro .ap-img{width:min(100%,38vh,440px);justify-self:end}}
+@media (min-width:701px) and (max-width:1100px){
+  #intro{grid-template-rows:auto 1fr}
+  #intro .ap-title{grid-column:1;grid-row:1}
+  #intro .ap-copy{grid-column:1;grid-row:2;align-self:end}
+  #intro .ap-img{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:700px){
+  #intro .ap-img{aspect-ratio:1/1}
+  #intro .ap-img .inner{background-image:url('../../media/products/our-products/our-products/Fabric_Swatches_1x1.webp')}
+}
 
 /* 03 5P — sticky split with 5 states */
 .split5{height:500vh}
@@ -51,6 +67,20 @@
   .split5 .split-img{display:none}.split5 .slides{min-height:0}
   .mob-t{display:block}#splitCount{display:none}
 }
+/* materials images: 1:2 on desktop, 1:1 on the phone / tablet cards */
+/* the pictures carry their own text at the bottom, so the number overlay is hidden */
+#materials .pn,#materials .mob-n{display:none}
+@media (min-width:1101px){
+  #materials .split-img{width:min(100%,38vh,440px);height:auto;aspect-ratio:1/2;justify-self:end}
+  /* middle column: label starts at the top edge of the photo, counter ends at its bottom edge */
+  #materials .split-copy{padding-block:0}
+  #materials .slide .eyebrow{margin-top:-4px}
+  #materials #splitCount{text-box:trim-end cap alphabetic}
+}
+@media (max-width:1100px){
+  #materials .slide .mob-media{aspect-ratio:1/1}
+  #materials .slide:last-child:nth-child(odd){grid-column:auto}
+}
 
 
 /* hero extras: title left, intro right */
@@ -68,52 +98,24 @@
 
 /* 04 the range — dark horizontal */
 .impact .sec-head .h1{max-width:none}
-.rcard{width:min(560px,80vw);flex:none;display:flex;flex-direction:column;gap:10px}
-.rcard .ph{aspect-ratio:560/440;border-radius:16px;margin-bottom:10px}
-.rcard .ph .inner{transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
-.rcard:hover .ph .inner{scale:1.05}
+/* cards are full 3:4 photos with text in them, so nothing is cropped; the section height follows the cards */
+.rcard{width:clamp(270px,min(30vw,40svh),440px);height:auto;flex:none;display:flex;flex-direction:column;gap:8px}
+.rcard .ph{flex:none;width:100%;aspect-ratio:3/4;border-radius:16px;margin-bottom:10px;overflow:hidden}
+.rcard .ph .inner{inset:0;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.rcard:hover .ph .inner{scale:1.03}
 .rcard h3{margin:0}.rcard p{margin:0}
-
-/* Image fills the whole card. The parallax shifts .inner sideways by up to ~7% of
-   its width, so it is oversized horizontally (and vertically) to never expose the card's edges. */
-.rcard .ph{overflow:hidden}
-.rcard .ph .inner{inset:-10% -10%}
-
-/* The range is pinned to the viewport on every screen: one screen tall, and the track
-   is translated by page scroll instead of a native sideways swipe. */
-#range .hist-stage{min-width:0}
+#range .hist-pin{height:auto;min-height:0;justify-content:flex-start;padding-block:clamp(72px,7vw,120px) clamp(48px,5vw,80px);gap:clamp(28px,3vw,48px)}
+#range .hist-stage{flex:none;min-width:0}
+#range .hist-track{height:auto;align-items:flex-start;padding-bottom:0}
 @media (max-width:900px){
-  #range .hist-pin{height:100svh;min-height:0;justify-content:flex-start;padding-block:calc(env(safe-area-inset-top,0px) + 88px) 16px;gap:clamp(14px,2.4svh,28px)}
-  #range .sec-head,#range .hist-meta{flex:none}
+  .rcard{width:min(74vw,360px)}
   #range .sec-head .h1{font-size:clamp(32px,8vw,56px)}
-  #range .sec-head .bl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  #range .hist-stage{flex:1 1 auto;min-height:0;display:flex;overflow:hidden}
-  #range .hist-track{width:max-content;overflow:visible;scroll-snap-type:none;padding-bottom:0;height:100%;align-items:stretch}
-  #range .rcard{width:min(560px,82vw);height:100%;min-height:0}
-  #range .rcard .ph{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto;width:100%;margin-bottom:8px}
+  #range .hist-stage{overflow:hidden}
+  #range .hist-track{width:max-content;overflow:visible;scroll-snap-type:none}
 }
-/* The range is pinned to the viewport: header-safe gap on top, then the heading,
-   the cards (which take all remaining height) and the progress bar at the bottom. */
 @media (min-width:901px){
-  #range .hist-pin{
-    height:100svh;min-height:520px;
-    justify-content:flex-start;
-    padding-block:calc(94px + clamp(24px,4.5svh,56px)) clamp(20px,4svh,48px);
-    gap:clamp(18px,3.6svh,48px);
-  }
-  #range .sec-head{gap:clamp(10px,2svh,40px) clamp(24px,3vw,64px)}
-  #range .sec-head .left{gap:clamp(8px,1.4svh,20px)}
   #range .sec-head .h1{font-size:clamp(34px,min(5.2vw,7.6svh),96px);line-height:1.04}
   #range .sec-head .bl{font-size:clamp(14px,min(1.04vw,2.2svh),18px);line-height:1.45}
-  #range .hist-stage{flex:1 1 auto;min-height:0;display:flex}
-  #range .hist-track{height:100%;align-items:stretch;flex:none}
-  #range .rcard{width:min(560px,72vw);height:100%;gap:clamp(4px,1svh,10px)}
-  #range .rcard .ph{flex:1 1 auto;min-height:120px;max-height:760px;aspect-ratio:auto;width:100%;margin-bottom:clamp(4px,1.2svh,12px)}
-  #range .rcard .h4{font-size:clamp(18px,2.6svh,28px);line-height:1.2}
-  #range .rcard .bm{font-size:clamp(13px,1.8svh,16px);line-height:1.4}
-}
-@media (min-width:901px) and (max-height:700px){
-  #range .sec-head .bl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 .dark .muted{color:#A9A19A}
 
@@ -155,9 +157,9 @@
 .segs-side{display:flex;flex-direction:column;gap:28px;align-items:flex-start;padding-bottom:.6em}
 .segs-side p{margin:0}
 .segs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,5vw,96px)}
-.seg{position:relative;aspect-ratio:480/760;overflow:hidden;display:block;color:var(--cream)}
+.seg{position:relative;aspect-ratio:2/3;overflow:hidden;display:block;color:var(--cream)}
 .seg .ph{position:absolute;inset:0}
-.seg .ph .inner{inset:0;transition:scale 1.4s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.8)}
+.seg .ph .inner{inset:-6% 0;transition:scale 1.4s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.8)}
 .seg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,18,19,.75) 0%,rgba(20,18,19,0) 45%)}
 .seg:hover .ph .inner{scale:1.07;filter:brightness(1)}
 .seg .sm{position:absolute;left:clamp(16px,1.7vw,32px);right:clamp(16px,1.7vw,32px);bottom:clamp(16px,1.7vw,32px);z-index:1;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px}
