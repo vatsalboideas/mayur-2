@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+try { if (sessionStorage.getItem('from-nav') === '1') { sessionStorage.removeItem('from-nav'); document.documentElement.classList.add('from-nav'); } } catch (e) {}
+</script>
+<title>Corporate Social Responsibility (Route 2) — Mayur Uniquoters</title>
+<link rel="icon" type="image/png" href="media/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="media/favicon/favicon.svg">
+<link rel="shortcut icon" href="media/favicon/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="media/favicon/apple-touch-icon.png">
+<link rel="manifest" href="media/favicon/site.webmanifest">
+<meta name="description" content="Mayur Uniquoters' CSR work in rural communities: health, education, sports, green cover, water and clean energy, and inner well-being.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/csr-route-2.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="site" id="hdr">
+  <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="media/shared/logo.svg" alt=""></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html#about">About</a>
+    <a href="market-segment/furnishing.html">Market Segment</a>
+    <a href="our-plants.html">Plants</a>
+    <a href="products/our-products.html">Products</a>
+    <div class="nav-dd"><a href="sustainability.html" class="nav-dd-top active" aria-haspopup="true">Sustainability</a><div class="nav-dd-menu" role="menu"><a href="sustainability.html" role="menuitem">Sustainability Overview</a><a href="csr.html" role="menuitem">CSR</a><a href="csr-route-1.html" role="menuitem">CSR – Route 1</a><a href="csr-route-2.html" role="menuitem" aria-current="page">CSR – Route 2</a></div></div>
+    <a href="global-presence.html">Global Presence</a>
+    <a href="news-and-media.html">News &amp; Media</a>
+  </nav>
+  <div class="hdr-right"><span class="lang"><a href="careers.html">Careers</a>&nbsp;&nbsp;/&nbsp;&nbsp;<a href="contact.html">Contact</a></span><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button></div>
+</header>
+<div class="mobile-nav" id="mnav" hidden>
+  <a href="index.html#about">About</a><a href="market-segment/furnishing.html">Market Segment</a><a href="our-plants.html">Plants</a><a href="products/our-products.html">Products</a><a href="sustainability.html">Sustainability</a><a href="csr.html">CSR</a><a href="csr-route-1.html">CSR – Route 1</a><a href="csr-route-2.html" aria-current="page">CSR – Route 2</a><a href="global-presence.html">Global Presence</a><a href="news-and-media.html">News &amp; Media</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+</div>
+
+<main id="top">
+  <!-- 01 HERO: headline and statement on the left, two columns of pictures drifting on the right -->
+  <section class="r-hero container" data-fabric="#EAE5DD" data-amp="1">
+    <div class="r-hero-copy">
+      <span class="eyebrow">Corporate Social Responsibility</span>
+      <h1 class="display" id="heroTitle">Growing together with the villages around us.</h1>
+      <p class="bl">Our corporate social responsibility work supports rural communities through healthcare, education, sports, green cover, clean energy and inner well-being.</p>
+      <a class="link" href="#focus">See our focus areas <span class="arr">↓</span></a>
+    </div>
+    <div class="r-hero-pics">
+      <div class="r-col" data-drift="-14">
+        <div class="frame" style="--ar:.78"><img src="media/csr/hero.webp" alt="Schoolgirls carrying books in a village school courtyard" width="2042" height="770" style="--pos:70% 50%"></div>
+        <div class="frame" style="--ar:1"><img src="media/csr/solar.webp" alt="Solar panels in a field at Dhoblai" width="2048" height="1196" style="--pos:66% 50%"></div>
+        <div class="frame" style="--ar:.78"><img src="media/csr/wellbeing.webp" alt="Children in traditional dress with teachers and guests at a school celebration" width="2048" height="1077" style="--pos:48% 50%"></div>
+      </div>
+      <div class="r-col r-col--b" data-drift="-5">
+        <div class="frame" style="--ar:1"><img src="media/csr/planting.webp" alt="A man tending a newly planted sapling" width="1254" height="627" style="--pos:92% 50%"></div>
+        <div class="frame" style="--ar:.78"><img src="media/csr/health.webp" alt="A doctor examining a child held by her mother" width="1254" height="627" style="--pos:66% 50%"></div>
+        <div class="frame" style="--ar:1"><img src="media/csr/playground.webp" alt="Children climbing and sliding on playground equipment" width="2048" height="921" style="--pos:64% 50%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 FIGURES: four very large numbers, divided by hairlines -->
+  <section class="r-sec container" id="intro" data-fabric="#F1EEE9" data-amp=".4">
+    <div class="score">
+      <div><span class="num">120+</span><div><h2 class="h4">Villages reached</h2><p class="bm muted">Regular outreach that brings essential medical care home.</p></div></div>
+      <div><span class="num">41,000+</span><div><h2 class="h4">Children immunised</h2><p class="bm muted">Protected against preventable illnesses.</p></div></div>
+      <div><span class="num">31,000+</span><div><h2 class="h4">Students reached</h2><p class="bm muted">Modern, supportive places to learn.</p></div></div>
+      <div><span class="num">58,000+</span><div><h2 class="h4">Trees planted</h2><p class="bm muted">Dense green belts in our oxygen zones.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 03 FOCUS AREAS: the index stays beside the page and follows the area being read -->
+  <div class="r-focus container" id="focus">
+    <div class="r-lead">
+      <span class="eyebrow">Focus areas</span>
+      <h2 class="v-title">Six areas, one aim: a better everyday life</h2>
+      <p class="bl muted">We work on the things a village relies on, from a child’s first vaccine to the power that runs its water supply.</p>
+    </div>
+    <nav class="rail" id="rail" aria-label="Focus areas">
+      <ol>
+        <li><a href="#health"><span class="cap">01</span><span class="rail-t">Maternal and child health<span class="rail-f"><span>41,000+ children immunised</span></span></span></a></li>
+        <li><a href="#education"><span class="cap">02</span><span class="rail-t">Education and scholarships<span class="rail-f"><span>31,000+ students reached</span></span></span></a></li>
+        <li><a href="#sports"><span class="cap">03</span><span class="rail-t">Sports and community fitness<span class="rail-f"><span>8,000+ players and residents</span></span></span></a></li>
+        <li><a href="#green"><span class="cap">04</span><span class="rail-t">Oxygen zones and livelihoods<span class="rail-f"><span>58,000+ trees planted</span></span></span></a></li>
+        <li><a href="#energy"><span class="cap">05</span><span class="rail-t">Water and clean energy<span class="rail-f"><span>80+ kW of solar installed</span></span></span></a></li>
+        <li><a href="#wellbeing"><span class="cap">06</span><span class="rail-t">Mental and spiritual well-being<span class="rail-f"><span>3,000+ students and teachers</span></span></span></a></li>
+      </ol>
+    </nav>
+
+    <div class="r-main">
+      <section class="ar" id="health" data-fabric="#F1EEE9" data-amp=".4">
+        <header><span class="eyebrow">01&ensp;Health</span><h3 class="v-title">Healthier mothers, healthier children</h3><p class="bl muted">For more than two decades we have taken sustained, grassroots healthcare to rural families, close to their doorsteps.</p></header>
+        <div class="frame wide"><img src="media/csr/health.webp" alt="A doctor examining a child held by her mother" width="1254" height="627" loading="lazy" style="--pos:70% 50%"></div>
+        <div class="lead-fig"><span class="num">41,000+</span><div><h4 class="h3">Children immunised</h4><p class="bm muted">Protected against preventable illnesses.</p></div></div>
+        <div class="thirds">
+          <div><span class="num">40,000+</span><h4 class="h4">Pregnant women supported</h4><p class="bm muted">Maternal nutrition, care and safe motherhood.</p></div>
+          <div><span class="num">120+</span><h4 class="h4">Villages reached</h4><p class="bm muted">Regular outreach that brings essential medical care home.</p></div>
+          <div><span class="num">23+</span><h4 class="h4">Years of service</h4><p class="bm muted">Continuous healthcare delivery in rural communities.</p></div>
+        </div>
+      </section>
+
+      <section class="ar" id="education" data-fabric="#E4DED6" data-amp=".35">
+        <header><span class="eyebrow">02&ensp;Education</span><h3 class="v-title">Education, a source of a happy life</h3><p class="bl muted">We upgrade school buildings, award merit scholarships and help rural students go further.</p></header>
+        <div class="tabs" role="tablist" aria-label="Education">
+          <button class="chip" type="button" role="tab" id="t-stu" aria-controls="p-stu" aria-selected="true">Students and scholarships</button>
+          <button class="chip" type="button" role="tab" id="t-bld" aria-controls="p-bld" aria-selected="false" tabindex="-1">School buildings and facilities</button>
+        </div>
+        <div class="tabp" id="p-stu" role="tabpanel" aria-labelledby="t-stu" tabindex="0">
+          <div class="frame wide"><img src="media/csr/scholarships.webp" alt="Students holding scholarship cheques at Govindgarh" width="2048" height="922" loading="lazy" style="--pos:50% 40%"></div>
+          <div class="lead-fig"><span class="num">31,000+</span><div><h4 class="h3">Students reached</h4><p class="bm muted">Modern, supportive places to learn.</p></div></div>
+          <div class="halves">
+            <div><span class="num">2,100+</span><h4 class="h4">Teachers supported</h4><p class="bm muted">Better classrooms and teaching facilities.</p></div>
+            <div><span class="num">₹1.5 Cr</span><h4 class="h4">Scholarships to 548 students</h4><p class="bm muted">For RBSE Class 10 and 12 students scoring above 90%.</p></div>
+            <div><span class="num">20+</span><h4 class="h4">NEET qualifiers</h4><p class="bm muted">Rural students now pursuing MBBS degrees.</p></div>
+            <div><span class="num">3</span><h4 class="h4">IIT scholars</h4><p class="bm muted">Studying B.Tech at Indian Institutes of Technology.</p></div>
+          </div>
+        </div>
+        <div class="tabp" id="p-bld" role="tabpanel" aria-labelledby="t-bld" tabindex="0" hidden>
+          <div class="frame wide"><img src="media/csr/classroom.webp" alt="Students using Mayur-provided desks at Jhida school" width="2048" height="922" loading="lazy" style="--pos:66% 40%"></div>
+          <div class="lead-fig"><span class="num">150</span><div><h4 class="h3">Classrooms built or upgraded</h4><p class="bm muted">Bright, safe spaces for everyday learning.</p></div></div>
+          <div class="thirds">
+            <div><span class="num">2,000</span><h4 class="h4">Furniture sets provided</h4><p class="bm muted">Comfortable desks and seating.</p></div>
+            <div><span class="num">45</span><h4 class="h4">Toilets built</h4><p class="bm muted">Clean facilities that support health and attendance.</p></div>
+            <div><span class="num">25</span><h4 class="h4">Computers installed</h4><p class="bm muted">Digital literacy and computer education.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ar" id="sports" data-fabric="#F1EEE9" data-amp=".4">
+        <header><span class="eyebrow">03&ensp;Sports</span><h3 class="v-title">Room to play, train and stay fit</h3><p class="bl muted">Modern athletic facilities that local youth and village residents can use.</p></header>
+        <div class="two-pics">
+          <div class="frame"><img src="media/csr/sports.webp" alt="Athletes receiving sports scholarships from Mayur" width="2048" height="1360" loading="lazy" style="--pos:40% 50%"></div>
+          <div class="frame"><img src="media/csr/playground.webp" alt="Children climbing and sliding on playground equipment" width="2048" height="921" loading="lazy" style="--pos:62% 50%"></div>
+        </div>
+        <div class="lead-fig"><span class="num">8,000+</span><div><h4 class="h3">local players and residents benefited</h4></div></div>
+        <div class="thirds">
+          <div><h4 class="h4">Sports ground</h4><p class="bm muted">A well-kept multi-sport field for local tournaments, school athletics and youth training.</p></div>
+          <div><h4 class="h4">Running track</h4><p class="bm muted">A safe track for morning walks, daily fitness and endurance training at any age.</p></div>
+          <div><h4 class="h4">Grassroots talent</h4><p class="bm muted">Good facilities help rural youth build teamwork, discipline and readiness to compete.</p></div>
+        </div>
+      </section>
+
+      <section class="ar" id="green" data-fabric="#E4DED6" data-amp=".35">
+        <header><span class="eyebrow">04&ensp;Oxygen zones</span><h3 class="v-title">Oxygen zones that also earn for the village</h3><p class="bl muted">We restore green cover at scale and, alongside it, help create a yearly income for the Gram Panchayat.</p></header>
+        <article class="strip">
+          <div class="frame"><img src="media/csr/planting.webp" alt="A man tending a newly planted sapling" width="1254" height="627" loading="lazy" style="--pos:88% 50%"></div>
+          <div><span class="num">58,000+</span><h4 class="h3">Trees planted in oxygen zones</h4>
+          <ul><li>Dense green belts that improve local air and biodiversity</li><li>A long-term shield against soil erosion and heat</li><li>Community care that helps saplings survive</li></ul></div>
+        </article>
+        <article class="strip strip--flip">
+          <div class="frame"><img src="media/csr/nursery.webp" alt="Rows of young plants in a nursery" width="760" height="627" loading="lazy" style="--pos:50% 60%"></div>
+          <div><span class="num">₹8 lakh</span><h4 class="h3">Yearly income for Dhodhsar Gram Panchayat</h4>
+          <ul><li>Earned sustainably through community plant nurseries</li><li>Gives the Panchayat funds of its own</li><li>Reinvested in village welfare and upkeep</li></ul></div>
+        </article>
+      </section>
+
+      <section class="ar" id="energy" data-fabric="#F1EEE9" data-amp=".4">
+        <header><span class="eyebrow">05&ensp;Water and energy</span><h3 class="v-title">Saving rain, running on sunlight</h3><p class="bl muted">We conserve groundwater and power village public buildings with rooftop solar.</p></header>
+        <div class="frame wide"><img src="media/csr/solar.webp" alt="Solar panels in a field at Dhoblai" width="2048" height="1196" loading="lazy" style="--pos:50% 78%"></div>
+        <div class="lead-fig"><span class="num">80+ kW</span><div><h4 class="h3">Solar panels installed</h4><p class="bm muted">Rooftop power for Gram Panchayats and village schools.</p></div></div>
+        <div class="halves">
+          <div><span class="num">8 lakh</span><h4 class="h4">Litres of rainwater saved each year</h4><p class="bm muted">Recharge structures replenish local groundwater.</p></div>
+          <div><span class="num">2</span><h4 class="h4">Villages with zero electricity bills</h4><p class="bm muted">For their public-use utilities.</p></div>
+          <div><h4 class="h4">No power bills for public utilities</h4><p class="bm muted">Covers village water supply points, schools and Gram Panchayat buildings.</p></div>
+          <div><h4 class="h4">A smaller carbon footprint</h4><p class="bm muted">Replacing grid electricity with clean solar energy lowers the villages’ greenhouse gas emissions.</p></div>
+        </div>
+      </section>
+
+      <section class="ar" id="wellbeing" data-fabric="#E4DED6" data-amp=".35">
+        <header><span class="eyebrow">06&ensp;Well-being</span><h3 class="v-title">Strength of mind and character</h3><p class="bl muted">Structured sessions on the teachings of the Srimad Bhagavad Gita bring timeless ethical wisdom into modern education.</p></header>
+        <div class="frame wide"><img src="media/csr/wellbeing.webp" alt="Children in traditional dress with teachers and guests at a school celebration" width="2048" height="1077" loading="lazy" style="--pos:36% 45%"></div>
+        <div class="lead-fig"><span class="num">3,000+</span><div><h4 class="h3">teachers and students benefited</h4></div></div>
+        <div class="thirds">
+          <div><h4 class="h4">Resilience and focus</h4><p class="bm muted">Practical life lessons that help students handle study stress, concentrate and stay calm.</p></div>
+          <div><h4 class="h4">Values and character</h4><p class="bm muted">Integrity, empathy, self-discipline and social responsibility from an early age.</p></div>
+          <div><h4 class="h4">Support for teachers</h4><p class="bm muted">Value-based approaches that help create positive, harmonious classrooms.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 04 GALLERY: a list of captions, the picture follows the active line -->
+  <section class="r-sec container" id="gallery" data-fabric="#F1EEE9" data-amp=".4">
+    <div class="gx-head"><span class="eyebrow">Gallery</span><h2 class="v-title">From the field</h2></div>
+    <ol class="gx" id="gx" data-gallery>
+      <li><button type="button" class="pic on" data-i="0"><span class="cap">01</span><span class="pic-cap">Scholarship awards</span><span class="gx-img"><img src="media/csr/scholarships.webp" alt="Students holding scholarship cheques at Govindgarh" width="2048" height="922" loading="lazy"></span></button></li>
+      <li><button type="button" class="pic" data-i="1"><span class="cap">02</span><span class="pic-cap">Five new classrooms at Kushalpura</span><span class="gx-img"><img src="media/csr/g-classrooms.webp" alt="New classroom block with an access ramp at Mahatma Gandhi Government School" width="2048" height="1348" loading="lazy"></span></button></li>
+      <li><button type="button" class="pic" data-i="2"><span class="cap">03</span><span class="pic-cap">Classroom inauguration</span><span class="gx-img"><img src="media/csr/g-inauguration.webp" alt="Guests unveiling the plaque at Kushalpura school" width="1652" height="2048" loading="lazy" style="--pos:50% 79%"></span></button></li>
+      <li><button type="button" class="pic" data-i="3"><span class="cap">04</span><span class="pic-cap">Bhamashah Samman</span><span class="gx-img"><img src="media/csr/g-bhamashah.webp" alt="Mayur receiving the Bhamashah Samman award" width="2048" height="1365" loading="lazy"></span></button></li>
+      <li><button type="button" class="pic" data-i="4"><span class="cap">05</span><span class="pic-cap">School playground</span><span class="gx-img"><img src="media/csr/playground.webp" alt="Children climbing and sliding on playground equipment" width="2048" height="921" loading="lazy" style="--pos:72% 50%"></span></button></li>
+      <li><button type="button" class="pic" data-i="5"><span class="cap">06</span><span class="pic-cap">Vijaysinghpura school</span><span class="gx-img"><img src="media/csr/g-vijaysinghpura.webp" alt="Students and staff outside the school building" width="1599" height="899" loading="lazy"></span></button></li>
+      <li><button type="button" class="pic" data-i="6"><span class="cap">07</span><span class="pic-cap">School renovation in Jaitpura</span><span class="gx-img"><img src="media/csr/g-renovation.webp" alt="Colourful exterior of the renovated school" width="2048" height="1536" loading="lazy"></span></button></li>
+      <li><button type="button" class="pic" data-i="7"><span class="cap">08</span><span class="pic-cap">Water conservation in Jaitpura</span><span class="gx-img"><img src="media/csr/g-water.webp" alt="Save Water mural along the school corridor" width="2048" height="1536" loading="lazy"></span></button></li>
+      <li><button type="button" class="pic" data-i="8"><span class="cap">09</span><span class="pic-cap">School equipment and learning materials</span><span class="gx-img"><img src="media/csr/g-equipment.webp" alt="Guests beside a board listing Mayur contributions to the school" width="2048" height="1360" loading="lazy" style="--pos:64% 50%"></span></button></li>
+      <li><button type="button" class="pic" data-i="9"><span class="cap">10</span><span class="pic-cap">Support for young learners</span><span class="gx-img"><img src="media/csr/g-young-learners.webp" alt="A child receiving supplies in a classroom" width="2048" height="921" loading="lazy"></span></button></li>
+      <li><button type="button" class="pic" data-i="10"><span class="cap">11</span><span class="pic-cap">Sanitation facilities at Jatawali</span><span class="gx-img"><img src="media/csr/g-sanitation-jatawali.webp" alt="Guests opening the new school toilets in Jatawali" width="2048" height="922" loading="lazy" style="--pos:41% 50%"></span></button></li>
+      <li><button type="button" class="pic" data-i="11"><span class="cap">12</span><span class="pic-cap">Sanitation facilities at Radhaswami Bag</span><span class="gx-img"><img src="media/csr/g-sanitation-radhaswami.webp" alt="School community celebrating the new toilet block" width="2048" height="922" loading="lazy"></span></button></li>
+      <li><button type="button" class="pic" data-i="12"><span class="cap">13</span><span class="pic-cap">Educational tour of Odisha</span><span class="gx-img"><img src="media/csr/g-odisha.webp" alt="Tour group at the Konark Sun Temple" width="2048" height="1365" loading="lazy"></span></button></li>
+    </ol>
+    <dialog class="viewer" id="viewer" aria-label="Gallery picture" data-lenis-prevent>
+      <img id="vImg" alt="" data-no-skel>
+      <div class="viewer-bar">
+        <p class="bm" id="vCap" aria-live="polite"></p><span class="cap" id="vCount"></span>
+        <div class="g-arrows"><button class="icon-btn" id="vPrev" type="button" aria-label="Previous picture">←</button><button class="icon-btn" id="vNext" type="button" aria-label="Next picture">→</button><button class="icon-btn icon-btn--solid" id="vClose" type="button" aria-label="Close picture">✕</button></div>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- 05 CLOSING: dark card -->
+  <section class="r-close container" id="journey" data-fabric="#F1EEE9" data-amp=".4">
+    <div class="r-close-card dark">
+      <h2 class="v-title">Part of how we grow responsibly</h2>
+      <p class="h4">Our community work sits within our wider approach to sustainability, built on Purpose, People, Planet, Product and Prosperity.</p>
+      <div class="cta"><a class="btn btn--cream" href="sustainability.html">Explore Sustainability <span class="arr">→</span></a><a class="btn btn--ondark" href="contact.html">Contact Us <span class="arr">→</span></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="container dark" id="contact" data-dark>
+  <div class="foot-top">
+    <a href="index.html" class="logo" aria-label="Mayur Uniquoters home"><img src="media/shared/logo-footer.svg" alt="Mayur Uniquoters"></a>
+    <div class="foot-col"><h4><a href="careers.html">Career</a></h4><a href="careers.html#life">Life at Mayur</a><a href="careers.html#join">Student Programmes</a><a href="careers.html#join">Vacancies</a></div>
+    <div class="foot-col"><h4><a href="contact.html">Contact Us</a></h4><a href="tel:+911423224001">+91-1423-224001</a><a href="mailto:info@mayur.biz">info@mayur.biz</a></div>
+  </div>
+  <p class="foot-line" data-split>Engineering Material Solutions for a Changing World.</p>
+  <div class="foot-bottom"><span>Copyright © <span class="copy-year">2026</span> Mayur Uniquoters Limited, All rights reserved.</span></div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="js/skeleton.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/no-reveal.js"></script>
+<script src="js/csr-routes.js"></script>
+<script src="js/csr-route-2.js"></script>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<script src="js/transition.js"></script>
+
+<script src="js/back-to-top.js"></script>
+</body>
+</html>

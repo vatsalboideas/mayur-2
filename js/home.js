@@ -170,45 +170,77 @@ gsap.ticker.add(pickFabric);
   if (slides.length < 2) return;
   /* title indents per slide (em of the title size): slide 1 flush, slide 2 stepped under the car */
   const small = matchMedia('(max-width:700px)');
-  const INDENT = () => small.matches ? [[0, 0], [1.2, 2.4], [0, 0]] : [[0, 0], [3.15, 5.35], [0, 0]];
+  const INDENT = () => small.matches ? [[0, 0], [1.2, 2.4], [0, 0], [0, 0]] : [[0, 0], [3.15, 5.35], [0, 0], [0, 0]];
   const HOLD = 5000, EXIT = 1.4, ENTER = 1.4, STAGGER = .08;
   let cur = 0, busy = false, timer = null, tl = null;
-  const layers = s => $$('.lyr', s);
+  const layers = s => $$('.lyr', s), piecesOf = s => $$('[data-drag]', s);
+  /* what is seen of a layer: the draggable piece where there is one, it can stand away from its own spot */
+  const seen = l => $('[data-drag]', l) || l.firstElementChild;
   const dist = () => Math.round(root.getBoundingClientRect().width * 1.15);
+  const home = p => { if (p.length) gsap.set(p, { x: 0, y: 0 }); };
   const setIndent = i => { gsap.set(lines[1], { marginLeft: INDENT()[i][0] + 'em' }); gsap.set(lines[2], { marginLeft: INDENT()[i][1] + 'em' }); };
   const setDots = i => dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); d.setAttribute('aria-selected', k === i); });
   const finish = i => {
-    slides.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.classList.remove('is-leaving', 'is-entering'); s.style.zIndex = ''; s.setAttribute('aria-hidden', k !== i); gsap.set(layers(s), { x: k === i ? 0 : dist() }); });
+    slides.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.classList.remove('is-leaving', 'is-entering'); s.style.zIndex = ''; s.setAttribute('aria-hidden', k !== i); gsap.set(layers(s), { x: k === i ? 0 : dist() }); if (k !== i) home(piecesOf(s)); });
     setDots(i); setIndent(i); cur = i; busy = false; tl = null;
   };
   /* dir 1: pieces travel right to left (next, autoplay, dots); dir -1: left to right (previous) */
   const go = (n, dir = 1) => {
     n = (n + slides.length) % slides.length;
-    if (n === cur || busy) return;
+    if (n === cur || busy || held) return;
     if (reduced) { finish(n); return; }
-    busy = true; stop(); tl && tl.kill();
+    busy = true; over = null; stop(); tl && tl.kill();
     const out = slides[cur], inn = slides[n], d = dist();
     gsap.set([...layers(out), ...layers(inn)], { x: 0 });
     out.classList.add('is-leaving'); inn.classList.add('is-entering'); out.style.zIndex = 2; inn.style.zIndex = 1;
     tl = gsap.timeline({ defaults: { ease: 'power2.inOut', force3D: true }, onComplete: () => { finish(n); start(); } });
     /* each piece leaves completely: travel at least to its own right edge, so a wide sofa never stops half way */
     const box = root.getBoundingClientRect();
-    const pastLeft = l => { const c = l.firstElementChild; return -Math.max(d, c ? c.getBoundingClientRect().right - box.left + 24 : 0); };
-    const pastRight = l => { const c = l.firstElementChild; return Math.max(d, c ? box.right - c.getBoundingClientRect().left + 24 : 0); };
+    const pastLeft = l => { const c = seen(l); return -Math.max(d, c ? c.getBoundingClientRect().right - box.left + 24 : 0); };
+    const pastRight = l => { const c = seen(l); return Math.max(d, c ? box.right - c.getBoundingClientRect().left + 24 : 0); };
     const outX = layers(out).map(dir > 0 ? pastLeft : pastRight), innX = layers(inn).map(dir > 0 ? pastRight : pastLeft);
     layers(out).forEach((l, i) => tl.to(l, { x: outX[i], duration: EXIT }, i * STAGGER));
     layers(inn).forEach((l, i) => tl.fromTo(l, { x: innX[i] }, { x: 0, duration: ENTER, immediateRender: true }, .22 + i * STAGGER));
+    /* a picture that is cut on its right side (data-bleed) crosses the screen like the others; the cut is softened while it moves */
+    const cutOf = x => $$('[data-bleed]', x);
+    if (cutOf(out).length) tl.fromTo(cutOf(out), { '--cut': '0%' }, { '--cut': '22%', duration: .5, ease: 'power1.out' }, 0);
+    if (cutOf(inn).length) tl.fromTo(cutOf(inn), { '--cut': dir > 0 ? '0%' : '22%' }, { '--cut': '0%', duration: .5, ease: 'power1.in', immediateRender: true }, ENTER - .3);
     tl.to(lines[1], { marginLeft: INDENT()[n][0] + 'em', duration: ENTER }, .22).to(lines[2], { marginLeft: INDENT()[n][1] + 'em', duration: ENTER }, .22);
     setDots(n);
   };
-  const start = () => { if (reduced) return; stop(); timer = setInterval(() => go(cur + 1), HOLD); };
+  const start = () => { if (reduced || held || over) return; stop(); timer = setInterval(() => go(cur + 1), HOLD); };
   const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
   dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.slideTo); }));
   $('[data-hero-prev]', root)?.addEventListener('click', () => go(cur - 1, -1));
   $('[data-hero-next]', root)?.addEventListener('click', () => go(cur + 1));
   root.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1, -1); });
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : (!busy && start()));
-  addEventListener('resize', () => { if (!busy) finish(cur); });
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; home(piecesOf(root)); } if (!busy) finish(cur); });
+
+  /* pieces marked data-drag can be moved one by one; they stay where they are put until the slide has left.
+     The carousel waits while a piece is held or under the mouse */
+  let held = null, over = null;
+  const KEEP = 60;                                                 /* px of a piece that always stay inside the hero */
+  piecesOf(root).forEach(p => {
+    let px = 0, py = 0, ox = 0, oy = 0, lim = null;
+    p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = p; stop(); } });
+    p.addEventListener('pointerleave', () => { if (over === p) over = null; if (!held && !busy) start(); });
+    p.addEventListener('pointerdown', e => {
+      if (e.button || busy || held) return;
+      held = p; stop(); p.setPointerCapture(e.pointerId); p.classList.add('is-held'); root.classList.add('is-dragging');
+      px = e.clientX; py = e.clientY; ox = +gsap.getProperty(p, 'x'); oy = +gsap.getProperty(p, 'y');
+      const r = p.getBoundingClientRect(), b = root.getBoundingClientRect();
+      /* data-bleed: the picture is cut on its right side, so that side never comes into view */
+      lim = { l: p.hasAttribute('data-bleed') ? Math.min(0, b.right + 8 - r.right) : b.left + KEEP - r.right, r: b.right - KEEP - r.left, t: b.top + KEEP - r.bottom, b: b.bottom - KEEP - r.top };
+    });
+    p.addEventListener('pointermove', e => {
+      if (held !== p) return;
+      gsap.set(p, { x: ox + Math.min(lim.r, Math.max(lim.l, e.clientX - px)), y: oy + Math.min(lim.b, Math.max(lim.t, e.clientY - py)) });
+    });
+    const drop = () => { if (held !== p) return; held = null; p.classList.remove('is-held'); root.classList.remove('is-dragging'); if (!over) start(); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => p.addEventListener(n, drop));
+  });
   finish(0);
   /* wait for the intro before the first autoplay tick */
   setTimeout(start, 1800);
@@ -231,6 +263,7 @@ $$('.hero-stage .cut').forEach(el => {
 gsap.to('#heroTitle', { yPercent: 35, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 const stage = $('.hero-stage');
 addEventListener('pointermove', e => {
+  if ($('.hero').classList.contains('is-dragging')) return;            /* a held piece follows the hand only */
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
   $$('.cut', stage).forEach(el => gsap.to(el, { x: -x * 40 * el.dataset.depth, rotation: x * 1.2 * el.dataset.depth, duration: 1.4, ease: 'power3.out', overwrite: 'auto' }));
 });

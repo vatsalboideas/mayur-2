@@ -2530,6 +2530,154 @@ header.site,
   }
 }
 
+/* ---- home hero, slide 4: craft table, stool, oak blocks and leather rolls, five separate pieces across the whole width ----
+   The pieces are stacked in the order they are written in index.html: table, tall block, stool, small block, rolls on top.
+   --u is the size unit (the rolls are 812 units tall and start under the first headline line), --bk the unit for the blocks,
+   --tk for the table and stool. --fl: floor line. --bx / --rx / --tx: left edge of the blocks / rolls / table. */
+.hero-slide--4 {
+  --h: max(720px, 100svh);
+  --fl: max(calc(var(--h) * .09), 78px);
+  --u: min(100vw / 1750, (var(--h) - var(--t-top) - 1.12 * var(--t-font) - var(--fl)) / 812);
+  --bk: calc(var(--u) * .92);
+  --tk: calc(var(--u) * .8);
+  --bx: min(var(--cpad), 4vw);
+  /* the rolls always stay clear of the last headline line */
+  --rx: max(40vw, calc(var(--cpad) + 6.9 * var(--t-font) + 24px - 60 * var(--u)));
+  /* the table picture is cut on its right side: that edge stays past the screen */
+  --tx: calc(100vw + 18px - 449 * var(--tk))
+}
+
+.hero-slide.hero-slide--4 .lyr:nth-child(n) {
+  z-index: 1
+}
+
+/* a piece shows only the used part of its picture. In picture pixels: --iw picture width, --x0 --y0 --x1 --y1 used part
+   with its shadow, --sx left, --ex right and --sy bottom edge of the object itself. --s: size of one picture pixel.
+   --px / --py: where the object's left and bottom edge go */
+.hero-stage .cut.craft {
+  width: calc((var(--x1) - var(--x0)) * var(--s));
+  height: calc((var(--y1) - var(--y0)) * var(--s));
+  left: calc(var(--px) - (var(--sx) - var(--x0)) * var(--s));
+  bottom: calc(var(--py) - (var(--y1) - var(--sy)) * var(--s))
+}
+
+.craft .piece {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: calc(var(--iw) * var(--s)) auto;
+  background-position: calc(var(--x0) * var(--s) * -1) calc(var(--y0) * var(--s) * -1);
+  cursor: grab;
+  touch-action: pan-y;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent
+}
+
+/* the table's cut right side: --cut is raised by home.js only while the slide moves */
+.craft .piece[data-bleed] {
+  --cut: 0%;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 var(--cut));
+  mask-image: linear-gradient(to left, transparent 0, #000 var(--cut))
+}
+
+.craft .piece.is-held {
+  cursor: grabbing
+}
+
+/* the object is the handle, not its shadow; only the slide on show can be dragged; the headline and foot line let the pointer through to the pieces */
+.craft .piece::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: calc((var(--y1) - var(--sy)) * var(--s));
+  left: calc((var(--sx) - var(--x0)) * var(--s));
+  right: calc((var(--x1) - var(--ex)) * var(--s))
+}
+
+.hero-slide--4.is-active .piece::before {
+  pointer-events: auto
+}
+
+.hero .display,
+.hero .hero-foot {
+  pointer-events: none
+}
+
+.craft-table {
+  --iw: 1269; --x0: 360; --y0: 0; --x1: 1269; --y1: 1239; --sx: 608; --sy: 1169; --ex: 1269;
+  --s: calc(var(--tk) * .68);
+  --px: var(--tx);
+  --py: calc(var(--fl) + 53 * var(--tk))
+}
+
+.craft-stool {
+  --iw: 1312; --x0: 140; --y0: 270; --x1: 1170; --y1: 1130; --sx: 294; --sy: 1027; --ex: 1010;
+  --s: calc(var(--tk) * .367);
+  --px: calc(var(--tx) - 60 * var(--tk));
+  --py: calc(var(--fl) + 4 * var(--u))
+}
+
+.craft-block-tall {
+  --iw: 1312; --x0: 170; --y0: 180; --x1: 1220; --y1: 1190; --sx: 248; --sy: 1099; --ex: 962;
+  --s: calc(var(--bk) * .42);
+  --px: var(--bx);
+  --py: calc(var(--fl) + 26 * var(--bk))
+}
+
+.craft-block-small {
+  --iw: 1312; --x0: 280; --y0: 370; --x1: 1130; --y1: 1080; --sx: 368; --sy: 972; --ex: 934;
+  --s: calc(var(--bk) * .389);
+  --px: calc(var(--bx) + 235 * var(--bk));
+  --py: var(--fl)
+}
+
+.craft-rolls {
+  --iw: 1262; --x0: 210; --y0: 50; --x1: 1070; --y1: 1246; --sx: 352; --sy: 1216; --ex: 913;
+  --s: calc(var(--u) * .7036);
+  --px: var(--rx);
+  --py: var(--fl)
+}
+
+/* tablet: above the dots; upright tablets place the group under the headline */
+@media (min-width:701px) and (max-width:1100px) {
+  .hero-slide--4 {
+    --fl: 132px
+  }
+}
+
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait) {
+  .hero-slide--4 {
+    --u: min(100vw / 1230, var(--stage) / 900);
+    --bk: calc(var(--u) * .76);
+    --tk: calc(var(--u) * .76);
+    --bx: 2vw;
+    --rx: 35vw
+  }
+}
+
+/* phone: tall rolls in the middle, blocks and stool tucked in at both sides, table leaving the screen on the right */
+@media (max-width:700px) {
+  .hero-slide--4 {
+    --u: min(100vw / 740, var(--stage) / 880);
+    --bk: calc(var(--u) * .6);
+    --tk: calc(var(--u) * .64);
+    --fl: calc(var(--foot) + var(--stage) * .03);
+    --bx: 1vw;
+    --rx: calc(54vw - 197 * var(--u));
+    --tx: calc(100vw - 210 * var(--tk))
+  }
+
+  .craft-block-small {
+    --px: calc(var(--bx) + 96 * var(--bk))
+  }
+
+  .craft-stool {
+    --px: calc(100vw - 246 * var(--tk))
+  }
+}
+
 /* phones: pinned timelines keep clear of the header, and their "Scroll" label of the back-to-top button */
 @media (max-width: 700px) {
   .history .hist-pin {
@@ -2814,6 +2962,25 @@ header.site,
     height: auto;
     aspect-ratio: 9 / 16;
     justify-self: end
+  }
+
+  /* middle column: label starts at the top edge of the photo, counter ends at its bottom edge */
+  /* the row is exactly as tall as the photo, centred in the screen */
+  #framework .split-pin {
+    align-content: center
+  }
+
+  #framework .split-copy {
+    padding-block: 0
+  }
+
+  #framework .slide .eyebrow {
+    line-height: 1;
+    margin-top: -2px
+  }
+
+  #framework #splitCount {
+    text-box: trim-end cap alphabetic
   }
 }
 

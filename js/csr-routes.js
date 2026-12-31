@@ -1,0 +1,206 @@
+/* Shared by csr-route-1.html and csr-route-2.html: header, WebGL surface, smooth scroll, count-up figures,
+   picture viewer and footer, taken from js/csr.js. Each route's own behaviour is in js/csr-route-1.js / -2.js,
+   which read the helpers from window.CSR. */
+(() => {
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+if (reduced) root.classList.add('reduced');
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+/* ---------- word splitting ---------- */
+$$('[data-words]').forEach(el => {
+  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+});
+
+/* ---------- mobile nav ---------- */
+const mBtn = $('#menuBtn'), mNav = $('#mnav');
+mBtn.addEventListener('click', () => { const o = mNav.hidden; mNav.hidden = !o; mBtn.setAttribute('aria-expanded', o); mBtn.textContent = o ? 'Close' : 'Menu'; $('#hdr').classList.toggle('on-dark', o); });
+$$('a', mNav).forEach(a => a.addEventListener('click', () => { mNav.hidden = true; mBtn.textContent = 'Menu'; mBtn.setAttribute('aria-expanded', false); }));
+
+/* ---------- count-up: every .num reads its own text ("41,000+", "₹1.5 Cr", "80+ kW") ---------- */
+const parts = el => { const m = el.textContent.trim().match(/^(\D*?)([\d,]+(?:\.\d+)?)(.*)$/); return m && { pre: m[1], n: parseFloat(m[2].replace(/,/g, '')), dec: (m[2].split('.')[1] || '').length, suf: m[3] }; };
+const fmt = (n, dec) => dec ? n.toFixed(dec) : Math.round(n).toLocaleString('en-IN');
+const nums = $$('.num').map(el => ({ el, p: parts(el) })).filter(x => x.p);
+const countUp = ({ el, p }) => {
+  if (el.dataset.done) return; el.dataset.done = 1;
+  const o = { v: 0 };
+  gsap.to(o, { v: p.n, duration: 1.8, ease: 'power3.out', onUpdate: () => { el.textContent = p.pre + fmt(o.v, p.dec) + p.suf; }, onComplete: () => { el.textContent = p.pre + fmt(p.n, p.dec) + p.suf; } });
+};
+
+/* ================= WebGL: one coated-fabric surface for the whole page ================= */
+const fabric = { color: new THREE.Color('#EAE5DD'), amp: { v: 1 }, scroll: 0, mx: 0, my: 0 };
+let glOK = false;
+try {
+  const canvas = $('#gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 50);
+  camera.position.set(0, 0, 6);
+  const uniforms = {
+    uTime: { value: 0 }, uAmp: { value: 1 }, uScroll: { value: 0 },
+    uColor: { value: fabric.color }, uMouse: { value: new THREE.Vector2() }, uLight: { value: new THREE.Vector3(.4, .6, .9) }
+  };
+  const noise = `
+    vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+    vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+    vec4 perm(vec4 x){return mod289(((x*34.)+1.)*x);}
+    vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+    float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+      vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;
+      vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+      i=mod289(i);vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+      float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+      vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+      vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+      vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+      vec4 norm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+      vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+      return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+  const vert = noise + `
+    uniform float uTime,uAmp,uScroll; uniform vec2 uMouse;
+    varying vec3 vN; varying vec2 vUv; varying float vH;
+    float h(vec2 p){
+      float t=uTime*.05; vec2 q=p+vec2(0.,uScroll*1.6);
+      float f=snoise(vec3(q*.28,t))*.6+snoise(vec3(q*.62+3.,t*1.3))*.2+snoise(vec3(q*1.3-7.,t*1.6))*.05;
+      float d=length(p-uMouse*vec2(3.2,1.8)); f+=.18*exp(-d*d*.9);
+      return f*uAmp;}
+    void main(){ vUv=uv; vec3 p=position; float e=.04;
+      float c=h(p.xy); float dx=h(p.xy+vec2(e,0.))-c; float dy=h(p.xy+vec2(0.,e))-c;
+      vN=normalize(vec3(-dx/e,-dy/e,1.)); vH=c; p.z+=c*.9;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
+  const frag = noise + `
+    precision highp float; uniform vec3 uColor,uLight; uniform float uTime;
+    varying vec3 vN; varying vec2 vUv; varying float vH;
+    void main(){
+      // pebble grain of coated fabric / artificial leather
+      vec2 g=vUv*vec2(260.,150.); float gr=snoise(vec3(g,1.))*.5+snoise(vec3(g*2.1,4.))*.25;
+      vec3 n=normalize(vN*vec3(.55,.55,1.)+vec3(gr*.035,gr*.03,0.));
+      vec3 L=normalize(uLight); float dif=clamp(dot(n,L),0.,1.);
+      float lum=dot(uColor,vec3(.299,.587,.114));
+      float spec=pow(clamp(dot(reflect(-L,n),vec3(0.,0.,1.)),0.,1.),24.)*mix(.12,.035,lum);
+      float shade=mix(.88,1.035,dif)+vH*.03;
+      vec3 col=uColor*shade+spec;
+      col=mix(col,uColor,.18*smoothstep(.3,.95,lum));
+      float vig=smoothstep(1.25,.25,length(vUv-.5)); col*=mix(.94,1.,vig);
+      gl_FragColor=vec4(col,1.);}`;
+  const geo = new THREE.PlaneGeometry(12, 7, 220, 130);
+  const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: vert, fragmentShader: frag });
+  const mesh = new THREE.Mesh(geo, mat); mesh.rotation.x = -.18; scene.add(mesh);
+  const resize = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+    const s = Math.max(1, (w / h) / 1.6); mesh.scale.set(s * 1.05, 1.05 * Math.max(1, 1.2 / (w / h)), 1); camera.updateProjectionMatrix(); };
+  resize(); addEventListener('resize', resize);
+  const mouse = new THREE.Vector2();
+  addEventListener('pointermove', e => { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); });
+  let t0 = performance.now();
+  const tick = () => {
+    const t = (performance.now() - t0) / 1000;
+    uniforms.uTime.value = reduced ? 0 : t;
+    uniforms.uMouse.value.lerp(mouse, .04);
+    uniforms.uAmp.value = fabric.amp.v;
+    uniforms.uScroll.value += (fabric.scroll - uniforms.uScroll.value) * .08;
+    uniforms.uLight.value.set(.4 + uniforms.uMouse.value.x * .5, .6 + uniforms.uMouse.value.y * .4, .9);
+    mesh.rotation.y = uniforms.uMouse.value.x * .05; mesh.rotation.x = -.18 + uniforms.uMouse.value.y * .04;
+    renderer.render(scene, camera);
+  };
+  gsap.ticker.add(tick);
+  glOK = true;
+} catch (e) { root.classList.add('no-webgl'); }
+$$('[data-fabric]').forEach(s => s.style.setProperty('--sec-bg', s.dataset.fabric));
+
+
+/* ================= Smooth scroll + GSAP ================= */
+gsap.registerPlugin(ScrollTrigger);
+let lenis = null;
+if (!reduced && window.Lenis) {
+  lenis = new Lenis({ lerp: .085, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+}
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); const t = id === '#top' ? 0 : $(id);
+  if (t === null) return; e.preventDefault();
+  lenis ? lenis.scrollTo(t, { duration: 1.6, offset: t === 0 ? 0 : -(parseFloat(getComputedStyle(t).scrollMarginTop) || 0) }) : (t === 0 ? scrollTo({ top: 0, behavior: 'smooth' }) : t.scrollIntoView({ behavior: 'smooth' }));
+}));
+
+/* header: hide on scroll down, tint over dark sections */
+const hdr = $('#hdr'); let lastY = scrollY;
+if (lastY > 80) hdr.classList.add('is-solid');
+requestAnimationFrame(() => hdr.classList.add('hdr-ready'));
+ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => {
+  const y = self.scroll(), dy = y - lastY;
+  if (Math.abs(dy) >= 160) hdr.classList.remove('hdr-ready');
+  hdr.classList.toggle('is-solid', y > 80);
+  if (Math.abs(dy) >= 160) { void hdr.offsetWidth; hdr.classList.add('hdr-ready'); }
+  if (mNav.hidden && y > 300 && dy > 0 && dy < 160) hdr.classList.add('is-hidden');
+  else if (dy < -4 || y <= 80) hdr.classList.remove('is-hidden');
+  lastY = y;
+  fabric.scroll = self.progress;
+}});
+$$('[data-dark]').forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 60px', end: 'bottom 60px', toggleClass: { targets: hdr, className: 'on-dark' } }));
+
+/* fabric re-tint: whichever section sits under the viewport centre */
+const fabSecs = $$('[data-fabric]'); let activeFab = null;
+const pickFabric = () => {
+  const mid = innerHeight * .5; let s = fabSecs[0];
+  for (const el of fabSecs) { const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { s = el; break; } if (r.top <= mid) s = el; }
+  if (s === activeFab) return; activeFab = s;
+  const c = new THREE.Color(s.dataset.fabric);
+  gsap.to(fabric.color, { r: c.r, g: c.g, b: c.b, duration: 1.2, ease: 'power2.out', overwrite: true });
+  gsap.to(fabric.amp, { v: +s.dataset.amp, duration: 1.6, ease: 'power2.out', overwrite: true });
+};
+gsap.ticker.add(pickFabric);
+
+/* ---------- gallery viewer: any .pic opens at full size, with previous / next and the arrow keys ---------- */
+const viewer = $('#viewer'), vImg = $('#vImg');
+const pics = $$('.pic').map(b => ({ src: $('img', b).getAttribute('src'), alt: $('img', b).alt, cap: $('.pic-cap', b).textContent }));
+let vCur = 0;
+const showPic = i => {
+  vCur = (i + pics.length) % pics.length; const p = pics[vCur];
+  vImg.src = p.src; vImg.alt = p.alt; $('#vCap').textContent = p.cap; $('#vCount').textContent = `${vCur + 1} / ${pics.length}`;
+};
+$('[data-gallery]').addEventListener('click', e => { const b = e.target.closest('.pic'); if (!b) return; showPic(+b.dataset.i); viewer.showModal(); lenis && lenis.stop(); });
+$('#vPrev').addEventListener('click', () => showPic(vCur - 1));
+$('#vNext').addEventListener('click', () => showPic(vCur + 1));
+$('#vClose').addEventListener('click', () => viewer.close());
+viewer.addEventListener('close', () => lenis && lenis.start());
+viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPic(vCur - 1); if (e.key === 'ArrowRight') showPic(vCur + 1); });
+
+/* a link such as csr-route-1.html#education lands on its area once the page has its final height */
+addEventListener('load', () => {
+  ScrollTrigger.refresh();
+  const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (!t) return;
+  /* the browser may already have jumped here before Lenis noticed, so the position is worked out from the real scroll */
+  const y = t.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+  scrollTo(0, y); lenis && lenis.scrollTo(y, { immediate: true, force: true });
+});
+
+/* auto-change: runs next() every ms while box is on screen. It waits while the pointer or keyboard focus is on
+   the box, a picture is open full size or the browser tab is hidden, and never runs with reduced motion */
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const autoplay = (box, ms, next) => {
+  if (reduced) return () => {};
+  let timer = 0, visible = false, ended = false;
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const held = () => document.hidden || viewer.open || (canHover && box.matches(':hover')) || box.querySelector(':focus-visible');
+  const play = () => { stop(); if (visible && !ended) timer = setInterval(() => { if (!held()) next(); }, ms); };
+  new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; play(); }, { threshold: .3 }).observe(box);
+  box.addEventListener('pointerleave', play);
+  return () => { ended = true; stop(); };
+};
+
+window.CSR = { $, $$, reduced, autoplay };
+if (reduced) return;
+
+/* numbers start at zero and count up as they come into view */
+nums.forEach(x => {
+  const { el, p } = x; el.textContent = p.pre + fmt(0, p.dec) + p.suf;
+  ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => countUp(x) });
+});
+
+/* word-by-word scrub */
+$$('[data-words]').forEach(el => gsap.to(el.querySelectorAll('.w'), { opacity: 1, stagger: .1, ease: 'none',
+  scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 50%', scrub: true } }));
+})();

@@ -27,9 +27,9 @@
 .gp-pins{position:absolute;inset:0}
 /* each pin is a zero-size anchor at the location; the dot and the name tag are drawn around it and
    counter-scaled by 1/--z so they stay the same size on screen while the artwork zooms */
-.pin{--s:clamp(15px,1.35vw,24px);position:absolute;width:0;height:0;margin:0;padding:0;transition:opacity .4s;z-index:1}
+.pin{--s:clamp(9px,.85vw,14px);position:absolute;width:0;height:0;margin:0;padding:0;transition:opacity .4s;z-index:1}
 .pin::after{content:"";position:absolute;left:calc(-18px / var(--z));top:calc(-18px / var(--z));width:calc(36px / var(--z));height:calc(36px / var(--z))}
-.pin .dot{position:absolute;left:0;top:0;display:block;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;border:2.5px solid #fff;box-sizing:border-box;transform:scale(calc(1 / var(--z)));box-shadow:0 3px 10px rgba(20,18,19,.4);transition:box-shadow .3s}
+.pin .dot{position:absolute;left:0;top:0;display:block;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;border:1.5px solid #fff;box-sizing:border-box;transform:scale(calc(1 / var(--z)));box-shadow:0 3px 10px rgba(20,18,19,.4);transition:box-shadow .3s}
 .pin--client .dot{background:#84000C}
 .pin--office .dot{background:#141213}
 .pin--hub .dot{background:#B8875A}
